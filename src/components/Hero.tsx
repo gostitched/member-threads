@@ -29,52 +29,59 @@ export default function Hero() {
       <div className="mx-auto w-full max-w-[1536px] px-5 pt-8 sm:px-8 sm:pt-12 lg:px-14 lg:pt-0">
         {/* lg+: fills the first screen below the 92px header, content centred; capped so very tall screens don't drift apart. */}
         <div className="lg:relative lg:grid lg:min-h-[min(calc(100svh-92px),56rem)] lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:pb-16 lg:pt-8 xl:gap-24">
-          <div>
-            <h1
-              id="hero-title"
-              className="t-display text-center text-[clamp(2.5rem,10.5vw,4.5rem)] lg:text-left lg:text-[min(4.2vw,5.25rem)]"
-            >
-              <span className="enter block lg:whitespace-nowrap" style={d(40)}>
-                Apparel your members
-              </span>
-              <span className="enter block lg:whitespace-nowrap" style={d(120)}>
-                <em>actually</em> want to wear.
-              </span>
-            </h1>
+          {/* Text. From lg the column is exactly as tall as the collage beside it (its height
+              restated from the column's own width: two 40:59 photographs plus the plate's lip).
+              The headline is the varsity face, three lines of condensed caps hung on the
+              photographs' top edge, with the serif lede answering it; the actions sit on the
+              plate's bottom edge and the promises run under them as fine print. */}
+          <div className="lg:[container-type:inline-size]">
+            <div className="relative lg:flex lg:min-h-[calc(68.81cqw-14.75px)] lg:flex-col lg:justify-between">
+              <div>
+                <h1
+                  id="hero-title"
+                  className="enter text-balance text-center font-[family-name:var(--font-varsity)] text-[clamp(2.75rem,12vw,5rem)] font-bold uppercase leading-[0.9] tracking-[-0.005em] lg:text-left lg:text-[12.6cqw] xl:text-[min(14cqw,6rem)] lg:leading-[0.88] lg:[text-box:trim-both_cap_alphabetic] lg:[text-wrap:wrap]"
+                  style={d(40)}
+                >
+                  <span className="lg:block lg:whitespace-nowrap">Apparel your </span>
+                  <span className="lg:block lg:whitespace-nowrap">members actually </span>
+                  <span className="lg:block lg:whitespace-nowrap">want to wear.</span>
+                </h1>
 
-            <p
-              className="enter t-lead mx-auto mt-6 max-w-[24rem] text-balance text-center sm:mt-8 sm:max-w-[34rem] lg:mx-0 lg:max-w-[33rem] lg:text-left lg:[@media(min-height:820px)]:mt-10"
-              style={d(220)}
-            >
-              Made like the brands they already buy, with your name on it.
-            </p>
+                <p
+                  className="enter t-lead mx-auto mt-6 max-w-[24rem] text-balance text-center sm:mt-8 sm:max-w-[34rem] lg:mx-0 lg:mt-6 lg:max-w-none lg:text-left lg:text-[clamp(1.125rem,3.5cqw,1.4375rem)] lg:leading-[1.35] xl:mt-9"
+                  style={d(200)}
+                >
+                  Made like the brands they already buy, with your name on it.
+                </p>
+              </div>
 
-            <div
-              className="enter relative z-10 mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:mt-10 lg:justify-start lg:[@media(min-height:820px)]:mt-12"
-              style={d(300)}
-            >
-              <Link href="/quote" className="btn-blue">
-                Start a collection <Arrow className="h-[14px] w-[19px]" />
-              </Link>
-              <Link href="/catalog" className="link-arrow">
-                <span className="link-u">Browse the catalog</span>
-                <Arrow className="h-[12px] w-[16px]" />
-              </Link>
+              <div
+                className="enter relative z-10 mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 lg:mt-6 lg:justify-start"
+                style={d(280)}
+              >
+                <Link href="/quote" className="btn-blue lg:px-7 lg:text-[15px] lg:tracking-[0.12em]">
+                  Start a collection <Arrow className="h-[13px] w-[18px]" />
+                </Link>
+                <Link href="/catalog" className="link-arrow lg:text-[15px] lg:tracking-[0.12em]">
+                  <span className="link-u">Browse the catalog</span>
+                  <Arrow className="h-[11px] w-[15px]" />
+                </Link>
+              </div>
+
+              {/* The promises: fine print under the actions, split by short hairlines. */}
+              <ul
+                aria-label="Every collection"
+                className="enter t-spec fg-muted relative z-10 mt-8 flex flex-col items-center gap-y-2 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-4 lg:absolute lg:inset-x-0 lg:top-full lg:mt-6 lg:flex-nowrap lg:justify-start"
+                style={d(360)}
+              >
+                {PROMISES.map((t, i) => (
+                  <li key={t} className="flex items-center gap-4 whitespace-nowrap">
+                    {i > 0 && <span aria-hidden className="hidden h-3 w-px bg-ink/30 sm:block" />}
+                    {t}
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            {/* The promises. */}
-            <ul
-              aria-label="Every collection"
-              className="enter t-uniform fg-muted relative z-10 mt-8 flex flex-col items-center gap-y-2 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-3 lg:mt-10 lg:justify-start lg:[@media(min-height:820px)]:mt-12"
-              style={d(360)}
-            >
-              {PROMISES.map((t, i) => (
-                <li key={t} className="flex items-center gap-3 whitespace-nowrap">
-                  {i > 0 && <span aria-hidden className="hidden sm:inline">·</span>}
-                  {t}
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Two portraits, staggered on a square beige plate. */}
