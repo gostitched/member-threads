@@ -1177,3 +1177,29 @@
 @media (prefers-reduced-motion: reduce) {
   .dropdown-menu { animation: none; }
 }
+
+/* Hero: a faint drafting grid behind the headline and photos, fading out at every edge
+   so it never meets the sticky header or the next section with a hard line. */
+section[aria-labelledby="hero-title"] {
+  isolation: isolate;
+}
+section[aria-labelledby="hero-title"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(19, 51, 39, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(19, 51, 39, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 14%, #000 72%, transparent),
+    radial-gradient(ellipse 75% 75% at 50% 45%, #000 30%, transparent 85%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 14%, #000 72%, transparent),
+    radial-gradient(ellipse 75% 75% at 50% 45%, #000 30%, transparent 85%);
+  mask-composite: intersect;
+}
