@@ -54,7 +54,7 @@ const script = Yellowtail({
   display: 'swap',
 });
 
-const TITLE = 'Member Threads | Custom Apparel Collections for Clubs, Teams & Organizations';
+const TITLE = 'Member Threads | Custom Apparel for Clubs, Teams & Organizations';
 const DESCRIPTION =
   'Retail-quality custom apparel for clubs, companies, nonprofits, teams and associations. Pick the pieces, then customize the colors, fabric, fit and finish. From 36 pieces.';
 
