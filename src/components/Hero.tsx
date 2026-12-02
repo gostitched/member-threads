@@ -3,7 +3,6 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import RosterLabel from '@/components/home/RosterLabel';
 import { Arrow } from '@/components/SiteHeader';
-import { PHOTOS } from '@/lib/photos';
 
 /**
  * The hero: the page's one display headline in the serif, "actually" in italic,
@@ -18,9 +17,28 @@ const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 const PROMISES = ['Premium Quality', 'Unlimited Customization', 'No Upcharges'] as const;
 
+/** The hero's own photographs (not the stock manifest in lib/photos). */
 const TILES = [
-  { photo: PHOTOS['hero-field-trio-portrait'], wrap: '' },
-  { photo: PHOTOS['segment-athletic-run-club'], wrap: 'translate-y-[12%]' },
+  {
+    photo: {
+      src: '/photos/hero-selfie-striped-crew.webp',
+      width: 768,
+      height: 1024,
+      alt: 'A woman in sunglasses holds up a phone for a selfie, wearing a green-striped crewneck with an embroidered chest graphic.',
+      objectPosition: '45% 50%',
+    },
+    wrap: '',
+  },
+  {
+    photo: {
+      src: '/photos/hero-chai-tote-door.webp',
+      width: 1290,
+      height: 1704,
+      alt: 'A woman opens a café door with a cream canvas tote, embroidered “chai society”, over her shoulder.',
+      objectPosition: '50% 50%',
+    },
+    wrap: 'translate-y-[12%]',
+  },
 ] as const;
 
 export default function Hero() {
