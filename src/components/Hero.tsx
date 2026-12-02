@@ -1,16 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
-import RosterLabel from '@/components/home/RosterLabel';
 import { Arrow } from '@/components/SiteHeader';
 
 /**
  * The hero: the page's one display headline in the serif, "actually" in italic,
  * one line of copy, the primary and a quiet link, then the three promises. Beside it two staggered portrait photographs on a square
- * beige plate (stacked and centred below lg), with the woven label ("Made for …") across
- * the plate's corner (it takes the organization's name once someone types it in
- * the chapter). Shares the header's container so every edge lines up with the
- * logo and the button. Server component (the label is a client island).
+ * beige plate (stacked and centred below lg), with the woven label ("Made for Chai Society",
+ * linking to their Instagram) across the plate's corner. Shares the header's container so every edge lines up with the
+ * logo and the button. Server component.
  */
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
@@ -122,7 +120,18 @@ export default function Hero() {
                 </div>
               ))}
             </div>
-            <RosterLabel className="absolute bottom-[3%] left-[2%] max-w-[min(92%,24rem)] sm:bottom-[4%]" />
+            {/* The woven label names the club in the photos and links to their Instagram. */}
+            <a
+              href="https://www.instagram.com/thechaisocietyaz/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="woven woven-lg group absolute bottom-[3%] left-[2%] max-w-[min(92%,24rem)] !whitespace-normal transition-colors hover:bg-ash focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:bottom-[4%]"
+            >
+              <span className="min-w-0 leading-tight [overflow-wrap:anywhere]">
+                Made for <span className="underline decoration-transparent underline-offset-[3px] transition-colors group-hover:decoration-current">Chai Society</span>
+                <span className="sr-only"> (opens their Instagram in a new tab)</span>
+              </span>
+            </a>
           </div>
 
         </div>
