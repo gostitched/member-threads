@@ -6,8 +6,8 @@ import { getCatalog } from '@/lib/catalog/api';
 import s from '@/components/catalog/page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Catalog | Stitched',
-  description: 'Every Stitched style, made to order for your group. Decoration and design included in one price per piece.',
+  title: 'The Goods | The Mitzvah Studio',
+  description: 'Every style, made to order for your collection. Decoration and design included in one price per piece.',
 };
 
 const d = (sec: number) => ({ '--d': `${sec}s` }) as CSSProperties;
@@ -23,7 +23,7 @@ export default async function CatalogPage() {
           <h1 className={s.title}>
             <span className="mask"><span className="hero-rise" style={d(0.3)}>Product Catalog</span></span>
           </h1>
-          <p className={s.lede}>Every style is made to order for your group, with decoration and design included in one transparent price.</p>
+          <p className={s.lede}>Every style is made to order for your collection, with decoration and design included in one transparent price.</p>
         </header>
         {products.length > 0 ? (
           <Library products={products} />

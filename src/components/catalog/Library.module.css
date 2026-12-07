@@ -9,8 +9,8 @@
 .side { grid-column: 1 / span 3; align-self: stretch; }
 .sticky { position: sticky; top: 7vw; padding-bottom: 2vw; }
 
-.groups { list-style: none; border-top: 1px solid rgb(17 17 17 / 0.12); }
-.groups li { border-bottom: 1px solid rgb(17 17 17 / 0.12); }
+.groups { list-style: none; border-top: 1px solid rgb(21 28 70 / 0.12); }
+.groups li { border-bottom: 1px solid rgb(21 28 70 / 0.12); }
 .group {
   position: relative;
   display: flex;
@@ -61,7 +61,7 @@
   font-weight: 500;
   letter-spacing: -0.02em;
   padding-bottom: 0.85vw;
-  border-bottom: 1px solid rgb(17 17 17 / 0.12);
+  border-bottom: 1px solid rgb(21 28 70 / 0.12);
 }
 .trayEmpty {
   margin-top: 0.85vw;
@@ -83,7 +83,7 @@
   align-items: center;
   gap: 0.8vw;
   padding: 0.5vw 0;
-  border-bottom: 1px solid rgb(17 17 17 / 0.12);
+  border-bottom: 1px solid rgb(21 28 70 / 0.12);
   animation: pickIn 0.5s var(--e-out) both;
 }
 @keyframes pickIn { from { opacity: 0; transform: translateY(0.6vw); } }
@@ -107,7 +107,7 @@
 .remove svg { width: 0.6vw; height: 0.6vw; fill: none; stroke: currentColor; stroke-width: 1.3px; overflow: visible; }
 .remove path { vector-effect: non-scaling-stroke; }
 @media (hover: hover) and (pointer: fine) {
-  .remove:hover { color: var(--ink); background: rgb(17 17 17 / 0.06); }
+  .remove:hover { color: var(--ink); background: rgb(21 28 70 / 0.06); }
 }
 
 .trayActions { display: flex; align-items: center; gap: 1.2vw; margin-top: 1.2vw; }
@@ -159,7 +159,7 @@
     overflow-x: auto;
     padding: 0 var(--margin);
     border-top: 0;
-    border-bottom: 1px solid rgb(17 17 17 / 0.12);
+    border-bottom: 1px solid rgb(21 28 70 / 0.12);
     scrollbar-width: none;
   }
   .groups::-webkit-scrollbar { display: none; }

@@ -1,11 +1,14 @@
 /* Stitched, rebuilt. Type and spacing are set in vw the way Sidejob sets them,
    so the page scales as one composition. Blue replaces Sidejob's yellow. */
 :root {
-  --paper: #F4F3F0;
-  --ink: #111111;
-  --ink-50: rgb(17 17 17 / 0.62); /* about #676767 on paper (5.4:1), so secondary text stays readable */
-  --night: #0B0B0C;
-  --blue: #000EEF;
+  --paper: #f9f7f1;
+  --ink: #151c46;
+  --ink-50: rgb(21 28 70 / 0.62); /* about #676767 on paper (5.4:1), so secondary text stays readable */
+  --night: #151c46;
+  --pink-soft: #fbdae5;
+  --blue-soft: #dce8f7;
+  --yellow-soft: #f5eedd;
+  --blue: #c8346e;
   --margin: 2.75vw;
   --gutter: 1.3889vw;
   /* Type scale (the only sizes the site uses). Tracking tightens as size grows. */
@@ -39,6 +42,13 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; letter-spacing: inherit; }
 img { display: block; max-width: 100%; }
 h1, h2, h3 { font-weight: 500; font-style: normal; text-wrap: balance; }
+
+/* ── Mitzvah type ──────────────────────────────────────────
+   Headings: Epilogue (heavy grotesk). A heading's second line switches to
+   Lora Italic, the same mix as the hero. Body stays Inter Tight. */
+h1, h2, .medium { font-family: var(--f-epilogue), sans-serif; font-weight: 800 !important; letter-spacing: -0.05em !important; }
+h1, h2 { line-height: 0.98 !important; }
+h2 > :nth-child(2) { font-family: var(--f-lora), serif; font-style: italic; font-weight: 400 !important; letter-spacing: -0.035em; }
 p { text-wrap: pretty; }
 ::selection { background: var(--blue); color: #fff; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
@@ -53,7 +63,9 @@ p { text-wrap: pretty; }
 .mask > * { display: block; }
 
 /* Blue square marker, Sidejob's yellow square in Stitched blue. */
-.marker { display: inline-block; width: 0.62em; height: 0.62em; background: var(--blue); border-radius: 0.08em; flex: none; }
+.marker { display: inline-block; width: 0.72em; height: 0.72em; background: var(--blue); flex: none;
+  /* Mitzvah decoration: a four-point sparkle in place of the square. */
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
 
 /* Printed photo: soft layered shadow and a slight radius, like a print on a table. */
 .print {
@@ -71,7 +83,7 @@ p { text-wrap: pretty; }
   display: inline-flex; align-items: center; gap: 0.35em;
   padding: 0.18em 0.32em 0.18em 0.22em; border-radius: 0.25vw;
   background: var(--blue); color: #fff; white-space: nowrap;
-  box-shadow: 0 0.4vw 1.6vw rgb(0 14 239 / 0.15);
+  box-shadow: 0 0.4vw 1.6vw rgb(200 52 110 / 0.15);
   transition: background-color 0.45s var(--e-out), transform 0.45s var(--e-out);
 }
 .btn-icon {
@@ -88,9 +100,9 @@ p { text-wrap: pretty; }
   padding: 1.6vw var(--margin);
   transition: transform 0.6s var(--e-out), background-color 0.45s var(--e-out);
 }
-.site-header[data-solid='true'] { background: rgb(244 243 240 / 0.92); backdrop-filter: blur(10px); }
+.site-header[data-solid='true'] { background: rgb(249 247 241 / 0.92); backdrop-filter: blur(10px); }
 .site-header[data-hidden='true'] { transform: translateY(-110%); }
-.hdr-logo img { height: 1.75vw; width: auto; }
+.hdr-logo img { height: 3.2vw; width: auto; }
 .hdr-nav { white-space: nowrap; font-size: var(--t-body); letter-spacing: -0.02em; position: relative; top: 0.2em; } /* drop the text so it lines up with the logo, offsetting the mask descender padding */
 .hdr-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 0.06em no-repeat; transition: background-size 0.45s var(--e-out); }
 .hdr-link:hover { background-size: 100% 0.06em; }
@@ -98,7 +110,7 @@ p { text-wrap: pretty; }
 @media (width <= 640px) {
   .site-header { grid-template-columns: 1fr auto; padding-block: calc(4vw + env(safe-area-inset-top)) 4vw; }
   .hdr-nav { display: none; }
-  .hdr-logo img { height: 6vw; }
+  .hdr-logo img { height: 11vw; }
 }
 
 /* Entrance: text rises 110% through its mask after a per-element delay. */
@@ -145,4 +157,4 @@ p { text-wrap: pretty; }
 
 /* Section rule: the hero's closing hairline, repeated between homepage sections
    so each starts below a clear edge. Same inset and weight as the hero's. */
-.section-rule { height: 1px; margin-inline: var(--margin); background: rgb(17 17 17 / 0.14); border: 0; }
+.section-rule { height: 1px; margin-inline: var(--margin); background: rgb(21 28 70 / 0.14); border: 0; }

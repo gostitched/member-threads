@@ -23,13 +23,13 @@
   line-height: 1;
   letter-spacing: var(--ls);
   white-space: nowrap;
-  filter: drop-shadow(0 0.3vw 0.9vw rgb(0 14 239 / 0.14));
+  filter: drop-shadow(0 0.3vw 0.9vw rgb(200 52 110 / 0.14));
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 .root[data-size='hero'] { --h: 5.4vw; --fs: calc(var(--t-medium) - 1px); --ls: -0.04em; --r: 0.4vw; --gap: 0.22vw; --pad: 2vw; --bar: 0.26vw; }
 @media (width <= 640px) {
-  .root { --h: 9.6vw; --r: 1vw; --gap: 0.6vw; --pad: 3.6vw; --bar: 0.6vw; filter: drop-shadow(0 1vw 2.6vw rgb(0 14 239 / 0.14)); }
+  .root { --h: 9.6vw; --r: 1vw; --gap: 0.6vw; --pad: 3.6vw; --bar: 0.6vw; filter: drop-shadow(0 1vw 2.6vw rgb(200 52 110 / 0.14)); }
   .root[data-size='hero'] { --h: 15vw; --r: 1.6vw; --gap: 0.8vw; --pad: 6vw; --bar: 0.9vw; }
 }
 .root:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }

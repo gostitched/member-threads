@@ -7,7 +7,7 @@ import { PROCESS } from '@/lib/content';
 import { useReveal } from '../Design/reveal';
 import s from './Process.module.css';
 
-const TITLE = ['How it works.', 'From your head to your hands.'] as const;
+const TITLE = ['How it works.', 'From first idea to the weekend.'] as const;
 
 /**
  * "How it works": the order as one line of five steps, no pictures.

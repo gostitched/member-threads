@@ -31,7 +31,7 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.gostitched.com';
 import { fastProduct } from './fast';
 import type { Catalog, CatalogBrand, CatalogProduct, CatalogSource } from './types';
 
-const KEY = process.env.STITCHED_CATALOG_KEY?.trim() || 'emb_live_gostitched_default';
+const KEY = process.env.STITCHED_CATALOG_KEY?.trim() || 'emb_live_NGvIwbuofqui3d54tGp97zcJ';
 const REVALIDATE_SECONDS = 60;
 /** Every catalog read carries this tag; `/api/revalidate` drops them all at once. */
 export const CATALOG_TAG = 'stitched-catalog';

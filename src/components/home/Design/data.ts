@@ -9,7 +9,7 @@ import { DESIGN } from '@/lib/content';
  * the rough idea on a legal pad (IdeaNote), the annotated design drawing, then
  * the crewneck on.
  */
-export const TITLE = ['Design included.', 'From sketch to final artwork.'] as const;
+export const TITLE = ['Design included.', 'From first sketch to final proof.'] as const;
 export const BODY = DESIGN.body;
 
 type Photo = { note?: true; src: string; alt: string; fit: 'cover' | 'contain'; ground: string; position?: string };
@@ -18,14 +18,14 @@ const PHOTOS: Photo[] = [
   // Drawn by IdeaNote; src/alt unused.
   { note: true, src: '', alt: '', fit: 'contain', ground: '#ECE8DF' },
   {
-    src: '/photos/chai-tech-crewneck.webp',
-    alt: 'A design drawing of the Chai Society crewneck, with handwritten notes on the collar, cuffs and embroidery.',
+    src: '/photos/sophie-working-drawing.svg',
+    alt: 'The working drawing of Sophie’s hoodie.',
     fit: 'contain',
     ground: '#ffffff',
   },
   {
-    src: '/photos/chai-hero-phone.webp',
-    alt: 'The finished Chai Society crewneck: sage stripes, white collar and cuffs, CHAI in appliqué and society in script.',
+    src: '/photos/sophie-piece-sweatset.webp',
+    alt: 'Sophie’s finished sweat set.',
     fit: 'cover',
     ground: '#e9e8e4',
     position: '50% 40%',

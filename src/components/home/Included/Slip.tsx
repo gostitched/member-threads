@@ -11,7 +11,7 @@ export default function Slip({ look, order, focus }: { look: Look; order: Custom
   return (
     <div className={s.paper}>
       <div className={s.slipHead}>
-        <img className={s.slipLogo} src="/logos/stitched-logo.png" alt="Stitched" width={1690} height={400} />
+        <img className={s.slipLogo} src="/tms-logo.svg" alt="The Mitzvah Studio" width={460} height={180} />
         <p className={s.slipTitle}>{SLIP.title}</p>
       </div>
       <div className={s.slipCols} aria-hidden>

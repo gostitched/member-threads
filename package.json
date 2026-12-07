@@ -1,9 +1,9 @@
 {
-  "name": "stitched-website",
+  "name": "mitzvah-framework-preview",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3013",
+    "dev": "next dev -p 3014",
     "build": "next build",
     "start": "next start"
   },

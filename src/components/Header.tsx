@@ -39,8 +39,8 @@ export default function Header() {
 
   return (
     <header className="site-header" data-hidden={hidden} data-solid={solid}>
-      <a href="/" className="hdr-logo hero-rise" aria-label="Stitched, home" style={{ ['--d' as string]: d(1.55) }}>
-        <span className="mask"><img src="/logos/stitched-logo.png" alt="Stitched" width={1690} height={400} /></span>
+      <a href="/" className="hdr-logo hero-rise" aria-label="The Mitzvah Studio, home" style={{ ['--d' as string]: d(1.55) }}>
+        <span className="mask"><img src="/tms-logo.svg" alt="The Mitzvah Studio" width={460} height={180} /></span>
       </a>
       {concept ? <NavConcepts v={concept} /> : (
       <nav aria-label="Sections" className="hdr-nav small">

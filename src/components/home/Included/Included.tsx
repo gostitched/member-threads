@@ -151,7 +151,7 @@ export default function Included() {
   const done = order.length;
   const swatch = (c: Callout): CSSProperties | undefined =>
     c.id === 'color' && look.colorSet
-      ? ({ '--swatch': COLORWAYS[look.color].body, '--swatch-ink': ['heather', 'cream'].includes(COLORWAYS[look.color].id) ? '#111' : '#fff' } as CSSProperties)
+      ? ({ '--swatch': COLORWAYS[look.color].body, '--swatch-ink': ['navy'].includes(COLORWAYS[look.color].id) ? '#fff' : '#151c46' } as CSSProperties)
       : undefined;
   const subOf = (c: Callout) => {
     if (c.id === 'color') return look.colorSet ? `${COLORWAYS[look.color].name} · next color` : c.add;

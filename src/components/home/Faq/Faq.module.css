@@ -4,7 +4,7 @@
    answers one step under that. Icon turn uses GKC's own icon easing, which
    is the site's --e-out (0.165, 0.84, 0.44, 1) at 0.3s. */
 .section {
-  --rule: 1px solid rgb(17 17 17 / 0.12);
+  --rule: 1px solid rgb(21 28 70 / 0.12);
   --inset: 1.4vw; /* text inset from the column rule, GKC's ~14px */
   padding-inline: var(--margin); /* rules run margin to margin, like the hairline above */
   background: var(--paper);
@@ -83,7 +83,7 @@
   font-size: var(--t-body);
   line-height: 1.35;
   letter-spacing: -0.02em;
-  color: rgb(17 17 17 / 0.62);
+  color: rgb(21 28 70 / 0.62);
 }
 
 /* The grid carries on, empty, beneath the list. */

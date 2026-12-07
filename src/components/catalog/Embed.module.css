@@ -12,7 +12,7 @@
   letter-spacing: -0.045em;
 }
 .title :global(.mask) { padding-bottom: 0.2em; margin-bottom: -0.2em; }
-.muted { color: rgb(17 17 17 / 0.6); }
+.muted { color: rgb(21 28 70 / 0.6); }
 
 .row {
   list-style: none;

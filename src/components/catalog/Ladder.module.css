@@ -28,7 +28,7 @@
   right: 0;
   top: 50%;
   height: 1px;
-  background: rgb(17 17 17 / 0.22);
+  background: rgb(21 28 70 / 0.22);
 }
 .fill { right: auto; width: calc(var(--half) + var(--p) * (100% - 2 * var(--half))); height: 2px; margin-top: -0.5px; background: var(--blue); }
 .tick {
@@ -83,7 +83,7 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   margin-top: 2.2vw;
-  border-top: 1px solid rgb(17 17 17 / 0.14);
+  border-top: 1px solid rgb(21 28 70 / 0.14);
 }
 .tier { position: relative; }
 .tier::before {

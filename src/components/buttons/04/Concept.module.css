@@ -18,7 +18,7 @@
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
-  outline: 1px solid rgb(17 17 17 / 0.3);
+  outline: 1px solid rgb(21 28 70 / 0.3);
   outline-offset: 0.2vw;
   transition: outline-width 0.6s cubic-bezier(0.363, 0.018, 0.023, 1.006),
     outline-offset 0.6s cubic-bezier(0.363, 0.018, 0.023, 1.006),
@@ -89,13 +89,13 @@
 .root:is(:focus-visible, :active, [data-phase='go']) .text { transform: translateX(calc(var(--h) + var(--g))); }
 .root:is(:focus-visible, :active, [data-phase='go']) .label { transform: translateX(0.25em); letter-spacing: calc(var(--ls) + 0.03em); }
 .root:is(:focus-visible, :active, [data-phase='go']) .hidden { transform: translateX(0); }
-.root:is(:active, [data-phase='go']) { outline-width: 0.5vw; outline-offset: 0.35vw; outline-color: rgb(17 17 17 / 0.1); }
+.root:is(:active, [data-phase='go']) { outline-width: 0.5vw; outline-offset: 0.35vw; outline-color: rgb(21 28 70 / 0.1); }
 @media (hover: hover) and (pointer: fine) {
   .root:hover .icon,
   .root:hover .text { transform: translateX(calc(var(--h) + var(--g))); }
   .root:hover .label { transform: translateX(0.25em); letter-spacing: calc(var(--ls) + 0.03em); }
   .root:hover .hidden { transform: translateX(0); }
-  .root:hover { outline-width: 0.5vw; outline-offset: 0.35vw; outline-color: rgb(17 17 17 / 0.1); }
+  .root:hover { outline-width: 0.5vw; outline-offset: 0.35vw; outline-color: rgb(21 28 70 / 0.1); }
   .root[data-size='hero']:hover { outline-width: 0.7vw; outline-offset: 0.5vw; }
 }
 

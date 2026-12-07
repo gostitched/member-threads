@@ -10,14 +10,14 @@ import s from './Included.module.css';
  * gostitched.com chapter (components/chapter/Hoodie.tsx): same geometry, same
  * paint order (sleeves → body → pocket → rib → hood → liner → neck →
  * decoration), same colourways. Changes for this site: the chest embroidery is
- * the Stitched logo in satin rather than a script face, the pocket print is set
+ * The Mitzvah Studio logo in satin rather than a script face, the pocket print is set
  * in the site's sans, and the focus marks are line-only (no small-caps labels).
  *
  * `look` is what the visitor has built; `focus` is the detail being pointed at,
  * drawn as a quiet blue preview of where it goes.
  */
 
-const BLUE = '#000EEF';
+const BLUE = '#c8346e';
 /** The Signature Hoodie mockup: black line art on white, 1:1 with the geometry's units. */
 const MOCKUP = '/garments/signature-hoodie.webp';
 /** Its silhouette, cut from the mockup itself, so colour never spills past its lines. */
@@ -27,10 +27,10 @@ const SHAPE = '/garments/signature-hoodie-mask.png';
 const LINER_SHAPE = '/garments/signature-hoodie-liner-mask.png';
 /** A box round the hood opening, in geometry units; the liner mask trims it to the opening. */
 const LINER_BOX = { x: 660, y: 200, width: 640, height: 380 };
-const LOGO = { src: '/logos/stitched-logo.png', x: 1205, y: 800, w: 262, h: 62 };
-const PATCH = { src: '/logos/stitched-mark.png', r: 80, mark: 92 };
+const LOGO = { src: '/tms-logo.svg', x: 1205, y: 790, w: 230, h: 90 };
+const PATCH = { src: '/tms-mark.svg', r: 80, mark: 92 };
 const PATCH_AT = (g: HoodieGeometry) => `translate(${g.marks.sleeveL[0] + 16} ${g.marks.sleeveL[1] - 40}) rotate(-12)`;
-const PRINT = { text: 'Est. 2026', x: 1272, y: 1580, size: 44, r: -6 };
+const PRINT = { text: 'Mazel tov', x: 1272, y: 1580, size: 44, r: -6 };
 const CUT = { w: 0, l: 0, band: 100 };
 
 export function describe(look: Look) {
@@ -38,9 +38,9 @@ export function describe(look: Look) {
   const bits = [
     look.liner && 'a contrast jersey hood liner',
     look.rib && 'contrast 2×2 rib',
-    look.embroidery && 'the Stitched logo embroidered in satin on the left chest',
-    look.print && 'Est. 2026 printed small at the corner of the pocket',
-    look.patch && 'a round Stitched patch on the sleeve',
+    look.embroidery && 'The Mitzvah Studio logo embroidered in satin on the left chest',
+    look.print && 'Mazel tov printed small at the corner of the pocket',
+    look.patch && 'a round Mitzvah Studio patch on the sleeve',
     look.construction && 'contrast topstitching',
   ].filter(Boolean);
   const body = look.colorSet ? `${c.name.toLowerCase()} heavyweight fleece` : 'undyed heavyweight fleece';
@@ -124,7 +124,7 @@ export default function Hoodie({ look, focus = null, uid }: { look: Look; focus?
             y={PRINT.y}
             transform={`rotate(${PRINT.r} ${PRINT.x} ${PRINT.y})`}
             textAnchor="end"
-            style={{ fontFamily: 'var(--font-sans), sans-serif', fontWeight: 500, letterSpacing: '-0.02em' }}
+            style={{ fontFamily: 'var(--f-lora), serif', fontStyle: 'italic', fontWeight: 500, letterSpacing: '-0.01em' }}
             fontSize={PRINT.size}
             fill={c.accent}
             fillOpacity="0.92"

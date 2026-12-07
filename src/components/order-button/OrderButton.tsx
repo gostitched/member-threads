@@ -9,7 +9,7 @@ import s from './OrderButton.module.css';
  * its arrow circle). Hover darkens it a touch; a click presses in and settles,
  * then goes to the order form.
  */
-export default function OrderButton({ label = 'Start Order' }: { label?: string }) {
+export default function OrderButton({ label = 'Start Creating' }: { label?: string }) {
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

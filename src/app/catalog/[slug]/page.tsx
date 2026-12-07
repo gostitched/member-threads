@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { product } = found;
   const image = product.images.find((i) => i.isPrimary) ?? product.images[0];
   return {
-    title: `${product.name} | Stitched`,
-    description: product.description?.split(/\n\s*\n/)[0]?.trim() || `${product.name}, made to order by Stitched. Decoration included, with free design.`,
+    title: `${product.name} | The Mitzvah Studio`,
+    description: product.description?.split(/\n\s*\n/)[0]?.trim() || `${product.name}, made to order by The Mitzvah Studio. Decoration included, with free design.`,
     ...(image ? { openGraph: { images: [{ url: image.url }] } } : {}),
   };
 }

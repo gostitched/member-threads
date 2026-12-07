@@ -7,22 +7,21 @@ export const ORDER_URL = 'https://app.gostitched.com/request';
 /** Origin of the dashboard app that serves the intake form (override for local dashboards). */
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.gostitched.com';
 /** The framed intake form itself (embed contract v1), the same document gostitched.com frames. */
-export const REQUEST_FORM_URL = `${APP_URL}/embed/v1/form?embed=true`;
-export const EMAIL = 'hello@gostitched.com';
+export const REQUEST_FORM_URL = `${APP_URL}/embed/v1/form?embed=true&key=emb_live_NGvIwbuofqui3d54tGp97zcJ`;
+export const EMAIL = 'hello@themitzvahstudio.com';
 export const INSTAGRAM = 'https://www.instagram.com/gostitched/';
 
 export const NAV = [
-  { href: '/about', label: 'About' },
-  { href: '/#process', label: 'Process' },
-  { href: '/catalog', label: 'Catalog' },
+  { href: '/#process', label: 'How It Works' },
+  { href: '/catalog', label: 'The Goods' },
   { href: '/#faq', label: 'FAQ' },
 ];
 
 export const HERO = {
-  line: 'Apparel collections made from scratch for your brand. Decoration and design are included in one flat rate.',
-  meta: 'Made to order',
+  line: 'Custom collections for Bar, Bat and B’nai Mitzvahs, designed around the kid and made to wear long after the party.',
+  meta: 'Made from scratch',
   /** Hero headline, one entry per line. */
-  title: ['Your imagination.', 'Down to the last stitch.'],
+  title: ['Your party.', 'Your collection.'],
 };
 
 export const ABOUT = {
@@ -41,31 +40,25 @@ export const SERVICES = {
 
 export const DESIGN = {
   title: 'Design included.',
-  body: 'Our in-house design team works with you from concept through final artwork, at no additional cost.',
+  body: 'One designer on our team owns the collection from first sketch to final proof, at no additional cost.',
   steps: [
-    { title: 'Send us your idea', body: 'A sketch on a napkin, a reference photo or one sentence about what you want is enough to start.' },
-    { title: 'Work with a designer', body: 'A graphic designer on our team takes your idea and draws up the design for your order.' },
-    { title: 'Revise until you love it', body: 'Ask for changes until it’s right. None of it is billed by the hour.' },
+    { title: 'Tell us about the kid', body: 'Their colors, what they wear, the venue, the vibe. A planner’s deck or a few screenshots is plenty.' },
+    { title: 'Meet your designer', body: 'One designer on our team owns the collection from first sketch to final proof.' },
+    { title: 'Revise together', body: 'Change the colors, the pieces, the artwork. Design is part of the collection, never billed by the hour.' },
   ],
 };
 
 export const PROCESS = [
-  { title: 'Send us your idea', body: 'A screenshot, sketch, reference, or just a rough idea. Whatever you have, we’ll take it from there.' },
-  { title: 'We design it with you', body: 'Our in-house design team develops your concept from scratch. Revisions are included until it’s exactly right.' },
-  { title: 'One price, all included', body: 'Your quote covers design, development, and all decoration at one flat price per piece. No decoration upcharges.' },
-  { title: 'We make it', body: 'Your collection goes into production with premium materials, custom details, and strict quality control.' },
-  { title: 'Delivered to you', body: 'Finished, packed, and delivered to your chapter house, office, or event, ready to wear.' },
+  { title: 'Tell us about the kid', body: 'Their colors, what they wear, the venue, the vibe. A planner’s deck or a few screenshots is plenty.' },
+  { title: 'Meet your designer', body: 'One designer on our team owns the collection from first sketch to final proof.' },
+  { title: 'Revise together', body: 'Change the colors, the pieces, the artwork. Design is part of the collection, never billed by the hour.' },
+  { title: 'Approve it', body: 'You sign off on every piece and the full collection price before anything is made.' },
+  { title: 'We make it', body: 'We cut, sew and finish every piece from scratch, then deliver the collection ready for the weekend.' },
 ];
 
 export const WORK = [
-  {
-    id: 'upstate', name: 'SUNY Upstate', sector: 'Medical school',
-    note: 'A signature hoodie for SUNY Upstate Medical University’s Norton College of Medicine: the wordmark embroidered on the chest, the whole campus drawn across the back.',
-  },
-  {
-    id: 'chai', name: 'Chai Society', sector: 'Apparel collection',
-    note: 'An embroidered striped crewneck, matching shorts and a tote: a collection for Chai Society, the Scottsdale nonprofit for Jewish women in their 20s and 30s.',
-  },
+  { id: 'rachel', name: 'Game-day jersey', sector: 'Bat Mitzvah', note: 'A mesh football jersey with her name in script across the back.' },
+  { id: 'ava', name: 'Bouquet hoodie', sector: 'Bat Mitzvah', note: 'A cream hoodie with an embroidered bouquet across the back.' },
 ];
 
 export const FOUNDER = {
@@ -77,14 +70,14 @@ export const FOUNDER = {
 };
 
 export const FAQ = [
-  { q: 'What can you make?', a: 'Tees, hoodies, crewnecks, quarter-zips, polos, jackets, caps and totes, decorated with embroidery, screen printing, chenille patches, appliqué and more. If you can describe it, we’ll figure out how to make it.' },
-  { q: 'Is design included?', a: 'Yes. Our in-house design team works with you from concept through final artwork, with revisions until it’s exactly right, at no additional cost.' },
-  { q: 'What costs extra?', a: 'Custom tags, labels, bags and packaging are quoted separately. Embroidery, extra decoration, extra locations, setup and design are all in the garment price.' },
-  { q: 'Where do I see prices?', a: 'Every catalog style lists its price per piece, with decoration included. The more you order, the lower it goes. Custom-made pieces are priced on your quote.' },
-  { q: 'What’s the minimum?', a: 'It depends on the garment. Each catalog style lists its minimum, and a custom quote states the exact number.' },
-  { q: 'What do I need to get started?', a: 'A screenshot, sketch, reference, or just a rough idea. Whatever you have, we’ll take it from there.' },
-  { q: 'How long does it take?', a: '6–8 weeks for delivery. Some styles can be expedited for an additional cost.' },
-  { q: 'Where do you deliver?', a: 'Finished, packed, and delivered to your chapter house, office, or event, ready to wear.' },
+  { q: 'What can you make?', a: 'Heavyweight hoodies, sweatpants, pajama pants, baby tees, jerseys, hats, matching sets, totes and more, finished with chenille, puff print, embroidery, satin script and more.' },
+  { q: 'What does a collection cost?', a: 'Cost comes down to the pieces you choose and how many of each. You can price any product in our catalog, and most collections land between $5k and $10k.' },
+  { q: 'Does customizing cost extra?', a: 'No. Embroidery, extra print spots, custom colors and design are all built into one clear price, quoted up front.' },
+  { q: 'Is design included?', a: 'Yes. One designer on our team owns the collection from first sketch to final proof. Design is never billed by the hour.' },
+  { q: 'How far out should we start?', a: '8 to 12 weeks. Tighter dates are sometimes possible. Tell us yours and we check it first.' },
+  { q: 'Is there a minimum?', a: 'It depends on the piece. Each product in the catalog lists its own minimum. Under it? Reach out anyway and we’ll see what we can do.' },
+  { q: 'What do I need to get started?', a: 'Their colors, what they wear, the venue, the vibe. A planner’s deck or a few screenshots is plenty.' },
+  { q: 'Who actually makes it?', a: 'We do. Made by Stitched, our own design and production team. No blanks with a logo pressed on.' },
 ];
 
 export const LABELS = [

@@ -25,23 +25,16 @@ const byId = (id: string) => WORK.find((w) => w.id === id)!;
 
 const PROJECTS: Project[] = [
   {
-    id: 'upstate',
-    name: byId('upstate').name,
-    // Drawing shows front and back side by side; frame the front of the hoodie.
-    drawing: {
-      src: '/photos/upstate-drawing.webp',
-      style: { position: 'absolute', height: '92%', width: 'auto', maxWidth: 'none', top: '4%', left: '-3%' },
-    },
-    made: { src: '/photos/upstate-flat-lay.webp', style: { objectPosition: '50% 55%' } },
+    id: 'rachel',
+    name: byId('rachel').name,
+    drawing: { src: '/photos/sophie-piece-jersey.svg', style: { width: '100%', height: '100%', objectFit: 'cover' } },
+    made: { src: '/photos/jersey-rachel-26.webp', style: { objectPosition: '50% 35%' } },
   },
   {
-    id: 'chai',
-    name: byId('chai').name,
-    drawing: {
-      src: '/photos/chai-tech-crewneck.webp',
-      style: { width: '100%', height: '100%', objectFit: 'contain' },
-    },
-    made: { src: '/photos/chai-front-back.webp', style: { objectPosition: '50% 40%' } },
+    id: 'ava',
+    name: byId('ava').name,
+    drawing: { src: '/photos/sophie-piece-sweatset.svg', style: { width: '100%', height: '100%', objectFit: 'cover' } },
+    made: { src: '/photos/hoodie-ava-bouquet.webp', style: { objectPosition: '50% 55%' } },
   },
 ];
 
@@ -219,10 +212,22 @@ export default function SketchCard() {
 
   return (
     <section ref={root} className={s.hero} aria-labelledby="h04-title">
-      <h1 id="h04-title" className={s.title}>
-        <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.1s' }}>{t0}</span></span>
+      {/* Heavy grotesk with one italic serif word, a hand-drawn loop and a sparkle:
+          the Truus headline treatment (Details), in the Studio's words and colours. */}
+      <h1 id="h04-title" className={s.title} aria-label={`${t0} ${t1}`}>
+        <span className={s.sticker} aria-hidden><span className={s.stickerMark} /></span>
+        <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.1s' }}>your <em className={s.serif}>party.</em></span></span>
         <span className={s.line2}>
-          <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.18s' }}>{t1}</span></span>
+          <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.18s' }}>your&nbsp;</span></span>
+          <span className={s.ringWord}>
+            <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.24s' }}>collection.</span></span>
+            <svg className={s.ring} viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden>
+              <path pathLength={1} d="M520 22 C 430 4, 150 8, 60 40 C -10 66, 20 132, 210 146 C 380 158, 590 136, 586 80 C 583 38, 470 18, 300 20 C 230 21, 170 26, 130 34" />
+            </svg>
+            <svg className={s.sparkle} viewBox="0 0 40 40" aria-hidden>
+              <path d="M20 0 C 21.5 13, 27 18.5, 40 20 C 27 21.5, 21.5 27, 20 40 C 18.5 27, 13 21.5, 0 20 C 13 18.5, 18.5 13, 20 0 Z" />
+            </svg>
+          </span>
         </span>
       </h1>
 

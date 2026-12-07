@@ -9,7 +9,7 @@
 
 export const COPY = {
   title: ['One price.', 'Everything included.'],
-  body: 'Custom apparel used to mean picking a blank and paying extra for every change. Stitched builds each piece from scratch instead, so the fit, fabric, color, trims, and decoration are all yours to shape, at the price we quote up front.',
+  body: 'Embroidery, extra print spots, custom colors and design are all built into one clear price, quoted up front. What you see is what you pay, with no surprise fees added later.',
   hint: 'Click a detail to add it. Still $0.',
   hintTouch: 'Tap a detail to add it. Still $0.',
   reset: 'Start over',
@@ -36,17 +36,17 @@ export const CALLOUTS: Callout[] = [
   { id: 'color', word: 'Color', add: 'Custom-dyed body', line: 'Custom color, {color}', pin: [700, 930] },
   { id: 'patch', word: 'Patch', add: 'Submark patch, sleeve', line: 'Custom patch', pin: [455, 1200] },
   { id: 'construction', word: 'Construction', add: 'Contrast topstitching', line: 'Contrast topstitch', pin: [1262, 1330] },
-  { id: 'print', word: 'Print', add: 'Est. 2026, pocket corner', line: 'Pocket print', pin: [1000, 1500] },
+  { id: 'print', word: 'Print', add: 'Mazel tov, pocket corner', line: 'Pocket print', pin: [1000, 1500] },
   { id: 'rib', word: 'Rib', add: 'Contrast 2×2 heavy rib', line: '2×2 heavy rib', pin: [300, 1690] },
 ];
 
 export type Colorway = { id: string; name: string; body: string; accent: string; edge: string; heather?: boolean };
 
 export const COLORWAYS: Colorway[] = [
-  { id: 'heather', name: 'Heather', body: '#C2C1BD', accent: '#1F2B45', edge: '#ECE5D4', heather: true },
-  { id: 'forest', name: 'Forest', body: '#2E3F33', accent: '#ECE5D4', edge: '#2E3F33' },
-  { id: 'navy', name: 'Navy', body: '#1F2B45', accent: '#ECE5D4', edge: '#1F2B45' },
-  { id: 'cream', name: 'Cream', body: '#E6DECB', accent: '#2E3F33', edge: '#E6DECB' },
+  { id: 'cream', name: 'Cream', body: '#F1EBDD', accent: '#C8346E', edge: '#F1EBDD' },
+  { id: 'pink', name: 'Ballet', body: '#F4C9D7', accent: '#151C46', edge: '#F4C9D7' },
+  { id: 'sky', name: 'Sky', body: '#C9DBF1', accent: '#151C46', edge: '#C9DBF1' },
+  { id: 'navy', name: 'Navy', body: '#151C46', accent: '#FBDAE5', edge: '#151C46' },
 ];
 
 export type Look = Record<Exclude<Custom, 'color'>, boolean> & { color: number; colorSet: boolean };

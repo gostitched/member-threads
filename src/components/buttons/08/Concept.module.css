@@ -35,18 +35,18 @@
 }
 .photoInner {
   display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
-  box-shadow: 0 0.6vw 1.6vw rgb(17 17 17 / 0.16);
+  box-shadow: 0 0.6vw 1.6vw rgb(21 28 70 / 0.16);
   transition: box-shadow 0.4s var(--e-out);
 }
 .photoInner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.wrap.hot .photoInner { box-shadow: 0 0 0 0.16vw var(--paper), 0 0 0 0.28vw var(--blue), 0 0.6vw 1.6vw rgb(17 17 17 / 0.16); }
+.wrap.hot .photoInner { box-shadow: 0 0 0 0.16vw var(--paper), 0 0 0 0.28vw var(--blue), 0 0.6vw 1.6vw rgb(21 28 70 / 0.16); }
 
 /* Header: one small photo tucked behind the button that peeks out on hover. */
 .peek {
   position: absolute; left: 0; top: 50%; z-index: 1;
   width: 2.3vw; height: 2.3vw; margin-top: -1.15vw;
   border-radius: 50%; overflow: hidden; pointer-events: none;
-  box-shadow: 0 0 0 0.12vw var(--paper), 0 0.3vw 0.8vw rgb(17 17 17 / 0.18);
+  box-shadow: 0 0 0 0.12vw var(--paper), 0 0.3vw 0.8vw rgb(21 28 70 / 0.18);
   transform: translateX(0.6vw) scale(0.6); opacity: 0;
   transition: transform 0.55s var(--e-soft), opacity 0.3s var(--e-out);
 }

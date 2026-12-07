@@ -27,7 +27,7 @@ export default function Buttons() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '10px 12px', color: '#fff', flexWrap: 'wrap' }}>
         {OPTIONS.map((x, j) => (
           <button key={x.n} onClick={() => setI(j)} title={x.name}
-            style={{ width: 34, height: 30, borderRadius: 6, background: j === i ? '#000EEF' : '#333', color: '#fff' }}>{j + 1}</button>
+            style={{ width: 34, height: 30, borderRadius: 6, background: j === i ? '#c8346e' : '#333', color: '#fff' }}>{j + 1}</button>
         ))}
         <span style={{ marginLeft: 12 }}>{o.name} <span style={{ opacity: 0.5 }}>· after {o.ref}</span></span>
         <span style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}>
