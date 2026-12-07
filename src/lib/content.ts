@@ -138,7 +138,7 @@ export const ABOUT_STORY = {
     'The Mitzvah Studio started inside Stitched, a custom apparel studio that designs and makes clothes from the fabric up. Families and planners kept asking for Mitzvah apparel that didn’t look like a giveaway, so we gave it a studio of its own.',
     'Ethan started Stitched in 2023, making apparel for his college clubs. Instead of picking blanks from a catalog, he worked directly with manufacturers to build garments from scratch: the fabric, the fit, the color, the label inside the neck.',
     'Then the Bar and Bat Mitzvah requests started. Not giveaways, but pieces that matched the rest of a very designed weekend, the kind a 13-year-old would actually keep wearing. What was out there was mostly wholesale hoodies with a logo pressed on.',
-    'So the Studio designs the collection around the kid, and Stitched makes every piece.',
+    'So The Mitzvah Studio designs the collection around the kid, and Stitched makes every piece.',
     'One designer per family, our own production team, and one price per piece with decoration and design included. You sign off on every piece and the full collection price before anything is made.',
   ],
   lead: 3,
