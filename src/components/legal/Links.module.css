@@ -25,4 +25,6 @@
   .panels { margin-top: 14vw; }
   .panels p + p { margin-top: 3vw; }
   .links { gap: 2vw 6vw; }
+  /* Taller hit area for thumbs (about 44px), without moving the row. */
+  .links a { display: inline-block; padding-block: 3.2vw; margin-block: -3.2vw; }
 }

@@ -35,7 +35,7 @@ export default function Footer() {
           <p className={s.label}>The Mitzvah Studio</p>
           <ul>
             {NAV.filter((n) => n.label !== 'Process').map((n) => (
-              <li key={n.href}><a href={n.label === 'FAQ' ? '/faq' : n.href}>{n.label}</a></li>
+              <li key={n.href}><a href={n.href}>{n.label}</a></li>
             ))}
           </ul>
         </div>

@@ -20,6 +20,16 @@
 .root:hover { background: color-mix(in srgb, var(--order-bg, var(--blue)), #000 14%); }
 .root:focus-visible { outline: 2px solid var(--order-bg, var(--blue)); outline-offset: 3px; }
 
+/* Tablets: the desktop vw sizes run too small here (an 8px label at 768),
+   so the pill keeps a floor. */
+@media (641px <= width <= 1024px) {
+  .root { --size: max(2.6vw, 36px); font-size: max(calc(var(--t-body) - 1px), 13px); }
+}
 @media (width <= 640px) {
   .root { --size: 9.6vw; font-size: calc(var(--t-xs) - 1px); }
+}
+/* Touch sizes: the tap area reaches 44px tall without changing the drawn pill. */
+@media (width <= 1024px) {
+  .root { position: relative; }
+  .root::after { content: ''; position: absolute; inset: min(0px, calc(50% - 22px)) 0; }
 }

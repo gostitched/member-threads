@@ -42,7 +42,7 @@
 .all:hover { background: color-mix(in srgb, var(--blue), #000 14%); }
 
 @media (width <= 640px) {
-  .section { padding-block: 12vw; }
+  .section { padding-block: 12vw 20vw; } /* the same air under it as the other section breaks */
   .row { grid-template-columns: 1fr 1fr; gap: 2vw; margin-top: 10vw; }
   .foot { margin-top: 8vw; }
   .all { --size: 11vw; font-size: calc(var(--t-body) - 1px); }

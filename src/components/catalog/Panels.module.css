@@ -109,6 +109,27 @@
   .note { margin-top: 5vw; }
   .chartWrap { margin-inline: calc(-1 * var(--margin)); padding-inline: var(--margin); }
   .chart th, .chart td { padding: 3vw 2.4vw; }
+  /* The row labels hold still while the sizes scroll under them; a paper strip
+     covers the margin to their left so nothing shows through there. */
+  .chart th[scope='row'], .chart thead th:first-child {
+    position: sticky;
+    left: 0; /* from the wrap's padding edge, so it holds at the page margin */
+    z-index: 1;
+    padding-right: 3vw;
+    background: var(--paper);
+  }
+  .chart th[scope='row']::before, .chart thead th:first-child::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    right: 100%;
+    width: var(--margin);
+    background: var(--paper);
+  }
+  /* The in / cm switch: a 44px tap without changing its size. */
+  .units button { position: relative; }
+  .units button::after { content: ''; position: absolute; inset: -14px -4px; }
   .methods { grid-template-columns: 1fr 1fr; }
   .methods li { padding: 3vw 0; font-size: var(--t-xs); }
 }

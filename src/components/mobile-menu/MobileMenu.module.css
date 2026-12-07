@@ -3,7 +3,9 @@
 @media (width <= 640px) {
   .toggle {
     display: grid; place-items: center;
-    width: 11vw; height: 11vw; margin: -2vw -2.5vw -2vw 0;
+    /* At least 44px to tap; the right margin keeps the bars on the page margin. */
+    width: max(11vw, 44px); height: max(11vw, 44px);
+    margin: -2vw calc((6.2vw - max(11vw, 44px)) / 2 - 0.1vw) -2vw 0;
     position: relative; z-index: 2;
   }
   .bars { position: relative; width: 6.2vw; height: 2.6vw; }

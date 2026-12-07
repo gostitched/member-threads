@@ -28,7 +28,7 @@ export default function Page() {
         </header>
       </div>
       <hr className="section-rule" />
-      <Faq items={FAQ} title="Everything else." id="questions" />
+      <Faq items={FAQ} title="All the answers." id="questions" />
       <JsonLd data={faqPage()} />
     </>
   );

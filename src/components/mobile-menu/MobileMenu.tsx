@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { NAV } from '@/lib/content';
+import { lenis } from '../SmoothScroll';
 import s from './MobileMenu.module.css';
 
 /**
@@ -17,9 +18,12 @@ export default function MobileMenu({ onToggle }: { onToggle?: (open: boolean) =>
     if (!open) return;
     const html = document.documentElement;
     html.style.overflow = 'hidden';
+    // Lenis drives wheel/trackpad scrolling itself, so overflow alone doesn't
+    // hold the page still behind the sheet: pause it too.
+    lenis?.stop();
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     window.addEventListener('keydown', onKey);
-    return () => { html.style.overflow = ''; window.removeEventListener('keydown', onKey); };
+    return () => { html.style.overflow = ''; lenis?.start(); window.removeEventListener('keydown', onKey); };
   }, [open, onToggle]);
 
   return (

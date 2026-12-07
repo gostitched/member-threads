@@ -183,24 +183,23 @@
   .main { margin-top: 5vw; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2vw; }
 
-  .lib[data-tray] { padding-bottom: 22vw; }
+  /* Sticky to the foot of the window while the grid is in view, then it parks
+     under the last row, so it never sits over the closing card or the footer.
+     Out of the flow (and out of sight) until something is picked. */
   .bar {
-    position: fixed;
-    left: var(--margin);
-    right: var(--margin);
+    position: sticky;
     bottom: calc(4vw + env(safe-area-inset-bottom));
     z-index: 10001;
-    display: flex;
+    display: none;
     align-items: center;
     gap: 3vw;
+    margin-top: 6vw;
     padding: 2.4vw 2.4vw 2.4vw 3vw;
     border-radius: 3vw;
     background: #fff;
     box-shadow: 0 0.6vw 1.2vw rgb(0 0 0 / 0.06), 0 3vw 8vw rgb(0 0 0 / 0.12);
-    transform: translateY(calc(100% + 8vw));
-    transition: transform 0.6s var(--e-out);
   }
-  .lib[data-tray] .bar { transform: none; }
+  .lib[data-tray] .bar { display: flex; animation: barIn 0.6s var(--e-out) both; }
   .barThumbs { display: flex; }
   .barThumb {
     width: 9vw;
@@ -212,5 +211,11 @@
   .barThumb + .barThumb { margin-left: -3.5vw; }
   .barThumb img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
   .barCount { flex: 1; font-size: var(--t-xs); }
-  .quote { --size: 10vw; font-size: calc(var(--t-xs) - 1px); }
+  .quote { --size: 10vw; font-size: calc(var(--t-xs) - 1px); position: relative; }
+  /* A 44px tap around the pill without changing its size. */
+  .quote::after { content: ''; position: absolute; inset: -4px -2px; border-radius: 999px; }
+}
+@keyframes barIn { from { opacity: 0; transform: translateY(4vw); } }
+@media (prefers-reduced-motion: reduce) {
+  .bar { animation: none !important; }
 }

@@ -20,6 +20,10 @@
   --e-out: cubic-bezier(0.165, 0.84, 0.44, 1);
   --e-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* Tablets: the desktop vw sizes would set body text near 9px, so give the small sizes a floor. */
+@media (641px <= width <= 1024px) {
+  :root { --t-small: max(1.6vw, 16px); --t-body: max(1.2vw, 14px); --t-xs: max(1.05vw, 12.5px); }
+}
 @media (width <= 640px) {
   :root { --margin: 7vw; --gutter: 4vw; --t-h2: 10vw; --t-medium: 7vw; --t-small: 4.3vw; --t-body: 4vw; --t-xs: 3.6vw; }
 }
@@ -111,10 +115,22 @@ p { text-wrap: pretty; }
 .hdr-end { justify-self: end; display: flex; align-items: center; gap: 4vw; }
 .hdr-end > .mask, .hdr-logo { position: relative; z-index: 2; }
 .hdr-cta { font-size: var(--t-body); letter-spacing: -0.02em; }
+/* Tablets: the desktop vw sizes run too small here (9px nav at 768), so the
+   header keeps floors. The nav stays centred clear of the logo and pill. */
+@media (641px <= width <= 1024px) {
+  .hdr-logo img { height: max(3.2vw, 32px); }
+  .hdr-nav { font-size: max(var(--t-body), 13px); }
+  /* 44px to tap: inline padding grows the links' hit area without moving
+     anything; the underline stays on the text. */
+  .hdr-logo { padding-block: max(0px, (44px - max(3.2vw, 32px)) / 2); }
+  .hdr-nav .mask { overflow: visible; }
+  .hdr-link { padding-block: 14px; background-origin: content-box; background-clip: content-box; }
+}
 @media (width <= 640px) {
   .site-header { grid-template-columns: 1fr auto; padding-block: calc(4vw + env(safe-area-inset-top)) 4vw; }
   .hdr-nav { display: none; }
   .hdr-logo img { height: 11vw; }
+  .hdr-logo { padding-block: max(0px, (44px - 11vw) / 2); } /* 44px to tap at 360 */
 }
 
 /* Entrance: text rises 110% through its mask after a per-element delay. */
@@ -136,6 +152,8 @@ p { text-wrap: pretty; }
 .card-bob { will-change: transform; }
 .hero-foot { position: absolute; inset: auto 0 2.2vw 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 4vw; }
 .hero-line { max-width: 23vw; }
+/* Tablets: 23vw is only about 175px at iPad width, so give the intro line room for three lines. */
+@media (641px <= width <= 1024px) { .hero-line { max-width: 44vw; } }
 .hero-meta { display: flex; gap: 2vw; white-space: nowrap; }
 .hero-meta .mask, .hero-line .mask { display: inline-block; }
 

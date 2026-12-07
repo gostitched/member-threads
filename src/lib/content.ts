@@ -15,15 +15,15 @@ export const INSTAGRAM = 'https://www.instagram.com/themitzvahstudio/';
 export const NAV = [
   { href: '/about', label: 'About' },
   { href: '/catalog', label: 'Catalog' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/faq', label: 'FAQ' },
   { href: '/inspiration', label: 'Inspiration' },
 ];
 
 export const HERO = {
-  line: 'Custom collections for Bar, Bat and B’nai Mitzvahs, designed around the kid and made to wear long after the party.',
+  line: 'Custom apparel collections for Bar, Bat and B’nai Mitzvahs, designed around the kid and made to wear long after the party.',
   meta: 'Made from scratch',
   /** Hero headline, one entry per line. */
-  title: ['Your party.', 'Your collection.'],
+  title: ['Mitzvah apparel,', 'with no limitations.'],
 };
 
 export const ABOUT = {

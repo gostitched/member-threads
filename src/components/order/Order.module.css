@@ -230,6 +230,10 @@
   .stepsList ol { margin-top: 2.4vw; }
   .stepsList .stepItem { grid-template-columns: 9vw minmax(0, 1fr); padding: 3.4vw 0; row-gap: 1vw; }
 
+  /* Taller taps for the text links (Add more styles, the email). */
+  .textLink { position: relative; }
+  .textLink::after { content: ''; position: absolute; inset: -12px -4px; }
+
   .frame { border-radius: 3vw; }
   .loading { padding: 6vw 0; }
   .fallback { gap: 6vw; padding: 8vw 0; }

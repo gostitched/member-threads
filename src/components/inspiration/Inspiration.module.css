@@ -76,6 +76,10 @@
 }
 @media (width <= 640px) {
   .wall { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 78vw; }
+  /* Thumb-sized hit areas (about 44px) for the filters and the flip, drawn the same. */
+  .pieces button { position: relative; }
+  .pieces button::after { content: ''; position: absolute; inset: -3.4vw -2vw; }
+  .flip::after { content: ''; position: absolute; inset: -2.4vw -1vw; }
 }
 @media (prefers-reduced-motion: reduce) {
   .piece img { transition: none; }

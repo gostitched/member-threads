@@ -76,6 +76,21 @@ export default function SketchCard() {
   const [front, setFront] = useState(0);
   const [back, setBack] = useState(0);
   const [showingBack, setShowingBack] = useState(false);
+  // The card's focus ring shows only when Tab brought focus there. Chrome's own
+  // :focus-visible guess sometimes fires on a click, which drew a flat box around
+  // the turning card.
+  const [kbdFocus, setKbdFocus] = useState(false);
+  const tabbed = useRef(false);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Tab') tabbed.current = true; };
+    const onPointer = () => { tabbed.current = false; };
+    window.addEventListener('keydown', onKey, true);
+    window.addEventListener('pointerdown', onPointer, true);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('pointerdown', onPointer, true);
+    };
+  }, []);
   const frontRef = useRef(0);
   const sideRef = useRef(false);
 
@@ -216,11 +231,11 @@ export default function SketchCard() {
           the Truus headline treatment (Details), in the Studio's words and colours. */}
       <h1 id="h04-title" className={s.title} aria-label={`${t0} ${t1}`}>
         <span className={s.sticker} aria-hidden><span className={s.stickerMark} /></span>
-        <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.1s' }}>your <em className={s.serif}>party.</em></span></span>
+        <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.1s' }}>mitzvah <em className={s.serif}>apparel,</em></span></span>
         <span className={s.line2}>
-          <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.18s' }}>your&nbsp;</span></span>
+          <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.18s' }}>with no&nbsp;</span></span>
           <span className={s.ringWord}>
-            <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.24s' }}>collection.</span></span>
+            <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.24s' }}>limitations.</span></span>
             <svg className={s.ring} viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden>
               <path pathLength={1} d="M520 22 C 430 4, 150 8, 60 40 C -10 66, 20 132, 210 146 C 380 158, 590 136, 586 80 C 583 38, 470 18, 300 20 C 230 21, 170 26, 130 34" />
             </svg>
@@ -234,8 +249,10 @@ export default function SketchCard() {
       <div className={s.stage}>
         <button
           type="button"
-          className={s.cardBtn}
+          className={kbdFocus ? `${s.cardBtn} ${s.kbd}` : s.cardBtn}
           onClick={() => flipRef.current()}
+          onFocus={() => setKbdFocus(tabbed.current)}
+          onBlur={() => setKbdFocus(false)}
           aria-label={`Flip the card. Showing ${showingBack ? MADE.toLowerCase() : IDEA.toLowerCase()} for ${PROJECTS[visible].name}.`}
         >
           <div ref={cardRef} className={s.card}>
