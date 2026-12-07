@@ -4,6 +4,7 @@ import DesignBoard from '@/components/home/Design/DesignBoard';
 import Process from '@/components/home/Process/Process';
 import Faq from '@/components/home/Faq/Faq';
 import CatalogSection from '@/components/catalog/CatalogSection';
+import { JsonLd, organization, website } from '@/lib/schema';
 
 /** The hero's hairline, between every section after it. */
 const Rule = () => <hr className="section-rule" />;
@@ -22,6 +23,7 @@ export default function Home() {
       <CatalogSection />
       <Rule />
       <Faq />
+      <JsonLd data={[organization(), website()]} />
     </>
   );
 }

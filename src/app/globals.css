@@ -101,12 +101,15 @@ p { text-wrap: pretty; }
   transition: transform 0.6s var(--e-out), background-color 0.45s var(--e-out);
 }
 .site-header[data-solid='true'] { background: rgb(249 247 241 / 0.92); backdrop-filter: blur(10px); }
+.site-header[data-menu='true'] { z-index: 10003; } /* over the hero's tabs while the menu sheet is open */
 .site-header[data-hidden='true'] { transform: translateY(-110%); }
 .hdr-logo img { height: 3.2vw; width: auto; }
 .hdr-nav { white-space: nowrap; font-size: var(--t-body); letter-spacing: -0.02em; position: relative; top: 0.2em; } /* drop the text so it lines up with the logo, offsetting the mask descender padding */
 .hdr-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 0.06em no-repeat; transition: background-size 0.45s var(--e-out); }
 .hdr-link:hover { background-size: 100% 0.06em; }
-.hdr-cta { justify-self: end; font-size: var(--t-body); letter-spacing: -0.02em; }
+.hdr-end { justify-self: end; display: flex; align-items: center; gap: 4vw; }
+.hdr-end > .mask, .hdr-logo { position: relative; z-index: 2; }
+.hdr-cta { font-size: var(--t-body); letter-spacing: -0.02em; }
 @media (width <= 640px) {
   .site-header { grid-template-columns: 1fr auto; padding-block: calc(4vw + env(safe-area-inset-top)) 4vw; }
   .hdr-nav { display: none; }

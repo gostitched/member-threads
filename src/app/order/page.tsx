@@ -1,26 +1,32 @@
 import type { Metadata } from 'next';
-import OrderPanel from '@/components/order/OrderPanel';
+import OrderView, { type Pick } from '@/components/order/OrderPanel';
+import { getCatalog } from '@/lib/catalog/api';
+import { views } from '@/components/catalog/data';
 import { CLOSING } from '@/lib/content';
-import s from '@/components/order/Order.module.css';
 
 export const metadata: Metadata = {
-  title: 'Start an order | Stitched',
-  description: 'Tell us what you want made, your sizes and your deadline. A sketch, a photo or a sentence is enough.',
+  title: 'Start your collection | The Mitzvah Studio',
+  description: 'Tell us what you have in mind and when you need it. We’ll call you to work out the details.',
+  alternates: { canonical: '/order' },
 };
 
-/** Start an order: the closing line as the headline, then the order panel. */
-export default function Page() {
-  const lines = CLOSING.line.split(/(?<=\.)\s+/);
-  return (
-    <section className={s.page} aria-labelledby="order-title">
-      <h1 id="order-title" className={s.title}>
-        {lines.map((line, i) => (
-          <span key={line} className="mask">
-            <span className="hero-rise" style={{ ['--d' as string]: `${0.1 + i * 0.08}s` }}>{line}</span>
-          </span>
-        ))}
-      </h1>
-      <OrderPanel />
-    </section>
-  );
+/** Every style's name and thumbnail, so the page can show what was picked. Empty if the dashboard is down. */
+async function allPicks(): Promise<Pick[]> {
+  try {
+    const { products } = await getCatalog();
+    return products.map((p) => ({ slug: p.slug, name: p.name, thumb: views(p).front?.thumbUrl ?? null }));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Start an order: the intake form, opened straight away. Styles arrive as
+ * `?items=slug,slug` (the catalog's "Get a quote", a style page's "Start Order")
+ * and from the visitor's collection; the form starts with them added.
+ */
+export default async function Page({ searchParams }: { searchParams: Promise<{ items?: string }> }) {
+  const params = await searchParams;
+  const items = (params.items ?? '').split(',').map((s) => s.trim()).filter((s) => /^[a-z0-9-]{1,80}$/.test(s)).slice(0, 40);
+  return <OrderView urlItems={items} catalog={await allPicks()} headline={CLOSING.line} />;
 }

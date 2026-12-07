@@ -60,6 +60,13 @@ async function getJson<T>(url: string): Promise<{ status: number; body: T | null
 
 const nothing = (source: CatalogSource, brand: CatalogBrand | null): Catalog => ({ source, brand, products: [] });
 
+/**
+ * Thrown when the dashboard can't be read. Throwing (rather than returning an empty
+ * catalog) is deliberate: during a background refresh Next keeps serving the last good
+ * page, and during a deploy the build fails instead of going live with no products.
+ */
+export class CatalogUnavailableError extends Error {}
+
 /** Every product placed on this site, featured first as the dashboard orders them. */
 export async function getCatalog(): Promise<Catalog> {
   const products: CatalogProduct[] = [];
@@ -72,15 +79,16 @@ export async function getCatalog(): Promise<Catalog> {
       );
       if (!body) {
         console.error('[catalog] the dashboard refused the catalog read', { status });
-        return nothing('unavailable', null);
+        throw new CatalogUnavailableError(`catalog read refused (${status})`);
       }
       brand = body.catalog.brand;
       products.push(...body.products.map(fastProduct));
       if (!body.page.more) break;
     }
   } catch (error) {
+    if (error instanceof CatalogUnavailableError) throw error;
     console.error('[catalog] could not reach the dashboard', { appUrl: APP_URL, error });
-    return nothing('unavailable', null);
+    throw new CatalogUnavailableError('could not reach the dashboard', { cause: error });
   }
 
   if (products.length === 0) return nothing('empty', brand);

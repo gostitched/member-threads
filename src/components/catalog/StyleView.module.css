@@ -6,7 +6,9 @@
 }
 
 /* ── The sketch, large, on its tinted card ────────────────── */
-.stageCol { grid-column: 1 / span 7; position: sticky; top: 6.6vw; }
+/* The sketch card and the view thumbnails sit above the page grain (fixed
+   canvas, z 9999) so the drawings stay clean; the grain shows only around them. */
+.stageCol { grid-column: 1 / span 7; position: sticky; top: 6.6vw; z-index: 10000; }
 .stage {
   position: relative;
   aspect-ratio: 1;
@@ -93,7 +95,7 @@
 .copy p + p { margin-top: 0.7em; }
 
 /* Views: PrimeAsia's colourway thumbnails, here front and back. */
-.thumbs { display: flex; gap: 0.6vw; margin-top: 2.2vw; }
+.thumbs { position: relative; z-index: 10000; display: flex; gap: 0.6vw; margin-top: 2.2vw; }
 .thumb {
   width: 7.4vw;
   padding: 0.4vw 0.4vw 0.5vw;
@@ -175,4 +177,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .stage, .info [data-a] { animation: none; }
+}
+
+/* Phones: taller taps for the text-size links. */
+@media (width <= 640px) {
+  .back, .collect { position: relative; }
+  .back::after, .collect::after { content: ''; position: absolute; inset: -12px -4px; }
 }

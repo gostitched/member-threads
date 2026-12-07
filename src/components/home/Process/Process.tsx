@@ -16,8 +16,9 @@ const TITLE = ['How it works.', 'From first idea to the weekend.'] as const;
  * steps sit in columns over a hairline timeline marked with a "+" at every
  * step. In turn, each step's number, title and text rise
  * (y 20 → 0) in turn while its stretch of line draws from the left and the
- * "+" at its end turns 720°. Plays once when the row reaches 85% of the
- * viewport (about 1.6s in all) and stays. Steps start 0.5 units apart; line and marker
+ * "+" at its end turns 720°.  Plays once when the row crosses the
+ * viewport's bottom edge (about 0.7s in all, so all five are in before the row
+ * is mid-screen) and stays. Steps start 0.15 units apart; line and marker
  * run 0.4, number 0.2, title 0.2 from +0.1, text 0.25 from +0.15. The
  * reference's pinned black-stripe exit is left out.
  */
@@ -37,12 +38,12 @@ export default function Process() {
       // scroll position, so all five steps show whenever the row is on screen.
       const tl = gsap.timeline({
         defaults: { ease: 'power2.out' },
-        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+        scrollTrigger: { trigger: el, start: 'top bottom', once: true },
       });
       tl.timeScale(1.5);
       steps.forEach((step, i) => {
         const q = gsap.utils.selector(step);
-        const t = i * 0.5;
+        const t = i * 0.15;
         tl.fromTo(q('[data-line]'), { scaleX: 0 }, { scaleX: 1, duration: 0.4 }, t)
           .fromTo(q('[data-plus]'), { rotation: -720 }, { rotation: 0, duration: 0.4 }, t)
           .fromTo(q('[data-num]'), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.2 }, t)
@@ -58,6 +59,7 @@ export default function Process() {
       <header className={s.head}>
         <h2 id="process-title" className={s.title}>
           <span className="mask"><span data-rise>{TITLE[0]}</span></span>
+          <span className="sr-only">{' '}</span>
           <span className={`mask ${s.muted}`}><span data-rise>{TITLE[1]}</span></span>
         </h2>
       </header>

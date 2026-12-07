@@ -1,12 +1,6 @@
-/* Shared by the catalog pages. The page rises in from 5svh as the wipe opens
-   (PrimeAsia's enter: autoAlpha 0 → 1, y 5svh → 0, with the bands). */
+/* Shared by the catalog pages. */
 .page {
-  padding: 9.5vw var(--margin) 8vw;
-  animation: enter 0.9s var(--e-out) 0.12s backwards; /* backwards only: a transform animation left filling would trap the fixed tray bar */
-}
-@keyframes enter {
-  from { opacity: 0; transform: translateY(5svh); }
-  to { opacity: 1; transform: none; }
+  padding: 7.1vw var(--margin) 4vw; /* under the header by about a side margin; the footer closes the page */
 }
 
 .head {
@@ -39,7 +33,7 @@
 }
 
 @media (width <= 640px) {
-  .page { padding: 28vw var(--margin) 16vw; }
+  .page { padding: 28vw var(--margin) 8vw; }
   .head { display: block; margin-bottom: 7vw; }
   .lede { margin-top: 4vw; text-align: left; }
 }

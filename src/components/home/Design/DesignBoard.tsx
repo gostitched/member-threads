@@ -46,6 +46,7 @@ export default function DesignBoard() {
       <header className={s.head}>
         <h2 id="design-board-title" className={s.title}>
           <span className="mask"><span data-rise>{TITLE[0]}</span></span>
+          <span className="sr-only">{' '}</span>
           <span className={`mask ${s.muted}`}><span data-rise>{TITLE[1]}</span></span>
         </h2>
         <p className={s.lede} data-lines>{BODY}</p>

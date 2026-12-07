@@ -7,7 +7,16 @@
 
 /* ── The groups: a quiet list, sticky beside the grid ─────── */
 .side { grid-column: 1 / span 3; align-self: stretch; }
-.sticky { position: sticky; top: 7vw; padding-bottom: 2vw; }
+.sticky {
+  position: sticky;
+  top: 7vw;
+  padding-bottom: 2vw;
+  /* Never taller than the window: the collection list scrolls inside, so
+     "Get a quote" stays in view however many styles are picked. */
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100svh - 7vw);
+}
 
 .groups { list-style: none; border-top: 1px solid rgb(21 28 70 / 0.12); }
 .groups li { border-bottom: 1px solid rgb(21 28 70 / 0.12); }
@@ -52,7 +61,7 @@
 .group:focus-visible { outline-offset: -2px; }
 
 /* ── The collection, under the groups ─────────────────────── */
-.tray { margin-top: 3vw; }
+.tray { margin-top: 3vw; display: flex; flex-direction: column; min-height: 0; }
 .trayTitle {
   display: flex;
   align-items: baseline;
@@ -73,7 +82,8 @@
 }
 .picks {
   list-style: none;
-  max-height: 40vh;
+  flex: 0 1 auto;
+  min-height: 3.6vw;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -151,7 +161,7 @@
 @media (width <= 640px) {
   .lib { display: block; }
   .side { margin-inline: calc(-1 * var(--margin)); }
-  .sticky { position: static; padding: 0; }
+  .sticky { position: static; padding: 0; display: block; max-height: none; }
   /* Groups: one row that scrolls sideways, under a hairline. */
   .groups {
     display: flex;

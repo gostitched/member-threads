@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import About, { type TitleConcept } from '@/components/about/About';
 
 export const metadata: Metadata = {
-  title: 'About | Stitched',
-  description: 'Stitched was founded by Ethan Scher to make truly custom, high-quality apparel accessible: made from scratch, one all-inclusive price, design included.',
+  title: 'About | The Mitzvah Studio',
+  description: 'The Mitzvah Studio designs custom Bar, Bat and B’nai Mitzvah collections around the kid, and Stitched makes every piece from scratch. One designer per family, design included.',
+  alternates: { canonical: '/about' },
 };
 
 /** The About page: a calm one-pager, linked from the header nav. */

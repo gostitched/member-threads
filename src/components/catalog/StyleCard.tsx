@@ -3,7 +3,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import type { CatalogProduct } from '@/lib/catalog/types';
 import { fromPrice, views } from './data';
-import { useWipe } from './Wipe';
 import s from './StyleCard.module.css';
 
 /**
@@ -11,7 +10,6 @@ import s from './StyleCard.module.css';
  * (Details voyTQPKp3dU0hluXAXxpWK): the object centred, the name bottom-left, one
  * small fact bottom-right. Hover crossfades to the back view (0.75s, the reference's
  * texture swap); the card rises in when it reaches the viewport, 25ms apart.
- * A click plays the panel wipe into the style page.
  */
 export default function StyleCard({
   product,
@@ -28,11 +26,10 @@ export default function StyleCard({
   eager?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const { onLinkClick } = useWipe();
   const { front, back } = views(product);
   const price = fromPrice(product);
   const href = `/catalog/${product.slug}`;
-  // The style page shows the large drawing: start it loading while the wipe runs.
+  // The style page shows the large drawing: start it loading before the click lands.
   const preload = () => {
     for (const v of [front, back]) if (v) { const img = new Image(); img.src = v.url; }
   };
@@ -54,16 +51,16 @@ export default function StyleCard({
         className={s.link}
         onPointerEnter={preload}
         onFocus={preload}
-        onClick={(e) => { preload(); onLinkClick(e, href); }}
+        onClick={preload}
       >
         <span className={s.stage} data-flip={back ? '' : undefined}>
           {front && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className={s.front} src={front.thumbUrl} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+            <img className={s.front} src={front.thumbUrl} alt={front.alt || `Front of the ${product.name}`} width={600} height={600} loading={eager ? 'eager' : 'lazy'} decoding="async" />
           )}
           {back && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className={s.back} src={back.thumbUrl} alt="" loading="lazy" decoding="async" />
+            <img className={s.back} src={back.thumbUrl} alt={back.alt || `Back of the ${product.name}`} width={600} height={600} loading="lazy" decoding="async" />
           )}
         </span>
         <span className={s.foot}>

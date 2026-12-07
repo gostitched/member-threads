@@ -1,17 +1,36 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import type { CatalogProduct } from '@/lib/catalog/types';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Ladder from '@/components/catalog/Ladder';
 import { Decoration, LeadTime, Panel, SizeChart } from '@/components/catalog/Panels';
 import StyleCard from '@/components/catalog/StyleCard';
 import StyleView from '@/components/catalog/StyleView';
-import { WipeLink, WipeReveal } from '@/components/catalog/Wipe';
-import { fromPrice, specRows } from '@/components/catalog/data';
+import { GROUPS, fromPrice, specRows } from '@/components/catalog/data';
 import { getCatalog, getProduct } from '@/lib/catalog/api';
-import { flatBreaks } from '@/lib/catalog/util';
+import { flatBreaks, includedDecoration, isThin } from '@/lib/catalog/util';
+import { JsonLd, breadcrumbs, product as productLd } from '@/lib/schema';
 import s from '@/components/catalog/page.module.css';
 import st from '@/components/catalog/style.module.css';
 
 type Props = { params: Promise<{ slug: string }> };
+
+/** Old slug → new slug, for styles renamed in the dashboard. Only used once the old slug stops resolving. */
+const RENAMED: Record<string, string> = { 'heavyweight-hoodie': 'signature-hoodie' };
+
+/** Build every style at deploy; the dashboard's revalidate ping refreshes them, and new slugs render on first visit. */
+export async function generateStaticParams() {
+  const { products } = await getCatalog();
+  return products.map((p) => ({ slug: p.slug }));
+}
+
+/** Same category first, then the same group (e.g. Hoodies & Crewnecks). None beats an unrelated pick (a hat suggesting leggings). */
+function similarTo(product: CatalogProduct, all: CatalogProduct[]): CatalogProduct[] {
+  const group = GROUPS.find((g) => g.cats.includes(product.category ?? ''));
+  const others = all.filter((p) => p.slug !== product.slug && p.images.length > 0);
+  const sameCat = others.filter((p) => product.category && p.category === product.category);
+  const sameGroup = others.filter((p) => !sameCat.includes(p) && group?.cats.includes(p.category ?? ''));
+  return [...sameCat, ...sameGroup].slice(0, 4);
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await getProduct((await params).slug);
@@ -19,9 +38,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { product } = found;
   const image = product.images.find((i) => i.isPrimary) ?? product.images[0];
   return {
-    title: `${product.name} | The Mitzvah Studio`,
-    description: product.description?.split(/\n\s*\n/)[0]?.trim() || `${product.name}, made to order by The Mitzvah Studio. Decoration included, with free design.`,
-    ...(image ? { openGraph: { images: [{ url: image.url }] } } : {}),
+    title: `Custom ${product.name} | The Mitzvah Studio`,
+    description: product.description?.split(/\n\s*\n/)[0]?.trim() || `Custom ${product.name}, made to order by The Mitzvah Studio. Decoration and design included in one price per piece.`,
+    alternates: { canonical: `/catalog/${product.slug}` },
+    ...(isThin(product) ? { robots: { index: false, follow: true } } : {}),
+    ...(image ? { openGraph: { url: `/catalog/${product.slug}`, images: [{ url: image.url, alt: product.name }] } } : {}),
   };
 }
 
@@ -29,24 +50,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function StylePage({ params }: Props) {
   const { slug } = await params;
   const [found, catalog] = await Promise.all([getProduct(slug), getCatalog()]);
-  if (!found) notFound();
+  // getCatalog throws if the dashboard is unreachable, so reaching here means the
+  // catalog loaded and this slug really isn't in it: only then redirect or 404.
+  if (!found) {
+    if (catalog.source === 'live' && RENAMED[slug]) permanentRedirect(`/catalog/${RENAMED[slug]}`);
+    notFound();
+  }
   const { product } = found;
 
   const breaks = flatBreaks(product.pricing);
   const minimum = product.minimumOrderQuantity ?? breaks[0]?.minQuantity ?? null;
   const specs = specRows(product, minimum);
-  const others = catalog.products.filter((p) => p.slug !== product.slug);
-  const similar = [
-    ...others.filter((p) => p.category && p.category === product.category),
-    ...others.filter((p) => !p.category || p.category !== product.category),
-  ].slice(0, 4);
+  const similar = similarTo(product, catalog.products);
   const hasChart = Object.keys(product.sizeChart).length > 0;
 
   return (
     <>
-      <WipeReveal key={`reveal-${slug}`} />
       <div className={s.page} key={slug}>
-        <StyleView product={product} price={fromPrice(product)} specs={specs} total={catalog.products.length} />
+        <StyleView product={product} price={fromPrice(product)} specs={specs} />
 
         <div className={st.panels}>
           {breaks.length > 0 && (
@@ -56,7 +77,7 @@ export default async function StylePage({ params }: Props) {
           )}
           {product.leadTimeDays && (
             <Panel title="When you’ll have it." id="catalog-lead">
-              <LeadTime lead={product.leadTimeDays} />
+              <LeadTime product={product} />
             </Panel>
           )}
           {hasChart && (
@@ -64,7 +85,7 @@ export default async function StylePage({ params }: Props) {
               <SizeChart chart={product.sizeChart} unit={product.sizeChartUnit} />
             </Panel>
           )}
-          {product.decorationMethods.length > 0 && (
+          {includedDecoration(product.decorationMethods).length > 0 && (
             <Panel title="Decoration, included." id="catalog-decoration">
               <Decoration methods={product.decorationMethods} />
             </Panel>
@@ -75,7 +96,7 @@ export default async function StylePage({ params }: Props) {
           <section className={st.similar} aria-labelledby="catalog-similar">
             <div className={st.similarHead}>
               <h2 id="catalog-similar" className={st.similarTitle}>Similar styles.</h2>
-              <WipeLink href="/catalog" className={st.all}>See all styles</WipeLink>
+              <a href="/catalog" className={st.all}>See all styles</a>
             </div>
             <ul className={st.row}>
               {similar.map((p, i) => (
@@ -85,6 +106,7 @@ export default async function StylePage({ params }: Props) {
           </section>
         )}
       </div>
+      <JsonLd data={[productLd(product), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Catalog', path: '/catalog' }, { name: product.name, path: `/catalog/${product.slug}` }])]} />
     </>
   );
 }

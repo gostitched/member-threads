@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import OrderButton from './order-button/OrderButton';
 import { NAV } from '@/lib/content';
 import NavConcepts, { type NavConcept } from './nav/NavConcepts';
+import MobileMenu from './mobile-menu/MobileMenu';
 
 /**
  * Logo left, the sections as one comma-separated line in the middle, the
@@ -18,6 +19,7 @@ export default function Header() {
   const d = (s: number) => `${s - (home ? 1.15 : 1.3)}s`;
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
+  const [menu, setMenu] = useState(false);
   // Preview: ?nav=1…5 swaps in a nav concept (see nav/NavConcepts.tsx).
   const [concept, setConcept] = useState<NavConcept | null>(null);
   useEffect(() => {
@@ -30,7 +32,8 @@ export default function Header() {
     const onScroll = () => {
       const y = window.scrollY;
       setSolid(y > 40);
-      if (Math.abs(y - last) > 6) { setHidden(y > last && y > 200); last = y; }
+      // Leaves as soon as you scroll down, so it never rides along with the page first.
+      if (Math.abs(y - last) > 6) { setHidden(y > last && y > 6); last = y; }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -38,7 +41,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="site-header" data-hidden={hidden} data-solid={solid}>
+    <header className="site-header" data-hidden={hidden && !menu} data-solid={solid && !menu} data-menu={menu}>
       <a href="/" className="hdr-logo hero-rise" aria-label="The Mitzvah Studio, home" style={{ ['--d' as string]: d(1.55) }}>
         <span className="mask"><img src="/tms-logo.svg" alt="The Mitzvah Studio" width={460} height={180} /></span>
       </a>
@@ -54,10 +57,13 @@ export default function Header() {
       </nav>
       )}
       {/* The order button: a plain blue pill. Padded mask so the pill's press doesn't clip. */}
-      <span className="mask hdr-cta hdr-cta-pill">
-        <span className="hero-rise" style={{ ['--d' as string]: d(1.55) }}>
-          <OrderButton />
+      <span className="hdr-end">
+        <span className="mask hdr-cta hdr-cta-pill">
+          <span className="hero-rise" style={{ ['--d' as string]: d(1.55) }}>
+            <OrderButton />
+          </span>
         </span>
+        <MobileMenu onToggle={setMenu} />
       </span>
     </header>
   );

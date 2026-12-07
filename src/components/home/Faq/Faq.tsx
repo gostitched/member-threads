@@ -16,11 +16,12 @@ import s from './Faq.module.css';
  * (cubic-bezier(0.33, 1, 0.68, 1) = power2.out) while the plus turns 45°
  * into an ×. Hover tints the label and icon blue.
  */
-export default function Faq() {
+/** Defaults to the homepage FAQ; category pages pass their own questions and heading. */
+export default function Faq({ items = FAQ, title = 'Any questions?', id = 'faq' }: { items?: { q: string; a: string[] }[]; title?: string; id?: string } = {}) {
   const uid = useId().replace(/:/g, '');
   const root = useRef<HTMLElement>(null);
   const wraps = useRef<(HTMLDivElement | null)[]>([]);
-  const [open, setOpen] = useState<boolean[]>(() => FAQ.map(() => false));
+  const [open, setOpen] = useState<boolean[]>(() => items.map(() => false));
   useReveal(root);
 
   useEffect(() => {
@@ -55,16 +56,16 @@ export default function Faq() {
   };
 
   return (
-    <section ref={root} id="faq" className={s.section} aria-labelledby={`${uid}-title`}>
+    <section ref={root} id={id} className={s.section} aria-labelledby={`${uid}-title`}>
       <div className={s.grid}>
         <div className={s.side}>
           <h2 id={`${uid}-title`} className={s.title}>
-            <span className="mask"><span data-rise>Any questions?</span></span>
+            <span className="mask"><span data-rise>{title}</span></span>
           </h2>
         </div>
 
         <ul className={s.list}>
-          {FAQ.map((f, i) => (
+          {items.map((f, i) => (
             <li key={f.q} className={s.item}>
               <h3 className={s.h}>
                 <button
@@ -90,7 +91,7 @@ export default function Faq() {
                 inert={!open[i] || undefined}
               >
                 <div className={s.inner}>
-                  <p className={s.a}>{f.a}</p>
+                  {f.a.map((para) => <p key={para} className={s.a}>{para}</p>)}
                 </div>
               </div>
             </li>

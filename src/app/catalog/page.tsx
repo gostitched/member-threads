@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import Library from '@/components/catalog/Library';
-import { WipeReveal } from '@/components/catalog/Wipe';
 import { getCatalog } from '@/lib/catalog/api';
 import s from '@/components/catalog/page.module.css';
 
 export const metadata: Metadata = {
-  title: 'The Goods | The Mitzvah Studio',
-  description: 'Every style, made to order for your collection. Decoration and design included in one price per piece.',
+  title: 'Catalog | The Mitzvah Studio',
+  description: 'Every Mitzvah Studio style, made to order for your collection. Decoration and design included in one price per piece.',
+  alternates: { canonical: '/catalog' },
 };
 
 const d = (sec: number) => ({ '--d': `${sec}s` }) as CSSProperties;
@@ -17,7 +17,6 @@ export default async function CatalogPage() {
   const { products } = await getCatalog();
   return (
     <>
-      <WipeReveal />
       <div className={s.page}>
         <header className={s.head}>
           <h1 className={s.title}>
