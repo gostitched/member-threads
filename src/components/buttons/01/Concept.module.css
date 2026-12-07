@@ -1,0 +1,106 @@
+/* Concept 01: Vooban accent button (label cell + separate arrow square).
+   Timings and easings are Vooban's: 0.3s slabs, 0.3s/1.8 stagger between
+   layers, 0.05s master delay on the arrow cell. */
+.root {
+  --dur-med: 0.3s;
+  --ease-out: cubic-bezier(0, 0.25, 0, 1);
+  --ease-in: cubic-bezier(0.9, 0, 1, 1);
+  --master-delay: 0.05s;
+  --h: 3.3vw;
+  --fs: calc(var(--t-small) - 1px); /* button text: 1px under the nav */
+  --ls: -0.03em;
+  --r: 0.25vw;
+  --gap: 0.14vw;
+  --pad: 1.05vw;
+  display: inline-flex;
+  gap: var(--gap);
+  height: var(--h);
+  font-size: var(--fs);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--ls);
+  color: #fff;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.root[data-size='hero'] { --h: 5.4vw; --fs: calc(var(--t-medium) - 1px); --ls: -0.04em; --r: 0.4vw; --gap: 0.22vw; --pad: 2vw; }
+@media (width <= 640px) {
+  .root { --h: 9.6vw; --r: 1vw; --gap: 0.6vw; --pad: 3.6vw; }
+  .root[data-size='hero'] { --h: 15vw; --r: 1.6vw; --gap: 0.8vw; --pad: 6vw; }
+}
+.root:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.cell {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+  clip-path: inset(0 round var(--r));
+}
+.label { padding-inline: var(--pad); }
+.icon { width: var(--h); flex: none; }
+
+/* Layers: blue rest (before), ink hover (after), blue click (flash). */
+.cell::before,
+.cell::after,
+.flash {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 round var(--r));
+}
+.cell::before { z-index: -3; background: var(--blue); }
+.cell::after { z-index: -2; background: var(--ink); transform: translateY(100%); }
+.flash { z-index: -1; background: var(--blue); transform: translateY(100%); }
+
+.label::before { transition: transform var(--dur-med) var(--ease-out) calc(var(--dur-med) / 1.8); }
+.label::after { transition: transform var(--dur-med) var(--ease-in); }
+.icon::before { transition: transform var(--dur-med) var(--ease-out) calc(var(--dur-med) / 1.8 + var(--master-delay)); }
+.icon::after { transition: transform var(--dur-med) var(--ease-in) var(--master-delay); }
+.flash { transition: transform 0.3s var(--ease-in); }
+
+/* "On" state: pointer hover, keyboard focus, touch press, and while clicking. */
+.root:is(:focus-visible, :active, [data-phase='go']) .label::before {
+  transform: scale(0.9); transition-delay: 0s; transition-timing-function: var(--ease-in);
+}
+.root:is(:focus-visible, :active, [data-phase='go']) .label::after {
+  transform: translate(0); transition-delay: calc(var(--dur-med) / 1.8); transition-timing-function: var(--ease-out);
+}
+.root:is(:focus-visible, :active, [data-phase='go']) .icon::before {
+  transform: scale(0.85); transition-delay: var(--master-delay); transition-timing-function: var(--ease-in);
+}
+.root:is(:focus-visible, :active, [data-phase='go']) .icon::after {
+  transform: translate(0); transition-delay: calc(var(--dur-med) / 1.8 + var(--master-delay)); transition-timing-function: var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .root:hover .label::before { transform: scale(0.9); transition-delay: 0s; transition-timing-function: var(--ease-in); }
+  .root:hover .label::after { transform: translate(0); transition-delay: calc(var(--dur-med) / 1.8); transition-timing-function: var(--ease-out); }
+  .root:hover .icon::before { transform: scale(0.85); transition-delay: var(--master-delay); transition-timing-function: var(--ease-in); }
+  .root:hover .icon::after { transform: translate(0); transition-delay: calc(var(--dur-med) / 1.8 + var(--master-delay)); transition-timing-function: var(--ease-out); }
+}
+
+/* Click: blue rises back over the ink (swap ink -> blue). */
+.root[data-phase='go'] .flash { transform: translate(0); transition: transform 0.32s var(--ease-out) 0.26s; }
+.root[data-phase='go'] .icon .flash { transition-delay: calc(0.26s + var(--master-delay)); }
+
+.text { position: relative; }
+
+.arrow {
+  position: absolute;
+  width: 46%;
+  height: 46%;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.arrowIn { transform: translate(-150%, 150%); }
+.root[data-phase='go'] .arrowOut { transform: translate(150%, -150%); transition-delay: 0.08s; }
+.root[data-phase='go'] .arrowIn { transform: translate(0, 0); transition-delay: 0.18s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow { transition: none; }
+  .root[data-phase='go'] .arrowOut { transform: none; }
+  .root[data-phase='go'] .arrowIn { transform: translate(-150%, 150%); }
+}

@@ -1,0 +1,126 @@
+/* 05 · Order panel (after Mecha Capital's "Join the revolution" overlay). */
+
+/* ── Trigger ──────────────────────────────────────────── */
+.trigger {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; flex-direction: column; justify-content: space-between;
+  width: 22vw; height: 7vw; padding: 0.8vw 0.8vw 1.05vw 1.2vw; border-radius: 0.25vw;
+  background: var(--blue); color: var(--paper); text-decoration: none; white-space: nowrap;
+  font-size: calc(var(--t-medium) - 1px); letter-spacing: -0.04em; line-height: 1; text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.45s var(--e-out);
+}
+/* Mecha's hover: an ink fill rises from the bottom edge */
+.trigger::after {
+  content: ''; position: absolute; inset: auto 0 0 0; height: 0; z-index: -1;
+  background: var(--ink); transition: height 0.6s cubic-bezier(0.86, 0, 0.27, 0.98);
+}
+.icon { width: 1.15vw; height: auto; align-self: flex-end; flex: none; overflow: visible; }
+.icon path { fill: none; stroke: currentColor; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.icon .stem { transform-origin: 100% 50%; transition: transform 0.6s cubic-bezier(0.86, 0, 0.27, 0.98); }
+
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover::after { height: 100%; }
+  .trigger:hover .stem { transform: scaleX(1.45); }
+}
+.trigger:focus-visible { outline: 0.14vw solid var(--ink); outline-offset: 0.2vw; }
+.trigger:focus-visible::after { height: 100%; }
+.trigger:active { transform: scale(0.98); }
+.trigger:active::after { height: 100%; transition-duration: 0.3s; }
+.trigger[data-open]::after { height: 100%; }
+
+.header {
+  flex-direction: row; align-items: center; gap: 1.5vw;
+  width: auto; height: 3.3vw; padding: 0 0.95vw 0 1.1vw;
+  font-size: calc(var(--t-small) - 1px); letter-spacing: -0.03em; /* 1px under the nav */
+}
+.header .icon { width: 0.95vw; align-self: center; }
+
+/* ── Overlay ──────────────────────────────────────────── */
+.modal {
+  position: fixed; inset: 0; z-index: 1200; display: none; pointer-events: none;
+  color: var(--paper); font-family: var(--font-sans), system-ui, sans-serif; outline: none;
+}
+.fader { position: absolute; inset: 0; z-index: 0; background: rgb(244 243 240 / 0.55); opacity: 0; }
+.bg { position: absolute; inset: 0; z-index: 1; background: var(--blue); }
+.wrap { position: relative; z-index: 2; display: flex; width: 100%; height: 100%; }
+
+.main {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 6vw var(--margin); text-align: center;
+}
+.inner { width: 100%; max-width: 34vw; display: flex; flex-direction: column; align-items: center; gap: 2.4vw; }
+.clip { position: relative; }
+.full { width: 100%; }
+
+.title { font-size: 5.6vw; font-weight: 500; letter-spacing: -0.06em; line-height: 0.95; text-wrap: balance; }
+.copy { display: flex; flex-direction: column; gap: 0.7em; font-size: var(--t-small); line-height: 1.25; letter-spacing: -0.03em; max-width: 26em; text-wrap: pretty; }
+.copy p:first-child { opacity: 0.78; }
+
+.primary {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  width: 100%; height: 6.2vw; padding: 0.85vw 0.85vw 1.05vw 1.2vw; border-radius: 0.25vw;
+  background: var(--paper); color: var(--ink); text-decoration: none; text-align: left;
+  font-size: calc(var(--t-small) - 1px); letter-spacing: -0.03em; line-height: 1;
+  transition: color 0.6s cubic-bezier(0.86, 0, 0.27, 0.98);
+}
+.primary::after {
+  content: ''; position: absolute; inset: auto 0 0 0; height: 0; z-index: -1;
+  background: var(--ink); transition: height 0.6s cubic-bezier(0.86, 0, 0.27, 0.98);
+}
+.primary .icon { width: 1.15vw; }
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover { color: var(--paper); }
+  .primary:hover::after { height: 100%; }
+}
+.primary:focus-visible { outline: 0.14vw solid var(--paper); outline-offset: 0.25vw; }
+.primary:active { color: var(--paper); }
+.primary:active::after { height: 100%; transition-duration: 0.25s; }
+.primary[data-done] { color: var(--paper); }
+.primary[data-done]::after { height: 100%; }
+
+.divider { width: 1px; flex: none; background: rgb(244 243 240 / 0.22); transform-origin: 50% 100%; }
+
+.side { width: 38vw; flex: none; display: flex; align-items: center; justify-content: center; padding: var(--margin); overflow: hidden; }
+.visual { width: 27vw; aspect-ratio: 1; }
+.visual svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.close {
+  position: absolute; z-index: 3; top: 1.6vw; right: var(--margin);
+  display: inline-flex; align-items: center; gap: 0.9vw; padding: 0.4vw 0;
+  background: none; border: 0; color: var(--paper); cursor: pointer;
+  font: inherit; font-size: calc(var(--t-small) - 1px); letter-spacing: -0.03em;
+}
+.close .icon { width: 1.15vw; align-self: center; }
+@media (hover: hover) and (pointer: fine) {
+  .close:hover .stem { transform: scaleX(1.45); }
+}
+.close:focus-visible { outline: 0.12vw solid var(--paper); outline-offset: 0.3vw; }
+
+/* ── Phone ─────────────────────────────────────────────── */
+@media (width <= 640px) {
+  .trigger { width: 72vw; height: 22vw; padding: 3vw 3vw 3.6vw 4vw; border-radius: 1vw; }
+  .icon { width: 4vw; }
+  .trigger:focus-visible { outline-width: 0.5vw; outline-offset: 0.7vw; }
+  .header { width: auto; height: 9.6vw; padding: 0 3vw 0 3.6vw; gap: 4.5vw; }
+  .header .icon { width: 3.4vw; }
+
+  .wrap { flex-direction: column; overflow-y: auto; overscroll-behavior: contain; }
+  .side { order: -1; width: 100%; height: 36svh; min-height: 36svh; padding: 16vw var(--margin) 2vw; }
+  .visual { width: auto; height: 100%; }
+  .divider { display: none; }
+  .main { flex: none; justify-content: flex-start; align-items: stretch; padding: 4vw var(--margin) 10vw; text-align: left; }
+  .inner { max-width: none; align-items: flex-start; gap: 6vw; }
+  .title { font-size: 13vw; }
+  .primary { height: 20vw; padding: 3vw 3vw 3.6vw 4vw; border-radius: 1vw; }
+  .primary .icon { width: 4vw; }
+  .primary:focus-visible { outline-width: 0.5vw; }
+  .close { top: calc(4vw + env(safe-area-inset-top)); gap: 3vw; padding: 1.5vw 0; }
+  .close .icon { width: 4vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger, .trigger::after, .primary, .primary::after, .icon .stem { transition-duration: 0.01s !important; }
+  .trigger:active { transform: none; }
+}

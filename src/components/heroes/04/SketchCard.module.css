@@ -1,0 +1,204 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 46vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Centre the headline + card group between the header and the footer row. */
+  justify-content: center;
+  padding: 4.6vw var(--margin) 4.6vw;
+  background: var(--paper);
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Thin rule under the header, like the source's divider row. */
+.divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.2vw;
+  font-size: 0.95vw;
+  letter-spacing: -0.02em;
+  color: var(--ink-50);
+  opacity: 0;
+  animation: fade 0.7s var(--e-out) 0.15s forwards;
+}
+.dividerSide { display: inline-flex; align-items: center; gap: 0.6em; white-space: nowrap; }
+.dividerSide :global(.marker) { width: 0.5em; height: 0.5em; }
+.dividerRule { flex: 1; height: 1px; background: rgb(17 17 17 / 0.14); }
+
+.title {
+  margin-top: 0;
+  /* Eduard Bodak ratio: the headline block spans about half the width. Capped by
+     height so short laptop windows keep the card and footer clear. */
+  font-size: min(6.4vw, 12.5svh);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+  text-wrap: balance;
+  position: relative;
+  z-index: 1;
+}
+.title :global(.mask) { display: inline-block; vertical-align: top; padding-bottom: 0.24em; margin-bottom: -0.24em; } /* room for the g and y descenders at line-height 0.9 */
+.line2 { display: block; }
+
+/* Card stage. em-based so the card scales as one piece. */
+.stage {
+  position: relative;
+  font-size: 1.32vw;
+  margin-top: 2.4vw;
+  /* Above the page grain (z 9999) so the cards stay clean, not staticky. */
+  z-index: 10000;
+  width: 10em;
+  aspect-ratio: 4 / 5;
+}
+.cardBtn {
+  position: absolute;
+  inset: 0;
+  perspective: 150svh;
+  cursor: pointer;
+  border-radius: 0.7em;
+  -webkit-tap-highlight-color: transparent;
+}
+.cardBtn:focus-visible { outline-offset: 0.8em; }
+.card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  transform-style: preserve-3d;
+  will-change: transform;
+  opacity: 0;
+}
+.face {
+  grid-area: 1 / 1;
+  position: relative;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0.42em 0.42em 0;
+  border-radius: 0.62em;
+  background: #fbfaf7;
+  box-shadow:
+    inset 0 0 0 1px rgb(17 17 17 / 0.08),
+    0 0.1em 0.2em rgb(0 0 0 / 0.06),
+    0 0.9em 1.8em rgb(0 0 0 / 0.1),
+    0 2.4em 4em rgb(0 0 0 / 0.08);
+}
+.back { transform: rotateY(180deg); }
+.window {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.34em;
+  background: #e8e6e1;
+}
+.paperWindow { background: #fff; box-shadow: inset 0 0 0 1px rgb(17 17 17 / 0.06); }
+.window img { width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }
+.strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.52em 0.12em 0.56em;
+  font-size: calc(var(--t-xs) - 1px); /* card text: 1px under the caption outside */
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.stripName { color: var(--ink-50); overflow: hidden; text-overflow: ellipsis; }
+.back .strip span:first-child { color: var(--blue); }
+
+/* Floor reflection: same card, mirrored, faded out. */
+.mirrorWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 100%;
+  perspective: 150svh;
+  pointer-events: none;
+  opacity: 0.2;
+  filter: blur(2px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 26%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 26%);
+}
+.mirror .face { box-shadow: none; }
+
+.caption {
+  position: relative;
+  /* Above the card (10000): a tilted card's corner can swing this far down, and
+     the names must stay readable over it. The extra margin keeps them apart. */
+  z-index: 10001;
+  margin-top: 3.4vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5vw;
+  font-size: var(--t-xs);
+  letter-spacing: -0.01em;
+}
+.side { margin: 0; }
+.arrowPair { display: inline-flex; align-items: center; gap: 0.6em; }
+.arrow { width: 1.6em; height: 0.8em; color: var(--ink-50); }
+.on, .off { transition: color 0.35s var(--e-out); }
+.on { color: var(--ink); }
+.off { color: rgb(17 17 17 / 0.32); }
+.tabs { display: inline-flex; gap: 0.3em; }
+.tab, .tabOn {
+  padding: 0.28em 0.6em;
+  border-radius: 999px;
+  font-size: calc(var(--t-xs) - 1px); /* buttons: 1px under nearby text */
+  transition: background-color 0.35s var(--e-out), color 0.35s var(--e-out);
+}
+.tab { color: var(--ink-50); box-shadow: inset 0 0 0 1px rgb(17 17 17 / 0.12); }
+.tab:hover { color: var(--ink); }
+.tabOn { background: var(--ink); color: var(--paper); }
+
+.line {
+  position: relative;
+  z-index: 3;
+  margin-top: 1.6vw;
+  max-width: 34vw;
+  font-size: 1.5vw;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.cta { position: relative; z-index: 3; margin-top: 1.4vw; font-size: var(--t-small); }
+
+.line, .caption, .cta { opacity: 0; animation: fade 0.8s var(--e-out) 0.9s forwards; }
+@keyframes fade { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
+
+@media (width <= 640px) {
+  /* Fit the whole hero, footer included, on one phone screen. The card is the
+     flexible part: it takes whatever height the text leaves over. */
+  /* Centre the title + card + tabs in the space between the header and the foot, so spare height is shared above and below instead of pooling over the foot. */
+  .hero { height: 100svh; min-height: 0; justify-content: center; padding: calc(19vw + env(safe-area-inset-top)) var(--margin) calc(42vw + env(safe-area-inset-bottom)); }
+  .title { margin-top: 0; font-size: 12.5vw; line-height: 0.9; }
+  .title :global(.mask) { display: block; }
+  .stage { font-size: clamp(3.2vw, calc((100svh - 122vw - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 12.5), 5.2vw); margin-top: 6vw; }
+  .caption { margin-top: 8vw; gap: 2.4vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { opacity: 1; }
+  .divider, .line, .caption, .cta { animation: none; opacity: 1; }
+}
+
+/* Outer frame matches the home hero: line bottom-left, meta + scroll bottom-right. */
+.foot { text-align: left; z-index: 3; }
+
+/* Closes the hero's frame: a hairline across the margins under the foot row, so
+   the next section starts below a clear edge instead of in open paper. */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: var(--margin);
+  right: var(--margin);
+  bottom: 0;
+  height: 1px;
+  background: rgb(17 17 17 / 0.14);
+}

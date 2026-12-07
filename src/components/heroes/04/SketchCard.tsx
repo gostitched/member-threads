@@ -1,0 +1,271 @@
+'use client';
+
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import gsap from 'gsap';
+import { HERO, WORK } from '@/lib/content';
+import s from './SketchCard.module.css';
+
+/**
+ * "Sketch → product". A big centered headline with a small card floating under
+ * it. One face of the card is the design drawing, the other is the finished
+ * piece. On desktop the pointer's horizontal position turns the card (Eduard
+ * Bodak's price card: rotationY = offset * 200deg, tilt eases from +6 to -6deg
+ * as it turns); click or tap flips it half a turn. Each time the card shows its
+ * finished side, the hidden drawing side moves on to the next project.
+ */
+
+type Project = {
+  id: string;
+  name: string;
+  drawing: { src: string; style: CSSProperties };
+  made: { src: string; style?: CSSProperties };
+};
+
+const byId = (id: string) => WORK.find((w) => w.id === id)!;
+
+const PROJECTS: Project[] = [
+  {
+    id: 'upstate',
+    name: byId('upstate').name,
+    // Drawing shows front and back side by side; frame the front of the hoodie.
+    drawing: {
+      src: '/photos/upstate-drawing.webp',
+      style: { position: 'absolute', height: '92%', width: 'auto', maxWidth: 'none', top: '4%', left: '-3%' },
+    },
+    made: { src: '/photos/upstate-flat-lay.webp', style: { objectPosition: '50% 55%' } },
+  },
+  {
+    id: 'chai',
+    name: byId('chai').name,
+    drawing: {
+      src: '/photos/chai-tech-crewneck.webp',
+      style: { width: '100%', height: '100%', objectFit: 'contain' },
+    },
+    made: { src: '/photos/chai-front-back.webp', style: { objectPosition: '50% 40%' } },
+  },
+];
+
+const IDEA = 'Your idea';
+const MADE = 'What we made';
+
+function Faces({ front, back, hidden }: { front: Project; back: Project; hidden?: boolean }) {
+  return (
+    <>
+      <div className={`${s.face} ${s.front}`}>
+        <div className={`${s.window} ${s.paperWindow}`}>
+          <img src={front.drawing.src} alt={hidden ? '' : `Design drawing for ${front.name}`} style={front.drawing.style} draggable={false} />
+        </div>
+        <div className={s.strip}>
+          <span>{IDEA}</span>
+          <span className={s.stripName}>{front.name}</span>
+        </div>
+      </div>
+      <div className={`${s.face} ${s.back}`}>
+        <div className={s.window}>
+          <img src={back.made.src} alt={hidden ? '' : `The finished pieces for ${back.name}`} style={back.made.style} draggable={false} />
+        </div>
+        <div className={s.strip}>
+          <span>{MADE}</span>
+          <span className={s.stripName}>{back.name}</span>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function SketchCard() {
+  const root = useRef<HTMLElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const mirrorRef = useRef<HTMLDivElement>(null);
+  const flipRef = useRef<() => void>(() => {});
+
+  // Which project each face shows, and which face is turned toward us.
+  const [front, setFront] = useState(0);
+  const [back, setBack] = useState(0);
+  const [showingBack, setShowingBack] = useState(false);
+  const frontRef = useRef(0);
+  const sideRef = useRef(false);
+
+  useEffect(() => {
+    const section = root.current as HTMLElement | null;
+    const card = cardRef.current;
+    const mirror = mirrorRef.current;
+    if (!section || !card || !mirror) return;
+    const el: HTMLElement = section;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // Called whenever the card's turn changes: detect which side faces us and
+    // swap the hidden side's project so every turn has something new on it.
+    const checkSide = () => {
+      const y = Number(gsap.getProperty(card, 'rotationY')) || 0;
+      const n = ((y % 360) + 360) % 360;
+      const isBack = n > 90 && n < 270;
+      if (isBack === sideRef.current) return;
+      sideRef.current = isBack;
+      setShowingBack(isBack);
+      if (isBack) {
+        // Drawing side is now hidden: queue the next project's drawing on it.
+        const next = (frontRef.current + 1) % PROJECTS.length;
+        frontRef.current = next;
+        setFront(next);
+      } else {
+        // Finished side is hidden: match it to the drawing now in view.
+        setBack(frontRef.current);
+      }
+    };
+
+    gsap.set(card, { rotationZ: 6 });
+    gsap.set(mirror, { scaleY: -1, rotationZ: -6 });
+
+    let flips = 0; // half turns added by click / tap
+    const tilt = (yDeg: number) => {
+      const fromFront = Math.abs((((yDeg + 180) % 360) + 360) % 360 - 180);
+      return 6 - 12 * Math.min(fromFront / 180, 1);
+    };
+
+    const ctx = gsap.context(() => {});
+    const cleanups: (() => void)[] = [];
+
+    if (reduced) {
+      flipRef.current = () => {
+        flips += 1;
+        gsap.set(card, { rotationY: flips * 180, rotationZ: tilt(flips * 180) });
+        gsap.set(mirror, { rotationY: flips * 180, rotationZ: -tilt(flips * 180) });
+        checkSide();
+      };
+      return () => { flipRef.current = () => {}; };
+    }
+
+    ctx.add(() => {
+      // Intro: the card swings in from edge-on (source: rotationY -90 -> 0,
+      // y -4em -> 0, elastic.out(1,0.75), 1s).
+      const tl = gsap.timeline({ delay: 0.55 });
+      tl.fromTo(card, { rotationY: -90, rotationZ: 0, y: '-4em', opacity: 0 }, { rotationY: 0, rotationZ: 6, y: '0em', opacity: 1, duration: 1.1, ease: 'elastic.out(1,0.75)', onComplete: start });
+      tl.fromTo(mirror, { rotationY: -90, rotationZ: 0, y: '2em', opacity: 0 }, { rotationY: 0, rotationZ: -6, y: '1em', opacity: 1, duration: 1.1, ease: 'elastic.out(1,0.75)' }, '<');
+    });
+
+    function start() {
+      if (fine) {
+        // Pointer mapping, lerped like the source's mouse store (0.15 / frame).
+        const m = { x: window.innerWidth / 2, y: window.innerHeight / 2, sx: window.innerWidth / 2, sy: window.innerHeight / 2 };
+        let hovering = false;
+        const onMove = (e: PointerEvent) => { m.x = e.clientX; m.y = e.clientY; hovering = true; };
+        const onLeave = () => {
+          hovering = false;
+          const rest = flips * 180;
+          gsap.to(card, { rotationX: 0, rotationY: rest, rotationZ: tilt(rest), duration: 1.5, ease: 'elastic.out(1,0.75)', overwrite: 'auto', onUpdate: checkSide });
+          gsap.to(mirror, { rotationX: 0, rotationY: rest, rotationZ: -tilt(rest), duration: 1.5, ease: 'elastic.out(1,0.75)', overwrite: 'auto' });
+        };
+        const tick = () => {
+          m.sx += (m.x - m.sx) * 0.15;
+          m.sy += (m.y - m.sy) * 0.15;
+          if (!hovering) return;
+          const cx = window.innerWidth / 2;
+          const cy = window.innerHeight / 2;
+          const ry = ((m.sx - cx) / cx) * 200 + flips * 180;
+          const rx = -((m.sy - cy) / cy) * 10;
+          const rz = tilt(ry);
+          gsap.to(card, { rotationY: ry, rotationX: rx, rotationZ: rz, duration: 0.5, ease: 'power2.out', overwrite: 'auto', onUpdate: checkSide });
+          gsap.to(mirror, { rotationY: ry, rotationX: -rx, rotationZ: -rz, duration: 0.5, ease: 'power2.out', overwrite: 'auto' });
+        };
+        el.addEventListener('pointermove', onMove);
+        el.addEventListener('pointerleave', onLeave);
+        gsap.ticker.add(tick);
+        flipRef.current = () => { flips += 1; if (!hovering) onLeave(); };
+        cleanups.push(() => {
+          el.removeEventListener('pointermove', onMove);
+          el.removeEventListener('pointerleave', onLeave);
+          gsap.ticker.remove(tick);
+        });
+      } else {
+        // Touch: float gently, tap flips, and it turns on its own every few seconds.
+        ctx.add(() => {
+          gsap.to(card, { y: '-0.35em', duration: 1.75, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+          gsap.to(mirror, { y: '1.35em', duration: 1.75, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+        });
+        let timer = 0;
+        const turn = () => {
+          flips += 1;
+          const ry = flips * 180;
+          gsap.to(card, { rotationY: ry, rotationZ: tilt(ry), duration: 1.4, ease: 'elastic.out(1,0.75)', overwrite: 'auto', onUpdate: checkSide });
+          gsap.to(mirror, { rotationY: ry, rotationZ: -tilt(ry), duration: 1.4, ease: 'elastic.out(1,0.75)', overwrite: 'auto' });
+          window.clearTimeout(timer);
+          timer = window.setTimeout(turn, 4200);
+        };
+        timer = window.setTimeout(turn, 3200);
+        flipRef.current = turn;
+        cleanups.push(() => window.clearTimeout(timer));
+      }
+    }
+
+    return () => {
+      cleanups.forEach((f) => f());
+      ctx.revert();
+      gsap.killTweensOf([card, mirror]);
+      flipRef.current = () => {};
+    };
+  }, []);
+
+  const pick = (i: number) => {
+    frontRef.current = i;
+    setFront(i);
+    setBack(i);
+  };
+
+  const visible = showingBack ? back : front;
+  const [t0, t1] = HERO.title;
+
+  return (
+    <section ref={root} className={s.hero} aria-labelledby="h04-title">
+      <h1 id="h04-title" className={s.title}>
+        <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.1s' }}>{t0}</span></span>
+        <span className={s.line2}>
+          <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.18s' }}>{t1}</span></span>
+        </span>
+      </h1>
+
+      <div className={s.stage}>
+        <button
+          type="button"
+          className={s.cardBtn}
+          onClick={() => flipRef.current()}
+          aria-label={`Flip the card. Showing ${showingBack ? MADE.toLowerCase() : IDEA.toLowerCase()} for ${PROJECTS[visible].name}.`}
+        >
+          <div ref={cardRef} className={s.card}>
+            <Faces front={PROJECTS[front]} back={PROJECTS[back]} />
+          </div>
+        </button>
+        <div className={s.mirrorWrap} aria-hidden>
+          <div ref={mirrorRef} className={`${s.card} ${s.mirror}`}>
+            <Faces front={PROJECTS[front]} back={PROJECTS[back]} hidden />
+          </div>
+        </div>
+      </div>
+
+      <div className={s.caption}>
+        {/* The card's own strip names the side; this only announces the flip to screen readers. */}
+        <p className="sr-only" aria-live="polite">{showingBack ? MADE : IDEA}, {PROJECTS[visible].name}</p>
+        <div className={s.tabs}>
+          {PROJECTS.map((p, i) => (
+            <button key={p.id} type="button" className={i === visible ? s.tabOn : s.tab} aria-pressed={i === visible} onClick={() => pick(i)}>
+              {p.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className={`hero-foot wrap ${s.foot}`}>
+        <p className="hero-line">
+          <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.5s' }}>{HERO.line}</span></span>
+        </p>
+        <p className="hero-meta">
+          <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.5s' }}>{HERO.meta}</span></span>
+          <span className="mask hero-div"><span className="hero-rise" style={{ ['--d' as string]: '0.6s' }}>|</span></span>
+          <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.65s' }}>Scroll to explore ↓</span></span>
+        </p>
+      </div>
+    </section>
+  );
+}

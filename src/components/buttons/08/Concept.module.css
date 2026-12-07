@@ -1,0 +1,77 @@
+/* 08 — Orbit: an outlined button inside a loose ring of photos (after Joinvoy). */
+
+.wrap { position: relative; display: inline-flex; isolation: auto; }
+
+.btn {
+  position: relative; z-index: 2;
+  display: inline-flex; align-items: center; gap: 0.7em;
+  font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.03em; line-height: 1.2;
+  color: var(--ink); background: var(--paper);
+  border: 0.08vw solid var(--ink); border-radius: 999px;
+  white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: color 0.35s var(--e-out), border-color 0.35s var(--e-out), background-color 0.35s var(--e-out), transform 0.35s var(--e-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.header .btn { font-size: calc(var(--t-small) - 1px); /* 1px under the nav */ padding: 0.7vw 1.15vw 0.7vw 1.35vw; }
+.hero .btn { font-size: calc(var(--t-medium) - 1px); letter-spacing: -0.04em; padding: 1.3vw 2vw 1.3vw 2.4vw; border-width: 0.1vw; }
+
+.arrow { display: inline-block; width: 0.95em; height: 0.95em; flex: none; transition: transform 0.45s var(--e-soft); }
+.arrow svg { display: block; width: 100%; height: 100%; }
+
+.btn:focus-visible { outline: 0.15vw solid var(--blue); outline-offset: 0.3vw; }
+.btn:active, .btn.pressed { transform: scale(0.96); color: var(--blue); border-color: var(--blue); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { color: var(--blue); border-color: var(--blue); }
+  .btn:hover .arrow { transform: translateX(0.22em); }
+}
+.btn.pressed { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+/* Ring: sits behind the headline (negative z) so photos pass under the type. */
+.ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: -1; pointer-events: none; }
+.photo {
+  position: absolute; left: 0; top: 0;
+  width: 5.2vw; height: 5.2vw; margin: -2.6vw 0 0 -2.6vw;
+  will-change: transform, opacity, filter;
+}
+.photoInner {
+  display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0.6vw 1.6vw rgb(17 17 17 / 0.16);
+  transition: box-shadow 0.4s var(--e-out);
+}
+.photoInner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wrap.hot .photoInner { box-shadow: 0 0 0 0.16vw var(--paper), 0 0 0 0.28vw var(--blue), 0 0.6vw 1.6vw rgb(17 17 17 / 0.16); }
+
+/* Header: one small photo tucked behind the button that peeks out on hover. */
+.peek {
+  position: absolute; left: 0; top: 50%; z-index: 1;
+  width: 2.3vw; height: 2.3vw; margin-top: -1.15vw;
+  border-radius: 50%; overflow: hidden; pointer-events: none;
+  box-shadow: 0 0 0 0.12vw var(--paper), 0 0.3vw 0.8vw rgb(17 17 17 / 0.18);
+  transform: translateX(0.6vw) scale(0.6); opacity: 0;
+  transition: transform 0.55s var(--e-soft), opacity 0.3s var(--e-out);
+}
+.peek img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wrap:has(.btn:active) .peek, .peek.on { transform: translateX(-1.9vw) rotate(-8deg) scale(1); opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .wrap:has(.btn:hover) .peek, .wrap:has(.btn:focus-visible) .peek { transform: translateX(-1.9vw) rotate(-8deg) scale(1); opacity: 1; }
+}
+
+@media (width <= 640px) {
+  .header .btn { padding: 2.3vw 3.4vw 2.3vw 4vw; border-width: 0.25vw; }
+  .hero .btn { padding: 3.6vw 5vw 3.6vw 6vw; border-width: 0.3vw; }
+  .btn:focus-visible { outline-width: 0.5vw; outline-offset: 1vw; }
+  .photo { width: 13vw; height: 13vw; margin: -6.5vw 0 0 -6.5vw; }
+  .peek { width: 6.6vw; height: 6.6vw; margin-top: -3.3vw; transform: translateX(2vw) scale(0.6); }
+  .wrap:has(.btn:active) .peek, .peek.on { transform: translateX(-5.2vw) rotate(-8deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .arrow, .peek, .photoInner { transition: color 0.2s, border-color 0.2s, background-color 0.2s, opacity 0.2s, box-shadow 0.2s; }
+  .btn:active, .btn.pressed { transform: none; }
+  .btn:hover .arrow { transform: none; }
+  .peek, .wrap:has(.btn:active) .peek, .peek.on { transform: translateX(-1.9vw) rotate(-8deg); }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .btn:hover .arrow { transform: none; }
+  .wrap:has(.btn:hover) .peek { transform: translateX(-1.9vw) rotate(-8deg); }
+}

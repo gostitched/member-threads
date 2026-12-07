@@ -1,0 +1,78 @@
+/* Concept 11 — Liquid Arrow Button (Details Vault button-06), Stitched blue. */
+.root,
+.root * { box-sizing: border-box; }
+
+.root {
+  /* --size: height; --overlap / --travel keep the source ratios 4/40 and 11.8/40. */
+  --size: 2.6vw;
+  --overlap: calc(var(--size) * 0.1);
+  --travel: calc(var(--size) * 0.295);
+  --pad: calc(var(--size) * 0.55);
+  --icon: calc(var(--size) * 0.3);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  isolation: isolate;
+  margin: 0 var(--travel) 0 0; /* room for the circle outside the box */
+  padding: 0 calc(var(--size) - var(--overlap)) 0 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: calc(var(--t-body) - 1px); /* button text: 1px under the nav beside it */
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  overflow: visible;
+  cursor: pointer;
+  transform-origin: 50% 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.root:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.surface {
+  position: absolute;
+  inset: 0 calc(-1 * var(--travel)) 0 0;
+  background: var(--blue);
+  clip-path: inset(0 var(--travel) 0 0 round 999px);
+  pointer-events: none;
+  transition: background-color 250ms ease;
+}
+.root[data-going] .surface { background: color-mix(in srgb, var(--blue), #000 18%); }
+
+.label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size);
+  padding: 0 var(--pad);
+  white-space: nowrap;
+}
+
+.arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+}
+.arrow svg {
+  display: block;
+  width: var(--icon);
+  height: var(--icon);
+  stroke: currentColor;
+  stroke-width: 1.8px;
+}
+
+.hero { --size: 5.6vw; font-size: calc(var(--t-medium) - 1px); letter-spacing: -0.04em; }
+
+@media (width <= 640px) {
+  .root { --size: 9.6vw; font-size: calc(var(--t-xs) - 1px); }
+  .hero { --size: 16vw; font-size: calc(var(--t-medium) - 1px); }
+}

@@ -1,0 +1,16 @@
+.page { position: relative; z-index: 200; min-height: 100svh; background: var(--paper); display: flex; flex-direction: column; }
+.bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 1.6vw var(--margin); }
+.logo { height: 1.9vw; width: auto; }
+.nav { font-size: var(--t-small); letter-spacing: -0.03em; }
+.right { justify-self: end; }
+.stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.6vw; padding: 0 var(--margin) 6vw; text-align: center; }
+.line { font-size: 5.4vw; line-height: 0.92; letter-spacing: -0.06em; font-weight: 500; max-width: 14em; text-wrap: balance; }
+.cta { display: flex; justify-content: center; }
+.hint { font-size: var(--t-xs); letter-spacing: -0.01em; color: var(--ink-50); }
+@media (width <= 640px) {
+  .bar { grid-template-columns: 1fr auto; padding: calc(4vw + env(safe-area-inset-top)) var(--margin) 4vw; }
+  .logo { height: 6vw; }
+  .nav { display: none; }
+  .stage { gap: 7vw; }
+  .line { font-size: 12vw; }
+}

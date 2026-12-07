@@ -1,0 +1,138 @@
+/* Concept 10 — Truck'N Roll panel CTA in Stitched blue. */
+.root {
+  --ease: cubic-bezier(0.23, 1, 0.32, 1); /* power4-out, from the reference */
+  --panel: var(--blue);
+  --panel-hover: color-mix(in srgb, var(--blue), #000 20%);
+  display: inline-flex;
+  align-items: stretch;
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.root:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel);
+  transition: background-color 250ms ease, transform 420ms var(--ease);
+}
+
+/* Label roll: the original exits upward, a copy rolls in from below. */
+.labelBox { position: relative; display: inline-block; }
+.labelA { display: inline-block; clip-path: inset(0); }
+.labelB,
+.labelGo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-block;
+  clip-path: inset(0 0 100%);
+  transform: translateY(100%);
+}
+.labelA {
+  transition: transform 400ms var(--ease) 100ms, clip-path 400ms var(--ease) 100ms;
+}
+.labelB,
+.labelGo {
+  transition: transform 600ms var(--ease), clip-path 600ms var(--ease);
+}
+
+.arrow { display: grid; place-items: center; }
+.arrowSvg { display: block; width: 100%; height: 100%; }
+
+@media (hover: hover) and (pointer: fine) {
+  .root:hover .panel { background-color: var(--panel-hover); }
+  .root:hover .labelA {
+    clip-path: inset(100% 0 0);
+    transform: translateY(-100%);
+    transition-delay: 0s;
+  }
+  .root:hover .labelB {
+    clip-path: inset(0);
+    transform: translate(0);
+    transition-delay: 100ms;
+  }
+}
+.root:focus-visible .panel { background-color: var(--panel-hover); }
+.root:focus-visible .labelA { clip-path: inset(100% 0 0); transform: translateY(-100%); transition-delay: 0s; }
+.root:focus-visible .labelB { clip-path: inset(0); transform: translate(0); transition-delay: 100ms; }
+
+/* Touch press. */
+.root:active .panel { background-color: var(--panel-hover); transform: scale(0.985); transition-duration: 120ms; }
+
+/* Click: everything rolls up once more to "Opening…", arrow leaves right and comes back from the left. */
+.root[data-going] .panel { background-color: var(--panel-hover); animation: press 520ms var(--ease); }
+.root[data-going] .labelA,
+.root[data-going] .labelB {
+  clip-path: inset(100% 0 0);
+  transform: translateY(-100%);
+  transition: transform 400ms var(--ease), clip-path 400ms var(--ease);
+}
+.root[data-going] .labelGo {
+  clip-path: inset(0);
+  transform: translate(0);
+  transition-delay: 80ms;
+}
+.root[data-going] .arrow { animation: arrowThrough 560ms var(--ease); }
+.root[data-going] .photo img { transform: scale(1.06); }
+
+@keyframes press {
+  0% { transform: scale(1); }
+  22% { transform: scale(0.975); }
+  100% { transform: scale(1); }
+}
+@keyframes arrowThrough {
+  0% { transform: translateX(0); clip-path: inset(0); }
+  40% { transform: translateX(120%); clip-path: inset(0 0 0 100%); }
+  41% { transform: translateX(-120%); clip-path: inset(0 100% 0 0); }
+  100% { transform: translateX(0); clip-path: inset(0); }
+}
+
+/* Photo: the reference's enlarged bottom-right corner. */
+.photo { position: relative; overflow: hidden; flex: none; background: var(--ink); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .root:hover .photo img { transform: scale(1.03); }
+}
+
+/* ── Header size: a small blue block. ── */
+.header { height: 3.3vw; font-size: calc(var(--t-small) - 1px); } /* 1px under the nav */
+.header .panel { gap: 1.6vw; padding: 0 1vw 0 1.1vw; border-radius: 0.25vw; }
+.header .arrow { width: 1vw; height: 1vw; }
+
+/* ── Hero size: photo + panel. ── */
+.hero { height: 6.4vw; gap: 0.5vw; font-size: calc(var(--t-medium) - 1px); letter-spacing: -0.04em; text-align: left; }
+.hero .photo { width: 8.6vw; border-radius: 0.3vw 0.3vw 1.6vw 0.3vw; }
+.hero .panel { width: 26vw; padding: 0 1.9vw 0 2vw; border-radius: 0.3vw; }
+.hero .arrow { width: 1.2vw; height: 1.2vw; }
+
+@media (width <= 640px) {
+  .header { height: 9.6vw; }
+  .header .panel { gap: 4.4vw; padding: 0 3.2vw 0 3.6vw; border-radius: 1vw; }
+  .header .arrow { width: 3vw; height: 3vw; }
+
+  .hero { height: 18vw; gap: 1.6vw; }
+  .hero .photo { width: 22vw; border-radius: 1vw 1vw 5vw 1vw; }
+  .hero .panel { width: 62vw; padding: 0 5vw 0 5.4vw; border-radius: 1vw; }
+  .hero .arrow { width: 3.8vw; height: 3.8vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .labelA, .labelB, .labelGo, .photo img, .panel { transition-property: background-color, opacity !important; }
+  .labelB, .labelGo { transform: none; clip-path: none; opacity: 0; }
+  .root:hover .labelA, .root:focus-visible .labelA, .root[data-going] .labelA,
+  .root[data-going] .labelB { transform: none; clip-path: none; opacity: 1; }
+  .root:hover .labelB, .root:focus-visible .labelB { opacity: 0; }
+  .root[data-going] .labelA, .root[data-going] .labelB { opacity: 0; }
+  .root[data-going] .labelGo { transform: none; clip-path: none; opacity: 1; }
+  .root[data-going] .panel, .root[data-going] .arrow { animation: none; }
+  .root:active .panel, .root[data-going] .photo img, .root:hover .photo img { transform: none; }
+}

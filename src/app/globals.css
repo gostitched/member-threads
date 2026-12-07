@@ -1,0 +1,148 @@
+/* Stitched, rebuilt. Type and spacing are set in vw the way Sidejob sets them,
+   so the page scales as one composition. Blue replaces Sidejob's yellow. */
+:root {
+  --paper: #F4F3F0;
+  --ink: #111111;
+  --ink-50: rgb(17 17 17 / 0.62); /* about #676767 on paper (5.4:1), so secondary text stays readable */
+  --night: #0B0B0C;
+  --blue: #000EEF;
+  --margin: 2.75vw;
+  --gutter: 1.3889vw;
+  /* Type scale (the only sizes the site uses). Tracking tightens as size grows. */
+  --t-h2: 4.6vw;      /* section headings, -0.045em */
+  --t-medium: 2.3vw;  /* lead text, -0.04em */
+  --t-small: 1.6vw;   /* nav, large body, -0.03em */
+  --t-body: 1.2vw;    /* body, -0.02em */
+  --t-xs: 1.05vw;     /* captions, tabs, -0.01em */
+  --e-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --e-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (width <= 640px) {
+  :root { --margin: 7vw; --gutter: 4vw; --t-h2: 10vw; --t-medium: 7vw; --t-small: 4.3vw; --t-body: 4vw; --t-xs: 3.6vw; }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; background: var(--paper); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 400;
+  font-size: var(--t-body);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; letter-spacing: inherit; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-weight: 500; font-style: normal; text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--blue); color: #fff; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.small { font-size: var(--t-small); line-height: 1.2; letter-spacing: -0.03em; }
+.medium { font-size: var(--t-medium); line-height: 1; letter-spacing: -0.04em; }
+.muted { color: var(--ink-50); }
+.wrap { padding-inline: var(--margin); }
+
+/* A masked line: text rises into it. */
+.mask { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.mask > * { display: block; }
+
+/* Blue square marker, Sidejob's yellow square in Stitched blue. */
+.marker { display: inline-block; width: 0.62em; height: 0.62em; background: var(--blue); border-radius: 0.08em; flex: none; }
+
+/* Printed photo: soft layered shadow and a slight radius, like a print on a table. */
+.print {
+  position: relative; overflow: hidden; border-radius: 0.25vw; background: #ddd;
+  box-shadow: 0 0.2vw 0.4vw rgb(0 0 0 / 0.08), 0 1.2vw 2.4vw rgb(0 0 0 / 0.12), 0 3vw 6vw rgb(0 0 0 / 0.1);
+}
+.print img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* ── Button ─────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.35em;
+  padding: 0.18em 0.32em 0.18em 0.22em; border-radius: 0.25vw;
+  background: var(--blue); color: #fff; white-space: nowrap;
+  box-shadow: 0 0.4vw 1.6vw rgb(0 14 239 / 0.15);
+  transition: background-color 0.45s var(--e-out), transform 0.45s var(--e-out);
+}
+.btn-icon {
+  width: 0.78em; height: 0.78em; background: #fff; border-radius: 0.12em;
+  transition: border-radius 0.42s var(--e-out), transform 0.42s var(--e-out);
+}
+.btn:hover .btn-icon, .btn:focus-visible .btn-icon { border-radius: 50%; transform: scale(0.86); }
+@media (width <= 640px) { .btn { border-radius: 1vw; } }
+
+/* ── Header ─────────────────────────────────────────────── */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 10001; /* above the hero card, which sits above the grain */
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 1.6vw var(--margin);
+  transition: transform 0.6s var(--e-out), background-color 0.45s var(--e-out);
+}
+.site-header[data-solid='true'] { background: rgb(244 243 240 / 0.92); backdrop-filter: blur(10px); }
+.site-header[data-hidden='true'] { transform: translateY(-110%); }
+.hdr-logo img { height: 1.75vw; width: auto; }
+.hdr-nav { white-space: nowrap; font-size: var(--t-body); letter-spacing: -0.02em; position: relative; top: 0.2em; } /* drop the text so it lines up with the logo, offsetting the mask descender padding */
+.hdr-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 0.06em no-repeat; transition: background-size 0.45s var(--e-out); }
+.hdr-link:hover { background-size: 100% 0.06em; }
+.hdr-cta { justify-self: end; font-size: var(--t-body); letter-spacing: -0.02em; }
+@media (width <= 640px) {
+  .site-header { grid-template-columns: 1fr auto; padding-block: calc(4vw + env(safe-area-inset-top)) 4vw; }
+  .hdr-nav { display: none; }
+  .hdr-logo img { height: 6vw; }
+}
+
+/* Entrance: text rises 110% through its mask after a per-element delay. */
+.hero-rise { display: inline-block; transform: translateY(110%); animation: rise 0.85s cubic-bezier(0.215, 0.61, 0.355, 1) var(--d, 0s) forwards; }
+@keyframes rise { to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-rise { animation: none; transform: none; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── Hero ───────────────────────────────────────────────── */
+.hero { position: relative; height: 100svh; min-height: 46vw; overflow: hidden; }
+.hero-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 11.5vw; }
+.hero-word-clip { display: block; overflow: hidden; padding: 0.2em 0.08em; margin: -0.2em -0.08em; perspective: 1400px; }
+.hero-char { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
+.hero-cards { position: relative; width: 38vw; height: 25vw; margin-top: -1.2vw; z-index: 2; perspective: 1400px; }
+.card-slot, .card-scroll, .card-flight, .card-bob { position: absolute; inset: 0; transform-style: preserve-3d; }
+.card-slot.card-l { inset: auto; left: -18.5vw; top: 6.5vw; width: 15vw; height: 10.4vw; z-index: 3; }
+.card-slot.card-r { inset: auto; right: -13.5vw; top: 11.2vw; width: 15.4vw; height: 11.2vw; z-index: 3; }
+.card-bob { will-change: transform; }
+.hero-foot { position: absolute; inset: auto 0 2.2vw 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 4vw; }
+.hero-line { max-width: 23vw; }
+.hero-meta { display: flex; gap: 2vw; white-space: nowrap; }
+.hero-meta .mask, .hero-line .mask { display: inline-block; }
+
+@media (width <= 640px) {
+  .hero { height: 100svh; min-height: 640px; }
+  .hero-inner { padding-top: 34vw; }
+  .hero-word { font-size: 23vw; }
+  .hero-cards { width: 62vw; height: 41vw; margin-top: 2vw; }
+  .card-slot.card-l { left: -12vw; top: 30vw; width: 30vw; height: 22vw; }
+  .card-slot.card-r { right: -10vw; top: 36vw; width: 30vw; height: 23vw; }
+  .hero-foot { flex-direction: column; align-items: flex-start; gap: 4vw; bottom: calc(7vw + env(safe-area-inset-bottom)); }
+  .hero-line { max-width: none; }
+  .hero-meta { gap: 4vw; }
+}
+
+/* The header is simply there on load: no entrance. A rising header read as
+   a glitch on refresh (nav missing, button half-drawn for a moment). */
+.site-header .hero-rise { transform: none; animation: none; }
+
+/* Header order button: a little room around the pill so its press isn't clipped by the mask. */
+.hdr-cta-pill { padding: 0.6vw; margin: -0.6vw; }
+@media (width <= 640px) { .hdr-cta-pill { padding: 2vw; margin: -2vw; } }
+
+/* Section rule: the hero's closing hairline, repeated between homepage sections
+   so each starts below a clear edge. Same inset and weight as the hero's. */
+.section-rule { height: 1px; margin-inline: var(--margin); background: rgb(17 17 17 / 0.14); border: 0; }

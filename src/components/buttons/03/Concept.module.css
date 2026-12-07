@@ -1,0 +1,83 @@
+/* 03 · Striped frame. Ring timings from Plnty: 280ms, 40ms entry delay,
+   springy cubic-bezier(.34,2.4,.64,1) going out, calm (.33,0,.2,1) back in. */
+
+.root { --spring: cubic-bezier(0.34, 2.4, 0.64, 1); --calm: cubic-bezier(0.33, 0, 0.2, 1); display: inline-flex; flex-direction: column; align-items: center; }
+
+/* ── Button ───────────────────────────────────────────── */
+.btn {
+  --ring: 0.85vw; --rim: 0.13vw;
+  position: relative; display: inline-flex; border-radius: 1.7vw;
+  color: #fff; text-decoration: none; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent; outline: none;
+  transition: transform 0.28s var(--calm);
+}
+.frame {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
+}
+.frame rect { fill: none; transition: stroke-width 0.28s var(--calm); }
+.frame rect[data-solid] { stroke: var(--blue); stroke-width: calc(var(--ring) * 2); }
+.frame rect[data-dash] {
+  stroke: var(--paper); stroke-width: max(0px, calc(var(--ring) * 2 - var(--rim) * 2));
+  animation: march 1.6s linear infinite;
+}
+@keyframes march { to { stroke-dashoffset: var(--period, -20px); } }
+
+.face {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 0.32em;
+  padding: 0.16em 0.42em 0.18em 0.5em; border-radius: inherit;
+  background: var(--blue); font-size: calc(var(--t-h2) - 1px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.12;
+  transition: background-color 0.28s var(--calm);
+}
+.icon { width: 0.78em; height: 0.78em; flex: none; transition: transform 0.28s var(--calm); }
+
+/* Hover: thicker edge (springy), darker face, arrow leans out */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { --ring: 1.5vw; }
+  .btn:hover .frame rect { transition: stroke-width 0.28s var(--spring) 0.04s; }
+  .btn:hover .face { background: #000BC4; }
+  .btn:hover .icon { transform: translate(0.06em, -0.06em); }
+}
+.btn:focus-visible { --ring: 1.5vw; }
+.btn:focus-visible .frame rect { transition: stroke-width 0.28s var(--spring) 0.04s; }
+.btn:focus-visible .face { background: #000BC4; box-shadow: 0 0 0 0.16vw var(--paper), 0 0 0 0.3vw var(--ink); }
+
+/* Press (touch + mouse) */
+.btn:active { transform: scale(0.97); }
+.btn:active .face { background: #000BC4; }
+
+/* Click: one more pump of the ring, stripes race */
+.btn[data-fired] { --ring: 1.7vw; transform: scale(0.985); }
+.btn[data-fired] .frame rect { transition: stroke-width 0.36s var(--spring); }
+.btn[data-fired] .frame rect[data-dash] { animation-duration: 0.35s; }
+.btn[data-fired] .face { background: #000BC4; }
+.btn[data-fired] .icon { transform: translate(0.12em, -0.12em); }
+
+/* ── Header size: calm pill, striped edge is the hover signature ── */
+.header .btn { --ring: 0vw; --rim: 0.05vw; border-radius: 0.7vw; }
+.header .face { height: 3.3vw; padding: 0 1.05vw 0 1.15vw; font-size: calc(var(--t-small) - 1px); letter-spacing: -0.03em; gap: 0.45em; }
+.header .icon { width: 0.7em; height: 0.7em; }
+@media (hover: hover) and (pointer: fine) {
+  .header .btn:hover { --ring: 0.4vw; }
+}
+.header .btn:focus-visible { --ring: 0.4vw; }
+.header .btn[data-fired] { --ring: 0.56vw; }
+
+/* ── Phone ─────────────────────────────────────────────── */
+@media (width <= 640px) {
+  .btn { --ring: 2.2vw; --rim: 0.35vw; border-radius: 4.6vw; }
+  .btn:focus-visible { --ring: 3.4vw; }
+  .btn[data-fired] { --ring: 4.2vw; }
+  .btn:focus-visible .face { box-shadow: 0 0 0 0.5vw var(--paper), 0 0 0 1vw var(--ink); }
+
+  .header .btn { --ring: 0vw; --rim: 0.18vw; border-radius: 2.4vw; }
+  .header .face { height: 9.6vw; padding: 0 3.2vw 0 3.6vw; }
+  .header .btn:focus-visible { --ring: 1vw; }
+  .header .btn[data-fired] { --ring: 1.4vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .face, .icon, .frame rect { transition: none !important; }
+  .frame rect[data-dash] { animation: none !important; }
+  .btn:active, .btn[data-fired] { transform: none; }
+  .btn[data-fired] .icon, .btn:hover .icon { transform: none; }
+}

@@ -1,0 +1,25 @@
+/* Same size and type as the liquid button's pill, so the header doesn't shift. */
+.root {
+  --size: 2.6vw;
+  display: inline-flex;
+  align-items: center;
+  height: var(--size);
+  padding: 0 calc(var(--size) * 0.55);
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: calc(var(--t-body) - 1px); /* button text: 1px under the nav beside it */
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.3s var(--e-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.root:hover { background: color-mix(in srgb, var(--blue), #000 14%); }
+.root:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+@media (width <= 640px) {
+  .root { --size: 9.6vw; font-size: calc(var(--t-xs) - 1px); }
+}

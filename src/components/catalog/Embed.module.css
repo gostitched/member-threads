@@ -1,0 +1,49 @@
+/* Sits in the homepage's section family: Process's padding and centred two-tone h2. */
+.section {
+  position: relative;
+  padding: 4vw var(--margin) 8vw;
+  background: var(--paper);
+  scroll-margin-top: 4vw;
+}
+.head { text-align: center; }
+.title {
+  font-size: var(--t-h2);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.title :global(.mask) { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.muted { color: rgb(17 17 17 / 0.6); }
+
+.row {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6vw;
+  margin-top: 5vw;
+}
+
+.foot { display: flex; justify-content: center; margin-top: 3.4vw; }
+/* The site's blue pill. */
+.all {
+  --size: 2.6vw;
+  display: inline-flex;
+  align-items: center;
+  height: var(--size);
+  padding: 0 calc(var(--size) * 0.55);
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 500;
+  font-size: calc(var(--t-body) - 1px);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: background-color 0.3s var(--e-out);
+}
+.all:hover { background: color-mix(in srgb, var(--blue), #000 14%); }
+
+@media (width <= 640px) {
+  .section { padding-block: 12vw 18vw; }
+  .row { grid-template-columns: 1fr 1fr; gap: 2vw; margin-top: 10vw; }
+  .foot { margin-top: 8vw; }
+  .all { --size: 11vw; font-size: calc(var(--t-body) - 1px); }
+}

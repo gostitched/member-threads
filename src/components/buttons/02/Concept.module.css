@@ -1,0 +1,111 @@
+/* Concept 02: Vooban contact button (label + arrow square), with the cells
+   trading blue and pale fills. Slab timings are Vooban's: 0.3s, a 0.3s/1.8
+   stagger between layers, 0.05s master delay on the arrow cell, colour
+   0.4s that waits 0.2s on the way back. */
+.root {
+  --dur-med: 0.3s;
+  --ease-out: cubic-bezier(0, 0.25, 0, 1);
+  --ease-in: cubic-bezier(0.9, 0, 1, 1);
+  --master-delay: 0.05s;
+  --pale: #fff;
+  --h: 3.3vw;
+  --fs: calc(var(--t-small) - 1px); /* button text: 1px under the nav */
+  --ls: -0.03em;
+  --r: 0.25vw;
+  --gap: 0.14vw;
+  --pad: 1.05vw;
+  --bar: 0.16vw;
+  display: inline-flex;
+  gap: var(--gap);
+  height: var(--h);
+  font-size: var(--fs);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--ls);
+  white-space: nowrap;
+  filter: drop-shadow(0 0.3vw 0.9vw rgb(0 14 239 / 0.14));
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.root[data-size='hero'] { --h: 5.4vw; --fs: calc(var(--t-medium) - 1px); --ls: -0.04em; --r: 0.4vw; --gap: 0.22vw; --pad: 2vw; --bar: 0.26vw; }
+@media (width <= 640px) {
+  .root { --h: 9.6vw; --r: 1vw; --gap: 0.6vw; --pad: 3.6vw; --bar: 0.6vw; filter: drop-shadow(0 1vw 2.6vw rgb(0 14 239 / 0.14)); }
+  .root[data-size='hero'] { --h: 15vw; --r: 1.6vw; --gap: 0.8vw; --pad: 6vw; --bar: 0.9vw; }
+}
+.root:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.cell {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+  clip-path: inset(0 round var(--r));
+}
+.label { padding-inline: var(--pad); color: #fff; transition: color 0.4s var(--ease-out) 0.2s; }
+.icon { width: var(--h); flex: none; color: var(--blue); transition: color 0.4s var(--ease-out) calc(0.2s + var(--master-delay)); }
+
+.cell::before,
+.cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 round var(--r));
+}
+.cell::before { z-index: -3; }
+.cell::after { z-index: -2; transform: translateY(100%); }
+.label::before { background: var(--blue); transition: transform var(--dur-med) var(--ease-out) calc(var(--dur-med) / 1.8); }
+.label::after { background: var(--pale); transition: transform var(--dur-med) var(--ease-in); }
+.icon::before { background: var(--pale); transition: transform var(--dur-med) var(--ease-out) calc(var(--dur-med) / 1.8 + var(--master-delay)); }
+.icon::after { background: var(--blue); transition: transform var(--dur-med) var(--ease-in) var(--master-delay); }
+
+/* The thin bar: hidden, then drawn along the bottom edge, then (on click) filled up. */
+.bar {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blue);
+  clip-path: inset(calc(100% - var(--bar)) 100% 0 0);
+  transition: clip-path 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.text { position: relative; }
+
+/* "On" state: hover, keyboard focus, touch press, click. */
+.root:is(:focus-visible, :active, [data-phase='go']) .label { color: var(--blue); transition-delay: 0s; }
+.root:is(:focus-visible, :active, [data-phase='go']) .icon { color: #fff; transition-delay: var(--master-delay); }
+.root:is(:focus-visible, :active, [data-phase='go']) .label::before { transform: scale(0.9); transition-delay: 0s; transition-timing-function: var(--ease-in); }
+.root:is(:focus-visible, :active, [data-phase='go']) .label::after { transform: translate(0); transition-delay: calc(var(--dur-med) / 1.8); transition-timing-function: var(--ease-out); }
+.root:is(:focus-visible, :active, [data-phase='go']) .icon::before { transform: scale(0.85); transition-delay: var(--master-delay); transition-timing-function: var(--ease-in); }
+.root:is(:focus-visible, :active, [data-phase='go']) .icon::after { transform: translate(0); transition-delay: calc(var(--dur-med) / 1.8 + var(--master-delay)); transition-timing-function: var(--ease-out); }
+.root:is(:focus-visible, :active) .bar { clip-path: inset(calc(100% - var(--bar)) 0 0 0); transition-delay: 0.12s; }
+@media (hover: hover) and (pointer: fine) {
+  .root:hover .label { color: var(--blue); transition-delay: 0s; }
+  .root:hover .icon { color: #fff; transition-delay: var(--master-delay); }
+  .root:hover .label::before { transform: scale(0.9); transition-delay: 0s; transition-timing-function: var(--ease-in); }
+  .root:hover .label::after { transform: translate(0); transition-delay: calc(var(--dur-med) / 1.8); transition-timing-function: var(--ease-out); }
+  .root:hover .icon::before { transform: scale(0.85); transition-delay: var(--master-delay); transition-timing-function: var(--ease-in); }
+  .root:hover .icon::after { transform: translate(0); transition-delay: calc(var(--dur-med) / 1.8 + var(--master-delay)); transition-timing-function: var(--ease-out); }
+  .root:hover .bar { clip-path: inset(calc(100% - var(--bar)) 0 0 0); transition-delay: 0.12s; }
+}
+
+/* Click: the bar fills the label back to blue; label text turns white. */
+.root[data-phase='go'] .bar { clip-path: inset(0 0 0 0); transition: clip-path 0.4s cubic-bezier(0.7, 0, 0.2, 1) 0.05s; }
+.root[data-phase='go'] .label { color: #fff; transition: color 0.2s linear 0.22s; }
+
+.arrow {
+  position: absolute;
+  width: 44%;
+  height: 44%;
+  transition: transform 0.42s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.arrowB { transform: translateX(-170%); }
+.root[data-phase='go'] .arrowA { transform: translateX(170%); transition-delay: 0.05s; }
+.root[data-phase='go'] .arrowB { transform: translateX(0); transition-delay: 0.17s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow { transition: none; }
+  .root[data-phase='go'] .arrowA { transform: none; }
+  .root[data-phase='go'] .arrowB { transform: translateX(-170%); }
+}

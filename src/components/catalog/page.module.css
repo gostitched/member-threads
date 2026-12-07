@@ -1,0 +1,48 @@
+/* Shared by the catalog pages. The page rises in from 5svh as the wipe opens
+   (PrimeAsia's enter: autoAlpha 0 → 1, y 5svh → 0, with the bands). */
+.page {
+  padding: 9.5vw var(--margin) 8vw;
+  animation: enter 0.9s var(--e-out) 0.12s backwards; /* backwards only: a transform animation left filling would trap the fixed tray bar */
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(5svh); }
+  to { opacity: 1; transform: none; }
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4vw;
+  margin-bottom: 3.4vw;
+}
+.title {
+  font-size: var(--t-h2);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.title :global(.mask) { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.muted { color: rgb(17 17 17 / 0.6); }
+.lede {
+  max-width: 24em;
+  font-size: var(--t-body);
+  line-height: 1.3;
+  color: rgb(17 17 17 / 0.72);
+  text-align: right;
+}
+
+.empty {
+  padding: 6vw 0;
+  font-size: var(--t-small);
+  letter-spacing: -0.03em;
+  color: var(--ink-50);
+}
+
+@media (width <= 640px) {
+  .page { padding: 28vw var(--margin) 16vw; }
+  .head { display: block; margin-bottom: 7vw; }
+  .lede { margin-top: 4vw; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page { animation: none; }
+}

@@ -1,0 +1,127 @@
+/* Shared: undo the comma line's text offset; items in a row, centred on the logo. */
+.nav {
+  top: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  line-height: 1;
+}
+.link:focus-visible { outline: 1.5px solid var(--blue); outline-offset: 3px; }
+.roll { display: inline-grid; overflow: hidden; }
+.word { grid-area: 1 / 1; display: block; padding-block: 0.12em; }
+
+/* ── 1 Pills (Eduard Bodak) ─────────────────────────────────────────── */
+.v1 { gap: 0.35vw; font-size: calc(var(--t-body) - 1px); }
+.v1 .link {
+  isolation: isolate;
+  padding: 0.55vw 0.95vw;
+  border-radius: 99px;
+  background: rgb(17 17 17 / 0.06);
+  transition: color 0.3s var(--e-out);
+}
+.v1 .link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--ink, #111);
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.12s ease-out, transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.v1 .link:hover,
+.v1 .link[aria-current='page'] { color: #fff; }
+.v1 .link:hover::before,
+.v1 .link[aria-current='page']::before { opacity: 1; transform: none; }
+/* Only one black pill at a time: hovering another link lets the current one go. */
+.v1:has(.link:not([aria-current]):hover) .link[aria-current='page'] { color: inherit; }
+.v1:has(.link:not([aria-current]):hover) .link[aria-current='page']::before { opacity: 0; transform: scale(1.06); }
+
+/* ── 2 Cells with arrows (Made in UX Studio) ────────────────────────── */
+.v2 { font-size: var(--t-body); letter-spacing: -0.02em; }
+.v2 .link {
+  gap: 1.6vw;
+  padding: 0.3vw 1.3vw;
+  border-left: 1px solid rgb(17 17 17 / 0.15);
+}
+.v2 .link:last-child { border-right: 1px solid rgb(17 17 17 / 0.15); }
+.v2 .word { transition: transform 0.55s cubic-bezier(0.215, 0.61, 0.355, 1); }
+.v2 .word + .word { transform: translateY(110%); }
+.v2 .arrow { display: inline-grid; overflow: hidden; width: 0.8em; color: var(--ink-50); }
+.v2 .arrow svg { grid-area: 1 / 1; width: 0.8em; height: 0.8em; transition: transform 0.55s cubic-bezier(0.215, 0.61, 0.355, 1); }
+.v2 .arrow svg:first-child { transform: translateX(-140%); }
+.v2 .link:hover .word:first-child { transform: translateY(-110%); }
+.v2 .link:hover .word + .word { transform: none; }
+.v2 .link:hover .arrow svg:first-child { transform: none; }
+.v2 .link:hover .arrow svg:last-child { transform: translateX(140%); }
+.v2 .link:hover .arrow { color: currentColor; }
+
+/* ── 3 Segmented capsule with a sliding tab ─────────────────────────── */
+.v3 {
+  position: relative;
+  padding: 0.3vw;
+  border-radius: 99px;
+  background: rgb(17 17 17 / 0.06);
+  font-size: calc(var(--t-body) - 1px);
+}
+.v3 .link { z-index: 1; padding: 0.5vw 1vw; border-radius: 99px; transition: color 0.3s; }
+.v3 .link[aria-current='page'] { background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.v3[data-tab='on'] .link[aria-current='page'] { background: none; box-shadow: none; }
+.track {
+  position: absolute;
+  top: 0.3vw;
+  bottom: 0.3vw;
+  left: 0;
+  width: var(--tab-w, 0);
+  transform: translateX(var(--tab-x, 0));
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 10px -4px rgb(0 0 0 / 0.12);
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), width 0.45s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s;
+}
+.v3[data-tab='on'] .track { opacity: 1; }
+
+/* ── 4 Underlined words ─────────────────────────────────────────────── */
+.v4 { gap: 2.2vw; font-size: var(--t-body); letter-spacing: -0.02em; }
+.v4 .link {
+  padding-bottom: 0.15em;
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat,
+    linear-gradient(rgb(17 17 17 / 0.2), rgb(17 17 17 / 0.2)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.5s var(--e-out);
+}
+.v4 .link:hover,
+.v4 .link[aria-current='page'] { background-size: 100% 1px, 100% 1px; }
+
+/* ── 5 Roll to blue, dot on the current page ────────────────────────── */
+.v5 { gap: 2.2vw; font-size: var(--t-body); letter-spacing: -0.02em; }
+.v5 .link { gap: 0.45em; }
+.v5 .word { transition: transform 0.55s cubic-bezier(0.215, 0.61, 0.355, 1); }
+.v5 .word + .word { transform: translateY(110%); color: var(--blue); }
+.v5 .link:hover .word:first-child { transform: translateY(-110%); }
+.v5 .link:hover .word + .word { transform: none; }
+.dot {
+  width: 0.32em;
+  height: 0.32em;
+  border-radius: 50%;
+  background: var(--blue);
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.v5 .link:hover .dot,
+.v5 .link[aria-current='page'] .dot { transform: none; }
+.v5 .link:not(:hover):not([aria-current]) .dot { width: 0; margin-right: -0.45em; }
+.v5 .dot { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.4s var(--e-out), margin 0.4s var(--e-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav *, .nav *::before { transition: none !important; }
+}

@@ -1,0 +1,99 @@
+/* 07 — Patches: an outlined button that drops embroidered patches around the cursor. */
+
+.wrap { position: relative; display: inline-flex; }
+
+.btn {
+  position: relative; z-index: 2;
+  display: inline-flex; align-items: center; gap: 0.6em;
+  font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2;
+  color: var(--ink); background: var(--paper);
+  border: 0.1vw solid var(--ink); border-radius: 0.35vw;
+  white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: color 0.35s var(--e-out), border-color 0.35s var(--e-out), background-color 0.35s var(--e-out), transform 0.35s var(--e-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.header .btn { font-size: calc(var(--t-small) - 1px); /* 1px under the nav */ padding: 0.7vw 0.95vw 0.7vw 1.1vw; }
+.hero .btn { font-size: calc(var(--t-medium) - 1px); letter-spacing: -0.04em; padding: 1.35vw 1.6vw 1.35vw 2vw; border-radius: 0.5vw; }
+
+.icon {
+  display: inline-grid; place-items: center; flex: none;
+  width: 1.15em; height: 1.15em; border-radius: 0.2em;
+  background: var(--ink); color: var(--paper);
+  transition: background-color 0.35s var(--e-out), transform 0.45s var(--e-out);
+}
+.icon svg { width: 62%; height: 62%; }
+
+.btn:focus-visible { outline: 0.15vw solid var(--blue); outline-offset: 0.3vw; }
+.btn:active, .btn.pressed { transform: scale(0.96); color: var(--blue); border-color: var(--blue); }
+.btn:active .icon, .btn.pressed .icon { background: var(--blue); }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { color: var(--blue); border-color: var(--blue); }
+  .btn:hover .icon { background: var(--blue); transform: rotate(45deg); }
+}
+
+/* Field the patches land in: a soft box around the hero button, clipped so it never pushes the page sideways. */
+.field {
+  position: absolute; left: 50%; top: 50%; z-index: 1;
+  width: 66vw; height: 30vw; transform: translate(-50%, -50%);
+  pointer-events: none; overflow: hidden;
+}
+
+.patch {
+  position: absolute; left: 0; top: 0;
+  width: var(--p, 5.2vw); height: var(--p, 5.2vw);
+  border-radius: 50%; background: var(--paper);
+  /* merrowed edge: paper gap, then a solid ink/blue border */
+  box-shadow: 0 0 0 0.28vw var(--paper), 0 0 0 0.46vw var(--ring, var(--blue)), 0 0.5vw 1.2vw rgb(17 17 17 / 0.14);
+  display: grid; place-items: center; overflow: hidden;
+  will-change: transform;
+}
+/* running stitch just inside the edge */
+.patch::after {
+  content: ''; position: absolute; inset: 0.32vw; border-radius: 50%;
+  border: 0.13vw dashed var(--stitch, var(--blue));
+  pointer-events: none;
+}
+.patch img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
+.patchMark img { width: 56%; height: 56%; object-fit: contain; }
+.patchBlue { background: var(--blue); --stitch: #fff; --ring: var(--ink); }
+.patchBlue img { width: 56%; height: 56%; object-fit: contain; filter: brightness(0) invert(1); }
+.patchPhoto { --stitch: rgb(255 255 255 / 0.9); }
+.patchInk { --ring: var(--ink); }
+
+/* Header: one patch tucked behind the corner that pops out on hover. */
+.headerPatch {
+  position: absolute; left: auto; right: -0.9vw; top: -0.9vw; z-index: 3;
+  --p: 2.2vw;
+  box-shadow: 0 0 0 0.14vw var(--paper), 0 0 0 0.24vw var(--blue), 0 0.3vw 0.6vw rgb(17 17 17 / 0.15);
+  transform: scale(0) rotate(-40deg);
+  transition: transform 0.5s cubic-bezier(0.34, 1.7, 0.5, 1);
+  pointer-events: none;
+}
+.headerPatch::after { inset: 0.18vw; border-width: 0.08vw; }
+.wrap:has(.btn:active) .headerPatch, .headerPatch.on { transform: scale(1) rotate(-12deg); }
+@media (hover: hover) and (pointer: fine) {
+  .wrap:has(.btn:hover) .headerPatch, .wrap:has(.btn:focus-visible) .headerPatch { transform: scale(1) rotate(-12deg); }
+}
+
+@media (width <= 640px) {
+  .header .btn { padding: 2.3vw 2.6vw 2.3vw 3.2vw; border-width: 0.3vw; border-radius: 1.2vw; }
+  .hero .btn { padding: 3.8vw 4vw 3.8vw 5.2vw; border-width: 0.35vw; border-radius: 1.6vw; }
+  .btn:focus-visible { outline-width: 0.5vw; outline-offset: 1vw; }
+  .field { width: 94vw; height: 86vw; }
+  .patch { --p: 15vw; box-shadow: 0 0 0 0.8vw var(--paper), 0 0 0 1.3vw var(--ring, var(--blue)), 0 1.4vw 3vw rgb(17 17 17 / 0.14); }
+  .patch::after { inset: 0.9vw; border-width: 0.35vw; }
+  .headerPatch { --p: 6.4vw; right: -2.4vw; top: -2.4vw; box-shadow: 0 0 0 0.4vw var(--paper), 0 0 0 0.7vw var(--blue); }
+  .headerPatch::after { inset: 0.5vw; border-width: 0.25vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .icon, .headerPatch { transition: color 0.2s, border-color 0.2s, background-color 0.2s, opacity 0.2s; }
+  .btn:hover .icon { transform: none; }
+  .btn:active, .btn.pressed { transform: none; }
+  .headerPatch { transform: rotate(-12deg); opacity: 0; }
+  .wrap:has(.btn:active) .headerPatch, .headerPatch.on { transform: rotate(-12deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .wrap:has(.btn:hover) .headerPatch, .wrap:has(.btn:focus-visible) .headerPatch { transform: rotate(-12deg); opacity: 1; }
+}

@@ -1,0 +1,112 @@
+/* After GKC: a hairline grid, 50/50, margin to margin. The page harness draws the
+   top hairline, so the frame starts with the column rule and row rules.
+   Row text sits one step under the heading (--t-small vs --t-medium);
+   answers one step under that. Icon turn uses GKC's own icon easing, which
+   is the site's --e-out (0.165, 0.84, 0.44, 1) at 0.3s. */
+.section {
+  --rule: 1px solid rgb(17 17 17 / 0.12);
+  --inset: 1.4vw; /* text inset from the column rule, GKC's ~14px */
+  padding-inline: var(--margin); /* rules run margin to margin, like the hairline above */
+  background: var(--paper);
+  scroll-margin-top: 4vw;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  border-bottom: var(--rule);
+}
+
+.side {
+  padding: 1.6vw var(--inset) 6vw 0;
+}
+.title {
+  position: sticky;
+  top: 7vw; /* clears the fixed header */
+  font-size: var(--t-medium);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.list {
+  list-style: none;
+  border-left: var(--rule);
+}
+.item + .item { border-top: var(--rule); }
+.h { font: inherit; }
+
+.row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2vw;
+  min-height: 5.6vw;
+  padding: 1.4vw 0 1.4vw var(--inset);
+  text-align: left;
+  color: var(--ink);
+  transition: color 0.3s var(--e-out) 0.05s;
+}
+.q {
+  font-size: var(--t-small);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.icon {
+  flex: none;
+  width: 1.3vw;
+  height: 1.3vw;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4px;
+  vector-effect: non-scaling-stroke;
+  transition: transform 0.3s var(--e-out);
+}
+.icon path { vector-effect: non-scaling-stroke; }
+.row[data-open] .icon { transform: rotate(45deg); }
+
+@media (hover: hover) {
+  .row:hover { color: var(--blue); }
+}
+.row:focus-visible { outline-offset: -2px; }
+
+.wrap { overflow: hidden; }
+.inner { border-top: var(--rule); }
+.a {
+  max-width: 34em;
+  padding: 2.2vw var(--inset) 2.4vw;
+  font-size: var(--t-body);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: rgb(17 17 17 / 0.62);
+}
+
+/* The grid carries on, empty, beneath the list. */
+.band {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  height: 5.6vw;
+}
+.band > span + span { border-left: var(--rule); }
+
+@media (prefers-reduced-motion: reduce) {
+  .row, .icon { transition: none; }
+}
+
+@media (width <= 640px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .section { --inset: 0px; }
+  .side { padding: 6vw 0 8vw; border-bottom: var(--rule); }
+  .title { position: static; }
+  .list { border-left: 0; }
+  .row { min-height: 0; padding: 5vw 0; gap: 4vw; }
+  .icon { width: 4vw; height: 4vw; }
+  .a { padding: 5vw 0 6vw; }
+  .band { height: 14vw; grid-template-columns: minmax(0, 1fr); }
+  .band > span + span { display: none; }
+}
