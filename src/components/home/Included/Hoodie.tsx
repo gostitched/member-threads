@@ -10,8 +10,8 @@ import s from './Included.module.css';
  * gostitched.com chapter (components/chapter/Hoodie.tsx): same geometry, same
  * paint order (sleeves → body → pocket → rib → hood → liner → neck →
  * decoration), same colourways. Changes for this site: the chest embroidery is
- * The Mitzvah Studio logo in satin rather than a script face, the pocket print is set
- * in the site's sans, and the focus marks are line-only (no small-caps labels).
+ * The Mitzvah Studio logo in satin rather than a script face, there is no pocket print,
+ * and the focus marks are line-only (no small-caps labels).
  *
  * `look` is what the visitor has built; `focus` is the detail being pointed at,
  * drawn as a quiet blue preview of where it goes.
@@ -30,7 +30,6 @@ const LINER_BOX = { x: 660, y: 200, width: 640, height: 380 };
 const LOGO = { src: '/tms-logo-stitch.svg', x: 1205, y: 790, w: 230, h: 90 };
 const PATCH = { src: '/tms-mark.svg', r: 80, mark: 92 };
 const PATCH_AT = (g: HoodieGeometry) => `translate(${g.marks.sleeveL[0] + 16} ${g.marks.sleeveL[1] - 40}) rotate(-12)`;
-const PRINT = { text: 'Mazel tov', x: 1272, y: 1580, size: 44, r: -6 };
 const CUT = { w: 0, l: 0, band: 100 };
 /** A five-point star centred on 0,0, for the liner's star print. */
 const star = (r: number) =>
@@ -52,7 +51,6 @@ export function describe(look: Look) {
     look.liner && `a contrast ${linerPrintOf(look.linerPrint).desc} hood liner`,
     look.rib && 'contrast 2×2 rib',
     look.embroidery && 'The Mitzvah Studio logo embroidered in satin on the left chest',
-    look.print && 'Mazel tov printed small at the corner of the pocket',
     look.patch && 'a round Mitzvah Studio patch on the sleeve',
     look.construction && 'contrast topstitching',
   ].filter(Boolean);
@@ -131,22 +129,6 @@ export default function Hoodie({ look, focus = null, uid }: { look: Look; focus?
       {/* The mockup's line art, over the colour and under the decoration. */}
       <image href={MOCKUP} x={0} y={0} width={AXIS} height={AXIS} filter={url('lineart')} />
 
-      {look.print && (
-        <g className={s.add}>
-          <text
-            x={PRINT.x}
-            y={PRINT.y}
-            transform={`rotate(${PRINT.r} ${PRINT.x} ${PRINT.y})`}
-            textAnchor="end"
-            style={{ fontFamily: 'var(--f-lora), serif', fontStyle: 'italic', fontWeight: 500, letterSpacing: '-0.01em' }}
-            fontSize={PRINT.size}
-            fill={c.accent}
-            fillOpacity="0.92"
-          >
-            {PRINT.text}
-          </text>
-        </g>
-      )}
       {look.embroidery && (
         <g className={s.add}>
           <rect
@@ -307,8 +289,6 @@ function Overlay({ focus, g }: { focus: Custom | null; g: HoodieGeometry }) {
       return <path className={s.draw} d={g.body} {...trace} />;
     case 'embroidery':
       return <rect className={s.draw} x={LOGO.x - 165} y={LOGO.y - 62} width="330" height="124" rx="10" {...trace} />;
-    case 'print':
-      return <rect className={s.draw} x={PRINT.x - 240} y={PRINT.y - 70} width="270" height="100" rx="10" {...trace} />;
     case 'patch':
       return <circle className={s.draw} r={PATCH.r + 12} {...trace} transform={PATCH_AT(g)} />;
     case 'construction':

@@ -16,7 +16,7 @@ export const COPY = {
   payoff: 'All added. The upcharge is still $0.',
 };
 
-export type Custom = 'color' | 'rib' | 'liner' | 'embroidery' | 'print' | 'patch' | 'construction';
+export type Custom = 'color' | 'rib' | 'liner' | 'embroidery' | 'patch' | 'construction';
 
 export type Callout = {
   id: Custom;
@@ -36,7 +36,6 @@ export const CALLOUTS: Callout[] = [
   { id: 'color', word: 'Color', add: 'Custom-dyed body', line: 'Custom color, {color}', pin: [700, 930] },
   { id: 'patch', word: 'Patch', add: 'Submark patch, sleeve', line: 'Custom patch', pin: [455, 1200] },
   { id: 'construction', word: 'Construction', add: 'Contrast topstitching', line: 'Contrast topstitch', pin: [1262, 1330] },
-  { id: 'print', word: 'Print', add: 'Mazel tov, pocket corner', line: 'Pocket print', pin: [1000, 1500] },
   { id: 'rib', word: 'Rib', add: 'Contrast 2×2 heavy rib', line: '2×2 heavy rib', pin: [300, 1690] },
 ];
 
@@ -70,7 +69,7 @@ export type Look = Record<Exclude<Custom, 'color'>, boolean> & { color: number; 
 
 export const BLANK: Look = {
   color: 0, colorSet: false, rib: false, liner: false, linerPrint: 'solid',
-  embroidery: false, print: false, patch: false, construction: false,
+  embroidery: false, patch: false, construction: false,
 };
 
 export const isOn = (look: Look, id: Custom) => (id === 'color' ? look.colorSet : look[id]);
