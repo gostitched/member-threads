@@ -517,3 +517,6 @@
   .draw, .add, .rowIn, .amountRoll { animation: none; }
   .garment[data-fresh] .spot:not([data-on])::before { animation: none; opacity: 0; }
 }
+
+/* A hood liner print fades in when it changes. */
+.printIn { animation: fadeIn 0.35s ease both; }

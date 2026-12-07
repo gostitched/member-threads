@@ -14,9 +14,9 @@ export const INSTAGRAM = 'https://www.instagram.com/themitzvahstudio/';
 
 export const NAV = [
   { href: '/about', label: 'About' },
-  { href: '/#process', label: 'Process' },
   { href: '/catalog', label: 'Catalog' },
   { href: '/#faq', label: 'FAQ' },
+  { href: '/inspiration', label: 'Inspiration' },
 ];
 
 export const HERO = {
@@ -122,7 +122,7 @@ export const ABOUT_PAGE = {
     { n: '03', title: 'One flat rate', body: 'Your quote covers design, development, all decoration, and shipping at one flat price per piece. No decoration upcharges.' },
   ],
   idea: 'A screenshot, sketch, reference, or just a rough idea. Whatever you have, we’ll take it from there.',
-  labelsIntro: 'The Stitched family',
+  labelsIntro: 'The Stitched Family',
 };
 
 /**
@@ -149,7 +149,7 @@ export const ABOUT_STORY = {
     { title: 'How we work', items: ['Made from scratch', 'One designer per family', 'Design included', 'One price per piece'] },
     { title: 'Who we make for', items: ['Bar Mitzvahs', 'Bat Mitzvahs', 'B’nai Mitzvahs', 'Planners'] },
   ],
-  familyTitle: 'The Stitched family',
+  familyTitle: 'The Stitched Family',
   sign: { name: 'Ethan Scher', role: 'Founder' },
   photo: { src: '/photos/ethan-scher.jpg', alt: 'Ethan Scher, founder of Stitched and The Mitzvah Studio, at his graduation' },
   /** More cards down the photo column, under the portrait. */

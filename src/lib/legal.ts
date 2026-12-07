@@ -13,7 +13,7 @@ const UPDATED = '2026-12-03';
 export const POLICIES: Policy[] = [
   {
     slug: 'privacy',
-    title: 'Privacy policy',
+    title: 'Privacy Policy',
     description: 'What information The Mitzvah Studio collects when you request a quote or place an order, how we use it, and how to ask us to delete it.',
     updated: UPDATED,
     lede: 'We collect what we need to quote, design, make and deliver your order, and nothing we don’t.',
@@ -43,7 +43,7 @@ export const POLICIES: Policy[] = [
   },
   {
     slug: 'terms',
-    title: 'Terms of service',
+    title: 'Terms of Service',
     description: 'The terms for quotes, design, approval, payment, production and delivery of custom Mitzvah collections ordered from The Mitzvah Studio.',
     updated: UPDATED,
     lede: 'Every Mitzvah Studio collection is made from scratch for you by Stitched, our production team. These terms explain how a quote becomes a finished order.',
@@ -81,7 +81,7 @@ export const POLICIES: Policy[] = [
   },
   {
     slug: 'returns',
-    title: 'Returns and production policy',
+    title: 'Returns and Production Policy',
     description: 'Every Mitzvah Studio piece is made to order, so it can’t be returned for a change of mind. Here’s what we do if something arrives damaged or not as approved.',
     updated: UPDATED,
     lede: 'Everything we make is made to order for you, so we can’t resell it. That’s why approval matters, and why we fix anything we get wrong.',

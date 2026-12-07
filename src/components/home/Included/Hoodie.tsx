@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import { hoodie, AXIS, VIEW, type HoodieGeometry } from './geometry';
-import { COLORWAYS, type Colorway, type Custom, type Look } from './data';
+import { COLORWAYS, linerPrintOf, type Colorway, type Custom, type Look } from './data';
 import s from './Included.module.css';
 
 /**
@@ -27,16 +27,29 @@ const SHAPE = '/garments/signature-hoodie-mask.png';
 const LINER_SHAPE = '/garments/signature-hoodie-liner-mask.png';
 /** A box round the hood opening, in geometry units; the liner mask trims it to the opening. */
 const LINER_BOX = { x: 660, y: 200, width: 640, height: 380 };
-const LOGO = { src: '/tms-logo.svg', x: 1205, y: 790, w: 230, h: 90 };
+const LOGO = { src: '/tms-logo-stitch.svg', x: 1205, y: 790, w: 230, h: 90 };
 const PATCH = { src: '/tms-mark.svg', r: 80, mark: 92 };
 const PATCH_AT = (g: HoodieGeometry) => `translate(${g.marks.sleeveL[0] + 16} ${g.marks.sleeveL[1] - 40}) rotate(-12)`;
 const PRINT = { text: 'Mazel tov', x: 1272, y: 1580, size: 44, r: -6 };
 const CUT = { w: 0, l: 0, band: 100 };
+/** A five-point star centred on 0,0, for the liner's star print. */
+const star = (r: number) =>
+  Array.from({ length: 10 }, (_, i) => {
+    const a = (Math.PI / 5) * i - Math.PI / 2;
+    const d = i % 2 ? r * 0.45 : r;
+    return `${i ? 'L' : 'M'}${(Math.cos(a) * d).toFixed(2)} ${(Math.sin(a) * d).toFixed(2)}`;
+  }).join('') + 'Z';
+const STAR = star(15);
+const STAR_SM = star(9);
+/** The site's four-point sparkle (the hero's and the list markers'), for the sparkle print. */
+const sparkle = (r: number) => `M0 ${-r} C ${r * 0.08} ${-r * 0.3}, ${r * 0.3} ${-r * 0.08}, ${r} 0 C ${r * 0.3} ${r * 0.08}, ${r * 0.08} ${r * 0.3}, 0 ${r} C ${-r * 0.08} ${r * 0.3}, ${-r * 0.3} ${r * 0.08}, ${-r} 0 C ${-r * 0.3} ${-r * 0.08}, ${-r * 0.08} ${-r * 0.3}, 0 ${-r} Z`;
+const SPARKLE = sparkle(17);
+const SPARKLE_SM = sparkle(9);
 
 export function describe(look: Look) {
   const c = COLORWAYS[look.color];
   const bits = [
-    look.liner && 'a contrast jersey hood liner',
+    look.liner && `a contrast ${linerPrintOf(look.linerPrint).desc} hood liner`,
     look.rib && 'contrast 2×2 rib',
     look.embroidery && 'The Mitzvah Studio logo embroidered in satin on the left chest',
     look.print && 'Mazel tov printed small at the corner of the pocket',
@@ -109,6 +122,7 @@ export default function Hoodie({ look, focus = null, uid }: { look: Look; focus?
         <g mask={url('linerShape')}>
           <rect {...LINER_BOX} style={{ ...ease, fill: liner }} />
           <rect {...LINER_BOX} fill={url(look.liner ? 'jersey' : 'surface')} style={look.liner ? undefined : { mixBlendMode: 'overlay' }} opacity={flat && !look.liner ? 0 : 1} />
+          {look.liner && look.linerPrint !== 'solid' && <rect key={look.linerPrint} {...LINER_BOX} fill={url(look.linerPrint)} className={s.printIn} />}
           {!(flat && !look.liner) && <rect {...LINER_BOX} fill={url('linerDepth')} />}
         </g>
         <path d={g.neckStitch} {...stitch} />
@@ -236,6 +250,26 @@ function Defs({ uid, c, g }: { uid: string; c: Colorway; g: HoodieGeometry }) {
         <stop offset="0.45" stopColor="#000" stopOpacity="0" />
         <stop offset="1" stopColor="#000" stopOpacity="0.3" />
       </radialGradient>
+      {/* The hood liner's prints, in the body colour on the contrast liner. */}
+      <pattern id={id('sparkles')} width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+        <path d={SPARKLE} transform="translate(24 24)" fill={c.body} />
+        <path d={SPARKLE_SM} transform="translate(72 68)" fill={c.body} />
+      </pattern>
+      <pattern id={id('stars')} width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+        <path d={STAR} transform="translate(24 24)" fill={c.body} />
+        <path d={STAR_SM} transform="translate(72 70) rotate(18)" fill={c.body} />
+      </pattern>
+      <pattern id={id('stripes')} width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+        <rect width="40" height="14" fill={c.body} />
+      </pattern>
+      <pattern id={id('dots')} width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+        <circle cx="14" cy="14" r="8" fill={c.body} />
+        <circle cx="42" cy="42" r="8" fill={c.body} />
+      </pattern>
+      <pattern id={id('checks')} width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+        <rect width="30" height="30" fill={c.body} />
+        <rect x="30" y="30" width="30" height="30" fill={c.body} />
+      </pattern>
       <linearGradient id={id('linerDepth')} x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#000" stopOpacity="0.04" />
         <stop offset="0.55" stopColor="#000" stopOpacity="0.14" />
@@ -249,7 +283,7 @@ function Defs({ uid, c, g }: { uid: string; c: Colorway; g: HoodieGeometry }) {
       <mask id={id('mark')} style={{ maskType: 'alpha' }}>
         <image href={PATCH.src} x={-PATCH.mark / 2} y={-PATCH.mark / 2} width={PATCH.mark} height={PATCH.mark} />
       </mask>
-      <mask id={id('logo')} style={{ maskType: 'alpha' }}>
+      <mask id={id('logo')} style={{ maskType: 'luminance' }}>
         <image href={LOGO.src} x={LOGO.x - LOGO.w / 2} y={LOGO.y - LOGO.h / 2} width={LOGO.w} height={LOGO.h} />
       </mask>
     </defs>

@@ -28,8 +28,8 @@
 
 /** The dashboard that serves the catalog. */
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.gostitched.com';
-import { fastProduct } from './fast';
-import type { Catalog, CatalogBrand, CatalogProduct, CatalogSource } from './types';
+import { fastProduct, fastSet } from './fast';
+import type { Catalog, CatalogBrand, CatalogProduct, CatalogSource, Lookbook, LookbookSet } from './types';
 
 const KEY = process.env.STITCHED_CATALOG_KEY?.trim() || 'emb_live_NGvIwbuofqui3d54tGp97zcJ';
 const REVALIDATE_SECONDS = 60;
@@ -110,4 +110,20 @@ export async function getProduct(slug: string): Promise<{ product: CatalogProduc
   } catch {
     return null;
   }
+}
+
+/**
+ * The lookbook (Get Inspired): this site's published concept sets, in the dashboard's
+ * order. Throws if the dashboard can't be read, like getCatalog, so a refresh keeps the
+ * last good page.
+ */
+export async function getLookbook(): Promise<LookbookSet[]> {
+  let result: { status: number; body: Lookbook | null };
+  try {
+    result = await getJson<Lookbook>(endpoint('/lookbook'));
+  } catch (error) {
+    throw new CatalogUnavailableError(`lookbook: could not reach the dashboard at ${APP_URL}`, { cause: error });
+  }
+  if (!result.body) throw new CatalogUnavailableError(`lookbook read refused (${result.status})`);
+  return result.body.sets.map(fastSet).sort((a, b) => a.sort - b.sort);
 }

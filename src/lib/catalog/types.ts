@@ -113,3 +113,69 @@ export interface Catalog {
   brand: CatalogBrand | null;
   products: CatalogProduct[];
 }
+
+/**
+ * The lookbook (Get Inspired): published design flats, grouped into sets, as the embed
+ * API's `/lookbook` serves them. Mirrors the dashboard's
+ * `src/modules/catalog/lookbook/types.ts`.
+ */
+export type LookbookPieceKind =
+  | 'hoodie' | 'zip_hoodie' | 'crewneck' | 'quarter_zip'
+  | 'jersey' | 'polo' | 'tee' | 'baby_tee' | 'tank' | 'crop_top'
+  | 'sweatpant' | 'jogger' | 'legging' | 'pj_pant' | 'short' | 'skirt'
+  | 'hat' | 'tote' | 'other';
+
+export interface LookbookFlat {
+  /** Absolute; redirects to a signed URL. */
+  url: string;
+  thumbUrl: string;
+}
+
+export interface LookbookPiece {
+  id: string;
+  position: number;
+  kind: LookbookPieceKind;
+  label: string | null;
+  /** The product this piece is made from, when it has one on this site. */
+  product: { slug: string; name: string } | null;
+  /** The flat's pixel size, for its shape. */
+  w: number;
+  h: number;
+  front: LookbookFlat;
+  back: LookbookFlat | null;
+}
+
+export interface LookbookSet {
+  id: string;
+  theme: string;
+  sort: number;
+  pieces: LookbookPiece[];
+}
+
+export interface Lookbook {
+  siteId: string;
+  version: string | number;
+  sets: LookbookSet[];
+}
+
+export const LOOKBOOK_KIND_LABELS: Readonly<Record<LookbookPieceKind, string>> = {
+  hoodie: 'Hoodie',
+  zip_hoodie: 'Zip hoodie',
+  crewneck: 'Crewneck',
+  quarter_zip: 'Quarter zip',
+  jersey: 'Jersey',
+  polo: 'Polo',
+  tee: 'Tee',
+  baby_tee: 'Baby tee',
+  tank: 'Tank',
+  crop_top: 'Crop top',
+  sweatpant: 'Sweatpant',
+  jogger: 'Jogger',
+  legging: 'Legging',
+  pj_pant: 'PJ pant',
+  short: 'Short',
+  skirt: 'Skirt',
+  hat: 'Hat',
+  tote: 'Tote',
+  other: 'Other',
+};

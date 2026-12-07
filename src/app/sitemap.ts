@@ -7,7 +7,7 @@ import { SITE_URL } from '@/lib/site';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { products } = await getCatalog();
   return [
-    ...['', '/about', '/catalog', '/order', '/faq', '/privacy', '/terms', '/returns'].map((p) => ({ url: `${SITE_URL}${p}` })),
+    ...['', '/about', '/catalog', '/inspiration', '/order', '/faq', '/privacy', '/terms', '/returns'].map((p) => ({ url: `${SITE_URL}${p}` })),
     ...products.filter((p) => !isThin(p)).map((p) => ({ url: `${SITE_URL}/catalog/${p.slug}`, lastModified: p.updatedAt })),
   ];
 }

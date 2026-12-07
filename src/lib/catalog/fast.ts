@@ -1,4 +1,4 @@
-import type { CatalogProduct, PublicAsset } from './types';
+import type { CatalogProduct, LookbookSet, PublicAsset } from './types';
 
 /**
  * Photos through this site's own image optimizer instead of straight from the dashboard.
@@ -32,4 +32,10 @@ export const fastProduct = (p: CatalogProduct): CatalogProduct => ({
   ...p,
   images: p.images.map(asset),
   marketingImages: p.marketingImages.map(asset),
+});
+
+/** A lookbook set with its flats served the same way. */
+export const fastSet = (s: LookbookSet): LookbookSet => ({
+  ...s,
+  pieces: s.pieces.map((piece) => ({ ...piece, front: asset(piece.front), back: piece.back ? asset(piece.back) : null })),
 });

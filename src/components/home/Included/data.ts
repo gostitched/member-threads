@@ -49,16 +49,34 @@ export const COLORWAYS: Colorway[] = [
   { id: 'navy', name: 'Navy', body: '#151C46', accent: '#FBDAE5', edge: '#151C46' },
 ];
 
-export type Look = Record<Exclude<Custom, 'color'>, boolean> & { color: number; colorSet: boolean };
+/**
+ * The hood liner's prints, in the order presses step through them; after the
+ * last one the liner comes off. `name` is the label under the callout, `line`
+ * the slip line, `desc` the words in the hoodie's description.
+ */
+export const LINER_PRINTS = [
+  { id: 'solid', name: 'Solid', line: 'Contrast hood liner', desc: 'jersey' },
+  { id: 'sparkles', name: 'Sparkles', line: 'Sparkle-print hood liner', desc: 'sparkle-print' },
+  { id: 'stars', name: 'Stars', line: 'Star-print hood liner', desc: 'star-print' },
+  { id: 'stripes', name: 'Stripes', line: 'Striped hood liner', desc: 'striped' },
+  { id: 'dots', name: 'Polka dots', line: 'Polka-dot hood liner', desc: 'polka-dot' },
+  { id: 'checks', name: 'Checks', line: 'Checkerboard hood liner', desc: 'checkerboard' },
+] as const;
+export type LinerPrint = (typeof LINER_PRINTS)[number]['id'];
+export const linerPrintOf = (id: LinerPrint) => LINER_PRINTS.find((p) => p.id === id) ?? LINER_PRINTS[0];
+
+/** `linerPrint` only counts while `liner` is on. */
+export type Look = Record<Exclude<Custom, 'color'>, boolean> & { color: number; colorSet: boolean; linerPrint: LinerPrint };
 
 export const BLANK: Look = {
-  color: 0, colorSet: false, rib: false, liner: false,
+  color: 0, colorSet: false, rib: false, liner: false, linerPrint: 'solid',
   embroidery: false, print: false, patch: false, construction: false,
 };
 
 export const isOn = (look: Look, id: Custom) => (id === 'color' ? look.colorSet : look[id]);
 
-export const lineOf = (c: Callout, look: Look) => c.line.replace('{color}', COLORWAYS[look.color].name);
+export const lineOf = (c: Callout, look: Look) =>
+  c.id === 'liner' ? linerPrintOf(look.linerPrint).line : c.line.replace('{color}', COLORWAYS[look.color].name);
 
 export const SLIP = {
   title: 'Upcharge summary',

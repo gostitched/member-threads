@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Hoodie from './Hoodie';
 import Slip from './Slip';
 import { VIEW } from './geometry';
-import { BLANK, CALLOUTS, COLORWAYS, COPY, isOn, lineOf, type Callout, type Custom, type Look } from './data';
+import { BLANK, CALLOUTS, COLORWAYS, COPY, LINER_PRINTS, isOn, lineOf, linerPrintOf, type Callout, type Custom, type Look } from './data';
 import s from './Included.module.css';
 
 /**
@@ -52,6 +52,14 @@ export default function Included() {
         : look.color < COLORWAYS.length - 1
           ? { ...look, color: look.color + 1 }
           : { ...look, colorSet: false, color: 0 };
+    } else if (id === 'liner') {
+      // The liner steps through its prints (solid, sparkles, stars, stripes, dots, checks), then comes off.
+      const i = LINER_PRINTS.findIndex((p) => p.id === look.linerPrint);
+      next = !look.liner
+        ? { ...look, liner: true, linerPrint: LINER_PRINTS[0].id }
+        : i < LINER_PRINTS.length - 1
+          ? { ...look, linerPrint: LINER_PRINTS[i + 1].id }
+          : { ...look, liner: false, linerPrint: LINER_PRINTS[0].id };
     } else {
       next = { ...look, [id]: !look[id] };
     }
@@ -155,6 +163,7 @@ export default function Included() {
       : undefined;
   const subOf = (c: Callout) => {
     if (c.id === 'color') return look.colorSet ? `${COLORWAYS[look.color].name} · next color` : c.add;
+    if (c.id === 'liner' && look.liner) return `${linerPrintOf(look.linerPrint).name} · next print`;
     return isOn(look, c.id) ? 'Added' : c.add;
   };
 
