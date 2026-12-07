@@ -10,8 +10,8 @@ import s from './Included.module.css';
  * The hoodie, drawn from its pieces and finished like cloth. Ported from the
  * Member Threads chapter (components/chapter/Hoodie.tsx there): same geometry, same
  * paint order (sleeves → body → pocket → rib → hood → liner → neck →
- * decoration). Dressed for a sample organization, Harbor Run Club: the chest
- * embroidery is its name as a collegiate lockup in satin (an arched top line,
+ * decoration). Dressed in Member Threads' own name: the chest
+ * embroidery is the name as a collegiate lockup in satin (an arched top line,
  * a smaller straight line under it, in the block face), the sleeve patch is its
  * chenille initial, and the colourways are Member Threads' palette.
  *
@@ -21,7 +21,7 @@ import s from './Included.module.css';
 
 
 /** The sample organization, as it is set on the chest and the patch. */
-const CLUB = { arch: 'HARBOR', line: 'RUN CLUB', initial: 'H' };
+const CLUB = { arch: 'MEMBER', line: 'THREADS', initial: 'M' };
 
 /** The Signature Hoodie mockup: black line art on white, 1:1 with the geometry's units. */
 const MOCKUP = '/garments/signature-hoodie.webp';
@@ -53,7 +53,7 @@ export function describe(look: Look) {
   const bits = [
     look.liner && `a contrast ${linerPrintOf(look.linerPrint).desc} hood liner`,
     look.rib && 'contrast 2×2 rib',
-    look.embroidery && 'Harbor Run Club embroidered in satin on the left chest',
+    look.embroidery && 'Member Threads embroidered in satin on the left chest',
     look.patch && 'a chenille H patch on the sleeve',
     look.construction && 'contrast topstitching',
   ].filter(Boolean);

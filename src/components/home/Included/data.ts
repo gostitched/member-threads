@@ -1,8 +1,8 @@
 /**
  * Copy and data for "One price. Everything included." Carried over from the
  * Member Threads hoodie chapter (`src/lib/chapter.ts` there). The hoodie is
- * dressed for Harbor Run Club, the sample organization the Design board's
- * working drawing follows too; nothing here claims a real client.
+ * dressed in Member Threads' own name (the Design board follows a sample club,
+ * Harbor Run Club); nothing here claims a real client.
  * Rules from the business, not taste:
  *  - Only decoration is shown as included. Custom labels, tags and packaging
  *    cost extra, so none of them is a detail or a line on the slip.
