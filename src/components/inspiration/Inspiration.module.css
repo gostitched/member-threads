@@ -1,31 +1,4 @@
-/* Get Inspired, after Floema's listing: theme cards, a results line, a four-column wall. */
-
-/* ── Theme filter: nine picture cards, one grid row ───────────────────── */
-.filters { margin-bottom: 3.4vw; }
-.label { margin-bottom: 0.9vw; font-size: var(--t-xs); letter-spacing: -0.01em; color: var(--ink-50); }
-.label span { color: var(--ink); }
-
-.themes { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0.8vw; }
-.theme {
-  display: flex; flex-direction: column; gap: 0.6vw;
-  padding: 0.35vw 0.35vw 0.8vw;
-  border-radius: 0.8vw;
-  background: var(--tag);
-  box-shadow: inset 0 0 0 1.5px transparent;
-  transition: box-shadow 0.3s var(--e-out), transform 0.5s var(--e-soft);
-}
-.theme:hover { transform: translateY(-0.2vw); }
-.theme[aria-pressed='true'] { box-shadow: inset 0 0 0 1.5px var(--ink); }
-.themeArt {
-  display: grid; place-items: center;
-  aspect-ratio: 158 / 110;
-  border-radius: 0.55vw;
-  background: rgb(255 255 255 / 0.55);
-  overflow: hidden;
-}
-.themeArt img { width: 78%; height: 84%; object-fit: contain; transition: transform 2.5s var(--e-soft); }
-.theme:hover .themeArt img { transform: scale(1.08); }
-.themeName { font-size: var(--t-xs); font-weight: 500; letter-spacing: -0.01em; text-align: center; }
+/* Get Inspired, after Floema's listing: a results line with piece filters, then the wall. */
 
 /* ── Results line + piece filters ─────────────────────────────────────── */
 .bar {
@@ -57,18 +30,8 @@
   overflow: hidden;
 }
 
-.cardHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 1vw; }
 /* Card text a step under the page's body size (design laws 2 and 5). */
 .cardTitle { font-size: var(--t-xs); line-height: 1.2; letter-spacing: -0.01em; }
-.tag {
-  flex: none;
-  padding: 0.15em 0.6em;
-  border-radius: 99px;
-  font-size: var(--t-xs); font-weight: 500; letter-spacing: -0.01em;
-  background: transparent;
-  transition: background-color 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
-}
-.card:hover .tag { background: var(--tag); }
 
 .art {
   flex: 1; min-height: 0;
@@ -103,25 +66,17 @@
 .none { padding: 6vw 0; font-size: var(--t-small); letter-spacing: -0.03em; color: var(--ink-50); }
 .none button { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
 
-/* ── Phones: themes scroll sideways, the wall goes to two columns ─────── */
+/* ── Phones: two columns, then one ──────────────────────────────────── */
 @media (width <= 900px) {
-  .themes { display: flex; overflow-x: auto; gap: 2vw; margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); scrollbar-width: none; }
-  .themes::-webkit-scrollbar { display: none; }
-  .theme { flex: none; width: 26vw; padding: 1vw 1vw 2vw; border-radius: 2.4vw; gap: 1.6vw; }
-  .themeArt { border-radius: 1.8vw; }
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 52vw; }
   .card { padding: 3vw; border-radius: 2.4vw; }
-  .tag { display: none; } /* as Floema does on small screens; the theme is in the filter */
   .flip { right: 3vw; bottom: 3vw; }
-  .label { margin-bottom: 2.4vw; }
-  .filters { margin-bottom: 7vw; }
   .bar { display: block; padding-top: 3vw; margin-bottom: 4vw; }
   .pieces { margin-top: 2.4vw; gap: 2vw 4vw; }
 }
 @media (width <= 640px) {
-  .theme { width: 34vw; }
   .wall { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 78vw; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .theme, .piece img, .themeArt img { transition: none; }
+  .piece img { transition: none; }
 }
