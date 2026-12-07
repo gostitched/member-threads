@@ -5,23 +5,25 @@ import { hoodie, AXIS, VIEW, type HoodieGeometry } from './geometry';
 import { COLORWAYS, DARK, linerPrintOf, type Colorway, type Custom, type Look } from './data';
 import { BLOCK } from '../fonts';
 import s from './Included.module.css';
+import { MT_LOGO } from './logo';
 
 /**
  * The hoodie, drawn from its pieces and finished like cloth. Ported from the
  * Member Threads chapter (components/chapter/Hoodie.tsx there): same geometry, same
  * paint order (sleeves → body → pocket → rib → hood → liner → neck →
- * decoration). Dressed in Member Threads' own name: the chest
- * embroidery is the name as a collegiate lockup in satin (an arched top line,
- * a smaller straight line under it, in the block face), the sleeve patch is its
- * chenille initial, and the colourways are Member Threads' palette.
+ * decoration). Dressed as Member Threads' own: the chest embroidery is the
+ * Member Threads logo in satin, the sleeve patch is a chenille M, and the
+ * colourways are Member Threads' palette.
  *
  * `look` is what the visitor has built; `focus` is the detail being pointed at,
  * drawn as a quiet preview of where it goes (dusty navy, or cream on dark bodies).
  */
 
 
-/** The sample organization, as it is set on the chest and the patch. */
-const CLUB = { arch: 'MEMBER', line: 'THREADS', initial: 'M' };
+/** The sleeve patch's chenille letter (the chest carries the full logo). */
+const CLUB = { initial: 'M' };
+/** The chest logo's scale from its own units: about 270 units wide on the chest. */
+const CHEST = 0.77;
 
 /** The Signature Hoodie mockup: black line art on white, 1:1 with the geometry's units. */
 const MOCKUP = '/garments/signature-hoodie.webp';
@@ -32,9 +34,8 @@ const SHAPE = '/garments/signature-hoodie-mask.png';
 const LINER_SHAPE = '/garments/signature-hoodie-liner-mask.png';
 /** A box round the hood opening, in geometry units; the liner mask trims it to the opening. */
 const LINER_BOX = { x: 660, y: 200, width: 640, height: 380 };
-/** The chest lockup's centre; the arch rises over it, the straight line sits under it. */
-const LOGO = { x: 1205, y: 800 };
-const ARCH = `M${LOGO.x - 128} ${LOGO.y + 2}Q${LOGO.x} ${LOGO.y - 52} ${LOGO.x + 128} ${LOGO.y + 2}`;
+/** The chest logo's centre. */
+const LOGO = { x: 1205, y: 818 };
 const PATCH = { r: 80 };
 const PATCH_AT = (g: HoodieGeometry) => `translate(${g.marks.sleeveL[0] + 16} ${g.marks.sleeveL[1] - 40}) rotate(-12)`;
 const CUT = { w: 0, l: 0, band: 100 };
@@ -53,8 +54,8 @@ export function describe(look: Look) {
   const bits = [
     look.liner && `a contrast ${linerPrintOf(look.linerPrint).desc} hood liner`,
     look.rib && 'contrast 2×2 rib',
-    look.embroidery && 'Member Threads embroidered in satin on the left chest',
-    look.patch && 'a chenille H patch on the sleeve',
+    look.embroidery && 'the Member Threads logo embroidered in satin on the left chest',
+    look.patch && 'a chenille M patch on the sleeve',
     look.construction && 'contrast topstitching',
   ].filter(Boolean);
   const body = look.colorSet ? `${c.name.toLowerCase()} heavyweight fleece` : 'undyed heavyweight fleece';
@@ -134,11 +135,11 @@ export default function Hoodie({ look, focus = null, uid }: { look: Look; focus?
 
       {look.embroidery && (
         <g className={s.add}>
-          <g fill={url('satin')} stroke={c.accent} strokeWidth="1.5" paintOrder="stroke" filter={url('raised')} style={BLOCK}>
-            <text fontSize="50" letterSpacing="1" textAnchor="middle">
-              <textPath href={`#${id('arch')}`} startOffset="50%">{CLUB.arch}</textPath>
-            </text>
-            <text x={LOGO.x} y={LOGO.y + 44} fontSize="25" letterSpacing="4" textAnchor="middle">{CLUB.line}</text>
+          {/* The Member Threads logo, sewn in satin: scaled to the chest and centred on LOGO. */}
+          <g transform={`translate(${LOGO.x - (MT_LOGO.w * CHEST) / 2} ${LOGO.y - (MT_LOGO.h * CHEST) / 2}) scale(${CHEST})`} filter={url('raised')}>
+            {MT_LOGO.paths.map((d, i) => (
+              <path key={i} d={d} fill={url('satin')} stroke={c.accent} strokeWidth={1.5 / CHEST} paintOrder="stroke" strokeLinejoin="round" />
+            ))}
           </g>
         </g>
       )}
@@ -253,7 +254,6 @@ function Defs({ uid, c, g }: { uid: string; c: Colorway; g: HoodieGeometry }) {
       </mask>
       <clipPath id={id('all')}><path d={g.sleeves.join('') + g.body + g.hood + g.cuffs + g.hem} /></clipPath>
       <clipPath id={id('sleeveL')}><path d={g.sleeves[0]} /></clipPath>
-      <path id={id('arch')} d={ARCH} />
     </defs>
   );
 }
