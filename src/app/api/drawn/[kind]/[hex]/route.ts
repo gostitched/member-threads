@@ -3,7 +3,8 @@
  *
  * Member Threads' own catalog (`@/lib/catalog/local`) points its images here, so a
  * style with no photograph yet still shows as a specific piece in a specific colour.
- * `hex` is six hex digits, no `#`. `?m=&mc=&ms=` adds a club name (see drawnSvg).
+ * `hex` is six hex digits, no `#`. `?m=&mc=&ms=` adds a club name (see drawnSvg);
+ * `?fit=1` crops to the garment (DRAWN_FIT), for the lookbook wall.
  * The answer never changes for a given URL.
  */
 
@@ -22,7 +23,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ kind
   const mark = text && /^[0-9a-f]{6}$/i.test(mc)
     ? { text, color: `#${mc}`, style: q.get('ms') === 'script' ? ('script' as const) : ('varsity' as const) }
     : undefined;
-  return new Response(drawnSvg(kind, `#${clean}`, mark), {
+  return new Response(drawnSvg(kind, `#${clean}`, mark, q.get('fit') === '1'), {
     headers: {
       'Content-Type': 'image/svg+xml; charset=utf-8',
       'Cache-Control': 'public, max-age=31536000, immutable',

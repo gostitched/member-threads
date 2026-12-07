@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo, Hanken_Grotesk, Newsreader, Yellowtail } from 'next/font/google';
+import { Archivo, Hanken_Grotesk, Newsreader } from 'next/font/google';
 import Header from '@/components/Header';
 import SmoothScroll from '@/components/SmoothScroll';
 import Footer from '@/components/footer/Footer';
@@ -8,17 +8,18 @@ import './globals.css';
 import { OG_IMAGE } from '@/lib/seo';
 
 /**
- * Member Threads type (see globals.css, "Type"). All OFL / Apache, self-hosted by next/font.
- * - Hanken Grotesk: the one sans, for body and UI (--font-sans).
- * - Newsreader: the one heading family, the serif voice (--f-head). Italic only for
- *   the hero's single emphasised word.
- * - Archivo 900, wide: numerals and short block names only (--f-block).
- * - Yellowtail: the script, at most once per page (--f-script).
+ * Member Threads type, on the Mitzvah draft's rules (see globals.css). All OFL,
+ * self-hosted by next/font. Each face takes a Mitzvah role:
+ * - Hanken Grotesk 400/500/600: body and UI (--font-sans; Mitzvah's Inter Tight).
+ * - Archivo 800 at normal width: h1, h2 and .medium (--f-block, aliased as
+ *   --f-epilogue; Mitzvah's Epilogue). At 900 and its widest (125) it is the
+ *   numeral and block-name face only.
+ * - Newsreader Italic 400: a heading's second line and the hero's emphasised
+ *   word (--f-head, aliased as --f-lora; Mitzvah's Lora Italic).
  */
 const sans = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-sans', display: 'swap' });
 const head = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--f-head', display: 'swap' });
 const block = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--f-block', display: 'swap' });
-const script = Yellowtail({ subsets: ['latin'], weight: '400', variable: '--f-script', display: 'swap' });
 
 const TITLE = 'Member Threads | Custom Apparel Collections for Clubs, Teams & Organizations';
 const DESCRIPTION =
@@ -46,7 +47,7 @@ export const viewport: Viewport = { viewportFit: 'cover', themeColor: '#f4efe6' 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${head.variable} ${block.variable} ${script.variable}`}>
+    <html lang="en" className={`${sans.variable} ${head.variable} ${block.variable}`}>
       <body>
         <SmoothScroll />
         <Header />

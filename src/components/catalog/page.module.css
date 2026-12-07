@@ -23,6 +23,7 @@
   line-height: 1.3;
   color: rgb(19 51 39 / 0.72);
   text-align: right;
+  text-wrap: balance; /* MT's longer copy: even lines, no short last line */
 }
 
 .empty {

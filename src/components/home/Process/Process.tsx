@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PROCESS, TITLE } from './data';
-import { block } from '../fonts';
 import { useReveal } from '../Design/reveal';
 import s from './Process.module.css';
 
@@ -66,7 +65,7 @@ export default function Process() {
       <ol ref={track} className={s.steps}>
         {PROCESS.map((st, i) => (
           <li key={st.title} className={s.step} data-step>
-            <span className={`${s.num} ${block.className}`} data-num>{String(i + 1).padStart(2, '0')}</span>
+            <span className={s.num} data-num>{String(i + 1).padStart(2, '0')}</span>
             <h3 className={s.stepTitle} data-title>{st.title}</h3>
             <p className={s.body} data-body>{st.body}</p>
             {/* The timeline: this step's stretch of hairline, a "+" where it starts and, on the last, where it ends. */}

@@ -227,8 +227,8 @@ export default function SketchCard() {
 
   return (
     <section ref={root} className={s.hero} aria-labelledby="h04-title">
-      {/* Newsreader with one italic word, a hand-drawn loop and a sparkle: the Truus
-          headline treatment (Details), in Member Threads' words and colours. */}
+      {/* Heavy grotesk with one italic serif word, a hand-drawn loop and a sparkle:
+          the Truus headline treatment (Details), in Member Threads' words and colours. */}
       <h1 id="h04-title" className={s.title} aria-label={`${t0} ${t1}`}>
         <span className={s.sticker} aria-hidden><span className={s.stickerMark} /></span>
         <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.1s' }}>{t0}</span></span>

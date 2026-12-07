@@ -17,7 +17,7 @@
 .included {
   --e-q: cubic-bezier(0.19, 1, 0.22, 1);
   /* Secondary text here is a firmer grey than the site default (72% ink, about 7:1) so the lede and labels read easily. */
-  --ink-50: rgb(19 51 39 / 0.74);
+  --ink-50: rgb(19 51 39 / 0.72);
   position: relative;
   /* Starts just under the hero's hairline: close enough to read as the next chapter, not a gap. */
   padding: 5vw var(--margin) 10vw;
@@ -30,9 +30,9 @@
 }
 .title {
   font-size: var(--t-h2);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.025em; /* Newsreader: a serif needs less pull than the old grotesk */
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 .title :global(.mask) {
@@ -449,13 +449,10 @@
   overflow: hidden;
   padding: 0.06em 0 0.14em;
   margin-bottom: -0.08em;
-  /* The block face (Archivo 900, wide): numerals are its job. */
   font-size: calc(var(--t-h2) - 1px);
-  font-family: var(--f-block), sans-serif;
-  font-weight: 900;
-  font-stretch: 125%;
+  font-weight: 500;
   line-height: 0.95;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.06em;
   color: var(--green, #133327);
 }
 .amount > span {

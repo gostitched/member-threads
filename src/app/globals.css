@@ -29,11 +29,11 @@
   --margin: 2.75vw;
   --gutter: 1.3889vw;
   /* Type scale (the only sizes the site uses). Tracking tightens as size grows. */
-  --t-h2: 4.6vw;      /* section headings (Newsreader), -0.03em, leading 1 */
-  --t-medium: 2.3vw;  /* lead text (Newsreader), -0.02em */
-  --t-small: 1.6vw;   /* nav, large body (Hanken), -0.015em */
-  --t-body: 1.2vw;    /* body (Hanken), -0.01em */
-  --t-xs: 1.05vw;     /* captions, tabs (Hanken), 0 to -0.005em */
+  --t-h2: 4.6vw;      /* section headings, -0.045em */
+  --t-medium: 2.3vw;  /* lead text, -0.04em */
+  --t-small: 1.6vw;   /* nav, large body, -0.03em */
+  --t-body: 1.2vw;    /* body, -0.02em */
+  --t-xs: 1.05vw;     /* captions, tabs, -0.01em */
   --e-out: cubic-bezier(0.165, 0.84, 0.44, 1);
   --e-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -55,37 +55,38 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   font-weight: 400;
   font-size: var(--t-body);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   overflow-x: clip;
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; letter-spacing: inherit; }
 img { display: block; max-width: 100%; }
-h1, h2, h3 { font-weight: 400; font-style: normal; text-wrap: balance; }
+h1, h2, h3 { font-weight: 500; font-style: normal; text-wrap: balance; }
 
-/* ── Type ───────────────────────────────────────────────────
-   One heading family: Newsreader, upright, 400. Tracking tightens and leading
-   closes as size grows. Body and UI stay Hanken Grotesk (--font-sans).
-   Archivo (--f-block) is for numerals and short block names only; Yellowtail
-   (--f-script) at most once per page. */
+/* ── Member Threads type, on Mitzvah's rules ──────────────
+   Headings: Archivo 800 at normal width (in Mitzvah's Epilogue role). A
+   heading's second line switches to Newsreader Italic (in Mitzvah's Lora
+   role), the same mix as the hero. Body stays Hanken Grotesk. The legacy
+   names point at the new faces, so every Mitzvah rule reads unchanged. */
 :root {
-  /* Legacy aliases: the draft's display faces now resolve to the heading serif. */
-  --f-epilogue: var(--f-head);
+  --f-epilogue: var(--f-block);
   --f-lora: var(--f-head);
 }
-h1, h2, h3, .medium { font-family: var(--f-head), Georgia, serif; font-weight: 400 !important; }
-h1, h2 { line-height: 1 !important; letter-spacing: -0.03em !important; }
-.medium { letter-spacing: -0.02em !important; }
-h3 { letter-spacing: -0.015em; }
-.t-block { font-family: var(--f-block), sans-serif; font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.02em; }
-.t-script { font-family: var(--f-script), cursive; font-weight: 400; letter-spacing: 0; }
+/* font-stretch guards the normal width: --f-block is Archivo loaded with its wdth axis.
+   -0.045em, not Mitzvah's -0.05em: Archivo 800 is narrower than Epilogue, so its letters touch at -0.05em. */
+h1, h2, .medium { font-family: var(--f-epilogue), sans-serif; font-weight: 800 !important; font-stretch: 100%; letter-spacing: -0.045em !important; }
+h1, h2 { line-height: 0.98 !important; }
+/* Skips the screen-reader space between the two lines (.sr-only). */
+/* opsz 24 (Newsreader only): pins its text cut, which is closer to Lora's sturdy, low-contrast
+   italic than the thin display cut automatic optical sizing picks at heading sizes. */
+h2 > :not(.sr-only) ~ :not(.sr-only) { font-family: var(--f-lora), serif; font-style: italic; font-weight: 400 !important; letter-spacing: -0.035em; font-variation-settings: 'opsz' 24; }
 p { text-wrap: pretty; }
 ::selection { background: var(--green); color: var(--paper); }
 :focus-visible { outline: 2px solid var(--dusty); outline-offset: 3px; }
 
-.small { font-size: var(--t-small); line-height: 1.25; letter-spacing: -0.015em; }
-.medium { font-size: var(--t-medium); line-height: 1.08; }
+.small { font-size: var(--t-small); line-height: 1.2; letter-spacing: -0.03em; }
+.medium { font-size: var(--t-medium); line-height: 1; letter-spacing: -0.04em; }
 .muted { color: var(--ink-50); }
 .wrap { padding-inline: var(--margin); }
 
@@ -93,8 +94,10 @@ p { text-wrap: pretty; }
 .mask { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 .mask > * { display: block; }
 
-/* Square marker, Sidejob's yellow square in Member Threads beige. */
-.marker { display: inline-block; width: 0.72em; height: 0.72em; background: var(--beige); flex: none; }
+/* Beige marker, Sidejob's yellow square in Member Threads beige. */
+.marker { display: inline-block; width: 0.72em; height: 0.72em; background: var(--beige); flex: none;
+  /* Mitzvah decoration: a four-point sparkle in place of the square. */
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
 
 /* Printed photo: soft layered shadow and a slight radius, like a print on a table. */
 .print {

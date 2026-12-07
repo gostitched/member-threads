@@ -211,8 +211,15 @@ function markSvg(kind: GarmentKind, m: Mark): string {
   return `<text x="${at.x}" y="${at.y}" text-anchor="middle" font-size="${size}" ${font} fill="${m.color}"${fit}${rot}>${esc}</text>`;
 }
 
+/**
+ * The box every garment (and its shadow) fits inside, measured across all kinds.
+ * `fit` crops to it, so a flat fills its frame the way a cropped mockup does, while
+ * the garments keep their sizes relative to one another (a cap stays smaller than a hoodie).
+ */
+export const DRAWN_FIT = { x: 42, y: 50, w: 316, h: 325 } as const;
+
 /** One garment, painted in `color` (a #hex), as a standalone SVG document. */
-export function drawnSvg(kind: GarmentKind, color: string, mark?: Mark): string {
+export function drawnSvg(kind: GarmentKind, color: string, mark?: Mark, fit = false): string {
   const parts = SHAPES[kind];
   const onDark = inkOn(color) === '#FFFFFF';
   const stitch = onDark ? 'rgba(255,255,255,0.55)' : `rgba(${INK},0.35)`;
@@ -247,7 +254,9 @@ export function drawnSvg(kind: GarmentKind, color: string, mark?: Mark): string 
   });
 
   return (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="1200" height="1200">' +
+    (fit
+      ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${DRAWN_FIT.x} ${DRAWN_FIT.y} ${DRAWN_FIT.w} ${DRAWN_FIT.h}" width="${DRAWN_FIT.w * 3}" height="${DRAWN_FIT.h * 3}">`
+      : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="1200" height="1200">') +
     '<defs><linearGradient id="l" x1="0" y1="0" x2="1" y2="1">' +
     '<stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.55" stop-color="#fff" stop-opacity="0"/>' +
     '<stop offset="1" stop-color="#000" stop-opacity="0.2"/></linearGradient>' +

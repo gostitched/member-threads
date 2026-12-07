@@ -46,11 +46,12 @@
 @media (prefers-reduced-motion: reduce) { .title :global(.hero-rise) { transform: none; } }
 .line2 { display: block; }
 
-/* Hero type: Newsreader (the brand's one heading family), lowercase, with its
-   italic for the one emphasised word. Regular weight, tight leading and tracking
-   at this size, per the type laws. */
-.title { font-family: var(--f-head), Georgia, serif !important; font-weight: 400 !important; letter-spacing: -0.04em !important; line-height: 0.94 !important; font-size: min(7.2vw, 13svh); /* "apparel your members" (20 characters) spans about half the width, like the draft's line */ }
-.serif { font-family: inherit; font-style: italic; font-weight: 400; letter-spacing: -0.035em; padding-right: 0.06em; }
+/* Hero type: Archivo Black (wdth 100), lowercase, with Newsreader Italic for one word.
+   Optical adjustment for Archivo: -0.045em plus 0.06em word-spacing (Mitzvah's Epilogue
+   sets -0.055em). Archivo's word space is narrower, so at -0.055em the words run together;
+   this gives the same word gap as Mitzvah. Size, weight and leading are Mitzvah's. */
+.title { font-family: var(--f-epilogue), sans-serif !important; font-weight: 900 !important; font-stretch: 100% !important; letter-spacing: -0.045em !important; word-spacing: 0.06em; line-height: 0.92 !important; font-size: min(6.2vw, 11.5svh); }
+.serif { font-family: var(--f-lora), Georgia, serif; font-style: italic; font-weight: 400; font-stretch: 100%; word-spacing: normal; letter-spacing: -0.03em; padding-right: 0.04em; font-variation-settings: 'opsz' 24; /* Newsreader's text cut, nearer Lora's colour */ }
 .ringWord { position: relative; display: inline-block; }
 .ring { position: absolute; left: -7%; top: -12%; width: 114%; height: 128%; overflow: visible; pointer-events: none; }
 .ring path { fill: none; stroke: #6a5a45; /* beige-deep */ stroke-width: 0.045em; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-width: 3px;
@@ -60,11 +61,12 @@
 .sticker { position: absolute; z-index: 2; left: -0.05em; top: -0.38em; width: 0.86em; height: 0.86em; border-radius: 50%; background: #eee6d9; /* cream */
   box-shadow: 0 0.06em 0.16em rgb(19 51 39 / 0.18); display: grid; place-items: center; transform: scale(0) rotate(-30deg);
   animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s forwards; }
-/* Desktop: "apparel your members" is the longer line, so the badge would land on
-   its first letter. Hang it in the margin beside the line instead (on phones it
-   keeps its spot above the text). */
+/* Copy-driven exception to Mitzvah (which has no desktop override): there line 1
+   is the short line, so the badge sits beside it; "apparel your members" is the
+   long line, so the badge would land on its first letter. Hang it in the margin
+   instead (on phones it keeps Mitzvah's spot above the text). */
 @media (width > 640px) { .sticker { left: -1em; top: -0.32em; } }
-.stickerMark { width: 62%; height: 62%; background: #133327; -webkit-mask: url('/mt-mark.svg') center / contain no-repeat; mask: url('/mt-mark.svg') center / contain no-repeat; }
+.stickerMark { width: 66%; height: 66%; background: #133327; -webkit-mask: url('/mt-mark.svg') center / contain no-repeat; mask: url('/mt-mark.svg') center / contain no-repeat; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes pop { to { transform: scale(1) rotate(-12deg); } }
 .sparkle { animation-name: popSparkle; }
@@ -213,13 +215,15 @@
      flexible part: it takes whatever height the text leaves over. */
   /* Centre the title + card + tabs in the space between the header and the foot, so spare height is shared above and below instead of pooling over the foot. */
   .hero { height: 100svh; min-height: 0; justify-content: center; padding: calc(19vw + env(safe-area-inset-top)) var(--margin) calc(42vw + env(safe-area-inset-bottom)); }
-  /* "apparel your members" in Newsreader is about 8.3em, so 10.4vw keeps it on
-     one line inside the margins and the title stays two lines. */
-  .title { margin-top: 0; font-size: 10.4vw !important; line-height: 0.94; }
+  /* Mitzvah's 9.2vw. Copy-driven: "apparel your members" in Archivo 900 is about
+     11.0em (Mitzvah's long line is 8.94em), so on phones it sets on two lines and
+     the title runs to three; line 1 is then short and centred, which leaves the
+     badge clear of the text, as on Mitzvah. */
+  .title { margin-top: 0; font-size: 9.2vw !important; line-height: 0.92; }
   .title :global(.mask) { display: block; }
   .line2 :global(.mask), .ringWord { display: inline-block; }
-  /* 120vw: the fixed heights around the card. */
-  .stage { font-size: clamp(3.2vw, calc((100svh - 120vw - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 12.5), 5.2vw); margin-top: 6vw; }
+  /* Mitzvah's 118vw (the fixed heights around the card) plus the third title line (9.2vw x 0.92). */
+  .stage { font-size: clamp(3.2vw, calc((100svh - 126.5vw - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 12.5), 5.2vw); margin-top: 6vw; }
   .caption { margin-top: 8vw; gap: 2.4vw; }
   /* The pills stay small; an invisible pad brings each tap target to 44px tall. */
   .tab, .tabOn { position: relative; }

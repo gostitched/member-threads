@@ -30,7 +30,9 @@ function similarTo(product: CatalogProduct, all: CatalogProduct[]): CatalogProdu
   const others = all.filter((p) => p.slug !== product.slug && p.images.length > 0);
   const sameCat = others.filter((p) => product.category && p.category === product.category);
   const sameGroup = others.filter((p) => !sameCat.includes(p) && group?.cats.includes(p.category ?? ''));
-  return [...sameCat, ...sameGroup].slice(0, 4);
+  // A small catalog can have fewer than four in the group: fill the row with the rest.
+  const rest = others.filter((p) => !sameCat.includes(p) && !sameGroup.includes(p));
+  return [...sameCat, ...sameGroup, ...rest].slice(0, 4);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

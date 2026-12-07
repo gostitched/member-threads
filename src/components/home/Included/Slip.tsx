@@ -1,4 +1,3 @@
-import { block } from '../fonts';
 import { CALLOUTS, SLIP, lineOf, type Custom, type Look } from './data';
 import s from './Included.module.css';
 
@@ -36,7 +35,7 @@ export default function Slip({ look, order, focus }: { look: Look; order: Custom
       </ul>
       <div className={s.total}>
         <p className={s.totalLabel}>{SLIP.totalLabel}</p>
-        <p className={`${s.amount} ${block.className}`}>
+        <p className={s.amount}>
           <span key={order.length} className={order.length ? s.amountRoll : undefined}>{SLIP.total}</span>
         </p>
       </div>

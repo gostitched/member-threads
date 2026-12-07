@@ -20,6 +20,7 @@
 
 import type { Catalog, CatalogProduct, Colorway, LookbookPieceKind, LookbookSet, PublicPricing } from './types';
 import { garmentKind, type GarmentKind } from './util';
+import { DRAWN_FIT } from './drawn';
 
 const UPDATED = '2026-10-01T00:00:00.000Z';
 
@@ -465,7 +466,8 @@ export const LOCAL_LOOKBOOK: LookbookSet[] = SETS.map((set, i) => ({
     const kind = garmentKind(product);
     // Each concept carries its made-up club's name, so the wall reads as designed sets.
     const [text, style] = set.mark;
-    const mark = `?m=${encodeURIComponent(text)}&mc=${markHex}&ms=${style}`;
+    // Cropped to the garment (fit=1), so the flats fill the wall's frames like Mitzvah's mockups.
+    const mark = `?m=${encodeURIComponent(text)}&mc=${markHex}&ms=${style}&fit=1`;
     const url = `/api/drawn/${kind}/${hex.replace('#', '').toUpperCase()}${mark}`;
     return {
       id: `local-${i + 1}-${position}`,
@@ -473,8 +475,8 @@ export const LOCAL_LOOKBOOK: LookbookSet[] = SETS.map((set, i) => ({
       kind: LOOKBOOK_KIND[kind],
       label: product.name,
       product: { slug: product.slug, name: product.name },
-      w: 400,
-      h: 400,
+      w: DRAWN_FIT.w,
+      h: DRAWN_FIT.h,
       front: { url, thumbUrl: url },
       back: null,
     };

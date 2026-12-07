@@ -3,6 +3,7 @@
 .card {
   --tint: var(--cream);
   position: relative;
+  z-index: 10000; /* matches Mitzvah's stacking (header sits at 10001) */
   opacity: 0;
   transform: translateY(2rem);
   /* PrimeAsia's tile entrance: 0.75s, 25ms apart by index. */
