@@ -9,6 +9,14 @@ const securityHeaders = [
 export default {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Pages the old Mitzvah Studio site had: keep their links working.
+  async redirects() {
+    return [
+      { source: '/quote', destination: '/order', permanent: true },
+      { source: '/custom', destination: '/order', permanent: true },
+      { source: '/work', destination: '/inspiration', permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
