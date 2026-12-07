@@ -262,7 +262,7 @@ function OrderFrame({ items, onSent }: { items: string[]; onSent: (data: SentReq
       <iframe
         ref={frameRef}
         src={query ? `${REQUEST_FORM_URL}&${query}` : REQUEST_FORM_URL}
-        title="The Mitzvah Studio order form"
+        title="Member Threads order form"
         className={s.frame}
         data-ready={ready}
         style={{ height, minHeight: MIN_HEIGHT }}
@@ -312,13 +312,13 @@ function icsHref(b: NonNullable<SentRequest['booking']>): string {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//The Mitzvah Studio//Call//EN',
+    'PRODID:-//Member Threads//Call//EN',
     'BEGIN:VEVENT',
     `UID:${stamp(start)}-${Math.random().toString(36).slice(2)}@stitched`,
     `DTSTAMP:${stamp(new Date())}`,
     `DTSTART:${stamp(start)}`,
     `DTEND:${stamp(end)}`,
-    'SUMMARY:Call with The Mitzvah Studio',
+    'SUMMARY:Call with Member Threads',
     ...(b.joinUrl ? [`LOCATION:${b.joinUrl}`, `URL:${b.joinUrl}`] : []),
     'END:VEVENT',
     'END:VCALENDAR',
@@ -347,7 +347,7 @@ function Confirmation({ sent }: { sent: SentRequest }) {
       </p>
       <div className={s.callActions}>
         {b.joinUrl && <Button href={b.joinUrl} className={s.fallbackBtn}>Join on Google Meet</Button>}
-        <a href={icsHref(b)} download="Mitzvah Studio call.ics" className={s.textLink}>Add to calendar</a>
+        <a href={icsHref(b)} download="Member Threads call.ics" className={s.textLink}>Add to calendar</a>
       </div>
     </div>
   );

@@ -29,14 +29,14 @@
   .sheet[data-open='true'] { opacity: 1; visibility: visible; transition: opacity 0.4s var(--e-out); }
   .sheet ul { list-style: none; width: 100%; }
   .sheet li {
-    border-top: 1px solid rgb(17 17 17 / 0.14);
+    border-top: 1px solid var(--rule-c);
     transform: translateY(1.2em); opacity: 0;
     transition: transform 0.6s var(--e-out), opacity 0.6s var(--e-out);
   }
   .sheet[data-open='true'] li { transform: none; opacity: 1; transition-delay: calc(0.05s + var(--i) * 0.05s); }
   .sheet a {
     display: block; padding: 3.2vw 0 3.6vw;
-    font-size: var(--t-h2); font-weight: 400; letter-spacing: -0.045em; line-height: 1;
+    font-family: var(--f-head), Georgia, serif; font-size: var(--t-h2); font-weight: 400; letter-spacing: -0.03em; line-height: 1;
   }
 }
 

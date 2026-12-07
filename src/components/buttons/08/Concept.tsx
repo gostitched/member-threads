@@ -17,14 +17,14 @@ import s from './Concept.module.css';
  */
 
 const PHOTOS = [
-  '/photos/upstate-left-chest.webp',
-  '/photos/chai-model-tote.webp',
+  '/photos/detail-chenille-numerals.webp',
+  '/photos/hero-chai-tote-door.webp',
   '/photos/chenille.webp',
   '/photos/signature-hoodie.webp',
-  '/photos/chai-embroidery-macro.webp',
-  '/photos/upstate-flat-lay.webp',
-  '/photos/chai-front-back.webp',
-  '/photos/upstate-back-art.webp',
+  '/photos/detail-embroidery-satin.webp',
+  '/photos/product-polo-pique-flatlay.webp',
+  '/photos/detail-knit-stack-trio.webp',
+  '/photos/detail-varsity-stripe-cuff.webp',
 ];
 const N = PHOTOS.length;
 const REST_SPEED = (Math.PI * 2) / 72;

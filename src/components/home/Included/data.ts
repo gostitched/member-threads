@@ -1,7 +1,9 @@
 /**
  * Copy and data for "One price. Everything included." Carried over from the
- * gostitched.com hoodie chapter (`src/lib/chapter.ts` there): Stitched's own
- * words. Rules from the business, not taste:
+ * Member Threads hoodie chapter (`src/lib/chapter.ts` there). The hoodie is
+ * dressed for Harbor Run Club, the sample organization the Design board's
+ * working drawing follows too; nothing here claims a real client.
+ * Rules from the business, not taste:
  *  - Only decoration is shown as included. Custom labels, tags and packaging
  *    cost extra, so none of them is a detail or a line on the slip.
  *  - The claim is "no decoration upcharge", never "every choice costs the same".
@@ -9,7 +11,7 @@
 
 export const COPY = {
   title: ['One price.', 'Everything included.'],
-  body: 'Embroidery, extra print spots, custom colors and design are all built into one clear price, quoted up front. What you see is what you pay, with no surprise fees added later.',
+  body: 'Embroidery, chenille, custom colors and design are built into one clear price per piece, quoted up front. No setup fees, and nothing added later.',
   hint: 'Click a detail to add it. Still $0.',
   hintTouch: 'Tap a detail to add it. Still $0.',
   reset: 'Start over',
@@ -32,21 +34,25 @@ export type Callout = {
 /** In the drawing's reading order: hood, chest, sleeve, body, hem. */
 export const CALLOUTS: Callout[] = [
   { id: 'liner', word: 'Hood liner', add: 'Contrast jersey inside', line: 'Contrast hood liner', pin: [1100, 300] },
-  { id: 'embroidery', word: 'Embroidery', add: 'Satin logo, left chest', line: 'Satin embroidery', pin: [1205, 690] },
-  { id: 'color', word: 'Color', add: 'Custom-dyed body', line: 'Custom color, {color}', pin: [700, 930] },
-  { id: 'patch', word: 'Patch', add: 'Submark patch, sleeve', line: 'Custom patch', pin: [455, 1200] },
+  { id: 'embroidery', word: 'Embroidery', add: 'Club name, left chest', line: 'Satin-stitch club name', pin: [1205, 690] },
+  { id: 'color', word: 'Color', add: 'Dyed in your colors', line: 'Custom color, {color}', pin: [700, 930] },
+  { id: 'patch', word: 'Chenille', add: 'Club letter, sleeve', line: 'Chenille letter patch', pin: [455, 1200] },
   { id: 'construction', word: 'Construction', add: 'Contrast topstitching', line: 'Contrast topstitch', pin: [1262, 1330] },
   { id: 'rib', word: 'Rib', add: 'Contrast 2×2 heavy rib', line: '2×2 heavy rib', pin: [300, 1690] },
 ];
 
 export type Colorway = { id: string; name: string; body: string; accent: string; edge: string; heather?: boolean };
 
+/** Member Threads' palette. `accent` is the thread: rib, liner, satin, patch felt. */
 export const COLORWAYS: Colorway[] = [
-  { id: 'cream', name: 'Cream', body: '#F1EBDD', accent: '#C8346E', edge: '#F1EBDD' },
-  { id: 'pink', name: 'Ballet', body: '#F4C9D7', accent: '#151C46', edge: '#F4C9D7' },
-  { id: 'sky', name: 'Sky', body: '#C9DBF1', accent: '#151C46', edge: '#C9DBF1' },
-  { id: 'navy', name: 'Navy', body: '#151C46', accent: '#FBDAE5', edge: '#151C46' },
+  { id: 'cream', name: 'Cream', body: '#EEE6D9', accent: '#133327', edge: '#EEE6D9' },
+  { id: 'forest', name: 'Forest', body: '#133327', accent: '#EEE6D9', edge: '#133327' },
+  { id: 'sand', name: 'Sand', body: '#C4B19A', accent: '#133327', edge: '#C4B19A' },
+  { id: 'navy', name: 'Navy', body: '#223041', accent: '#C4B19A', edge: '#223041' },
 ];
+
+/** Bodies dark enough to take light marks and light text on their swatch. */
+export const DARK = ['forest', 'navy'];
 
 /**
  * The hood liner's prints, in the order presses step through them; after the
@@ -55,11 +61,10 @@ export const COLORWAYS: Colorway[] = [
  */
 export const LINER_PRINTS = [
   { id: 'solid', name: 'Solid', line: 'Contrast hood liner', desc: 'jersey' },
-  { id: 'sparkles', name: 'Sparkles', line: 'Sparkle-print hood liner', desc: 'sparkle-print' },
-  { id: 'stars', name: 'Stars', line: 'Star-print hood liner', desc: 'star-print' },
-  { id: 'stripes', name: 'Stripes', line: 'Striped hood liner', desc: 'striped' },
-  { id: 'dots', name: 'Polka dots', line: 'Polka-dot hood liner', desc: 'polka-dot' },
-  { id: 'checks', name: 'Checks', line: 'Checkerboard hood liner', desc: 'checkerboard' },
+  { id: 'stripes', name: 'Rugby stripe', line: 'Rugby-stripe hood liner', desc: 'rugby-stripe' },
+  { id: 'pinstripe', name: 'Pinstripe', line: 'Pinstripe hood liner', desc: 'pinstripe' },
+  { id: 'checks', name: 'Check', line: 'Check hood liner', desc: 'check' },
+  { id: 'stars', name: 'Varsity stars', line: 'Star-print hood liner', desc: 'star-print' },
 ] as const;
 export type LinerPrint = (typeof LINER_PRINTS)[number]['id'];
 export const linerPrintOf = (id: LinerPrint) => LINER_PRINTS.find((p) => p.id === id) ?? LINER_PRINTS[0];

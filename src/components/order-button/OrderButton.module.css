@@ -6,8 +6,8 @@
   height: var(--size);
   padding: 0 calc(var(--size) * 0.55);
   border-radius: 999px;
-  background: var(--order-bg, var(--blue));
-  color: var(--order-fg, #fff);
+  background: var(--order-bg, var(--accent));
+  color: var(--order-fg, var(--paper));
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: calc(var(--t-body) - 1px); /* button text: 1px under the nav beside it */
@@ -17,8 +17,8 @@
   transition: background-color 0.3s var(--e-out);
   -webkit-tap-highlight-color: transparent;
 }
-.root:hover { background: color-mix(in srgb, var(--order-bg, var(--blue)), #000 14%); }
-.root:focus-visible { outline: 2px solid var(--order-bg, var(--blue)); outline-offset: 3px; }
+.root:hover { background: color-mix(in srgb, var(--order-bg, var(--accent)), #000 14%); }
+.root:focus-visible { outline: 2px solid var(--order-bg, var(--accent)); outline-offset: 3px; }
 
 /* Tablets: the desktop vw sizes run too small here (an 8px label at 768),
    so the pill keeps a floor. */

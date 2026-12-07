@@ -25,16 +25,16 @@ const byId = (id: string) => WORK.find((w) => w.id === id)!;
 
 const PROJECTS: Project[] = [
   {
-    id: 'rachel',
-    name: byId('rachel').name,
-    drawing: { src: '/photos/sophie-piece-jersey.svg', style: { width: '100%', height: '100%', objectFit: 'cover' } },
-    made: { src: '/photos/jersey-rachel-26.webp', style: { objectPosition: '50% 35%' } },
+    id: 'crew',
+    name: byId('crew').name,
+    drawing: { src: '/photos/hero-drawing-crewneck.svg', style: { width: '100%', height: '100%', objectFit: 'cover' } },
+    made: { src: '/photos/hero-selfie-striped-crew.webp', style: { objectPosition: '45% 62%' } },
   },
   {
-    id: 'ava',
-    name: byId('ava').name,
-    drawing: { src: '/photos/sophie-piece-sweatset.svg', style: { width: '100%', height: '100%', objectFit: 'cover' } },
-    made: { src: '/photos/hoodie-ava-bouquet.webp', style: { objectPosition: '50% 55%' } },
+    id: 'tote',
+    name: byId('tote').name,
+    drawing: { src: '/photos/hero-drawing-tote.svg', style: { width: '100%', height: '100%', objectFit: 'cover' } },
+    made: { src: '/photos/hero-chai-tote-door.webp', style: { objectPosition: '45% 78%' } },
   },
 ];
 
@@ -227,15 +227,15 @@ export default function SketchCard() {
 
   return (
     <section ref={root} className={s.hero} aria-labelledby="h04-title">
-      {/* Heavy grotesk with one italic serif word, a hand-drawn loop and a sparkle:
-          the Truus headline treatment (Details), in the Studio's words and colours. */}
+      {/* Newsreader with one italic word, a hand-drawn loop and a sparkle: the Truus
+          headline treatment (Details), in Member Threads' words and colours. */}
       <h1 id="h04-title" className={s.title} aria-label={`${t0} ${t1}`}>
         <span className={s.sticker} aria-hidden><span className={s.stickerMark} /></span>
-        <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.1s' }}>mitzvah <em className={s.serif}>apparel,</em></span></span>
+        <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.1s' }}>{t0}</span></span>
         <span className={s.line2}>
-          <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.18s' }}>with no&nbsp;</span></span>
+          <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.18s' }}><em className={s.serif}>actually</em>&nbsp;</span></span>
           <span className={s.ringWord}>
-            <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.24s' }}>limitations.</span></span>
+            <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.24s' }}>wear.</span></span>
             <svg className={s.ring} viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden>
               <path pathLength={1} d="M520 22 C 430 4, 150 8, 60 40 C -10 66, 20 132, 210 146 C 380 158, 590 136, 586 80 C 583 38, 470 18, 300 20 C 230 21, 170 26, 130 34" />
             </svg>

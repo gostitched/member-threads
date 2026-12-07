@@ -4,7 +4,7 @@
    answers one step under that. Icon turn uses GKC's own icon easing, which
    is the site's --e-out (0.165, 0.84, 0.44, 1) at 0.3s. */
 .section {
-  --rule: 1px solid rgb(21 28 70 / 0.12);
+  --rule: 1px solid rgb(19 51 39 / 0.12);
   --inset: 1.4vw; /* text inset from the column rule, GKC's ~14px */
   padding-inline: var(--margin); /* rules run margin to margin, like the hairline above */
   background: var(--paper);
@@ -27,7 +27,7 @@
   font-size: var(--t-medium);
   font-weight: 400;
   line-height: 1.05;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -71,7 +71,7 @@
 .row[data-open] .icon { transform: rotate(45deg); }
 
 @media (hover: hover) {
-  .row:hover { color: var(--blue); }
+  .row:hover { color: var(--green, #133327); }
 }
 .row:focus-visible { outline-offset: -2px; }
 
@@ -83,7 +83,7 @@
   font-size: var(--t-body);
   line-height: 1.35;
   letter-spacing: -0.02em;
-  color: rgb(21 28 70 / 0.62);
+  color: rgb(19 51 39 / 0.62);
 }
 /* Paragraphs of one answer sit a line apart, not a full answer's padding. */
 .a + .a { padding-top: 0; }

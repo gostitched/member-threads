@@ -27,7 +27,7 @@
 }
 .dividerSide { display: inline-flex; align-items: center; gap: 0.6em; white-space: nowrap; }
 .dividerSide :global(.marker) { width: 0.5em; height: 0.5em; }
-.dividerRule { flex: 1; height: 1px; background: rgb(21 28 70 / 0.14); }
+.dividerRule { flex: 1; height: 1px; background: rgb(19 51 39 / 0.14); }
 
 .title {
   margin-top: 0;
@@ -46,19 +46,21 @@
 @media (prefers-reduced-motion: reduce) { .title :global(.hero-rise) { transform: none; } }
 .line2 { display: block; }
 
-/* Hero type: Epilogue Black, lowercase, with Lora Italic for one word. */
-.title { font-family: var(--f-epilogue), sans-serif !important; font-weight: 900 !important; letter-spacing: -0.055em !important; line-height: 0.92 !important; font-size: min(6.2vw, 11.5svh); /* a little under the old 7vw: "with no limitations." is 4 characters longer than "your collection." */ }
-.serif { font-family: var(--f-lora), serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; padding-right: 0.04em; }
+/* Hero type: Newsreader (the brand's one heading family), lowercase, with its
+   italic for the one emphasised word. Regular weight, tight leading and tracking
+   at this size, per the type laws. */
+.title { font-family: var(--f-head), Georgia, serif !important; font-weight: 400 !important; letter-spacing: -0.04em !important; line-height: 0.94 !important; font-size: min(7.2vw, 13svh); /* "apparel your members" (20 characters) spans about half the width, like the draft's line */ }
+.serif { font-family: inherit; font-style: italic; font-weight: 400; letter-spacing: -0.035em; padding-right: 0.06em; }
 .ringWord { position: relative; display: inline-block; }
 .ring { position: absolute; left: -7%; top: -12%; width: 114%; height: 128%; overflow: visible; pointer-events: none; }
-.ring path { fill: none; stroke: var(--blue); stroke-width: 0.045em; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-width: 3px;
+.ring path { fill: none; stroke: #6a5a45; /* beige-deep */ stroke-width: 0.045em; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-width: 3px;
   stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) 1s forwards; }
-.sparkle { position: absolute; right: -0.42em; top: -0.18em; width: 0.42em; height: 0.42em; fill: #f4b8cd; transform: scale(0) rotate(-40deg);
+.sparkle { position: absolute; right: -0.42em; top: -0.18em; width: 0.42em; height: 0.42em; fill: #c4b19a; /* beige */ transform: scale(0) rotate(-40deg);
   animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.7s forwards; }
-.sticker { position: absolute; z-index: 2; left: -0.05em; top: -0.38em; width: 0.86em; height: 0.86em; border-radius: 50%; background: #dce8f7;
-  box-shadow: 0 0.06em 0.16em rgb(21 28 70 / 0.18); display: grid; place-items: center; transform: scale(0) rotate(-30deg);
+.sticker { position: absolute; z-index: 2; left: -0.05em; top: -0.38em; width: 0.86em; height: 0.86em; border-radius: 50%; background: #eee6d9; /* cream */
+  box-shadow: 0 0.06em 0.16em rgb(19 51 39 / 0.18); display: grid; place-items: center; transform: scale(0) rotate(-30deg);
   animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s forwards; }
-.stickerMark { width: 66%; height: 66%; background: var(--ink); -webkit-mask: url('/tms-mark.svg') center / contain no-repeat; mask: url('/tms-mark.svg') center / contain no-repeat; }
+.stickerMark { width: 62%; height: 62%; background: #133327; -webkit-mask: url('/mt-mark.svg') center / contain no-repeat; mask: url('/mt-mark.svg') center / contain no-repeat; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes pop { to { transform: scale(1) rotate(-12deg); } }
 .sparkle { animation-name: popSparkle; }
@@ -73,7 +75,7 @@
   position: relative;
   font-size: 1.32vw;
   margin-top: 2.4vw;
-  /* Above the page grain (z 9999) so the cards stay clean, not staticky. */
+  /* Kept above the page's other layers so the card always sits on top. */
   z-index: 10000;
   width: 10em;
   aspect-ratio: 4 / 5;
@@ -87,7 +89,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .cardBtn:focus-visible { outline: none; }
-.cardBtn.kbd:focus-visible { outline: 2px solid var(--blue); outline-offset: 0.8em; }
+.cardBtn.kbd:focus-visible { outline: 2px solid #223041; /* dusty: the brand's focus ring */ outline-offset: 0.8em; }
 .card {
   position: absolute;
   inset: 0;
@@ -109,9 +111,9 @@
   grid-template-columns: minmax(0, 1fr);
   padding: 0.42em 0.42em 0;
   border-radius: 0.62em;
-  background: #fbfaf7;
+  background: #fbf8f2;
   box-shadow:
-    inset 0 0 0 1px rgb(21 28 70 / 0.08),
+    inset 0 0 0 1px rgb(19 51 39 / 0.08),
     0 0.1em 0.2em rgb(0 0 0 / 0.06),
     0 0.9em 1.8em rgb(0 0 0 / 0.1),
     0 2.4em 4em rgb(0 0 0 / 0.08);
@@ -122,9 +124,9 @@
   overflow: hidden;
   min-height: 0;
   border-radius: 0.34em;
-  background: #e8e6e1;
+  background: #eee6d9;
 }
-.paperWindow { background: #fff; box-shadow: inset 0 0 0 1px rgb(21 28 70 / 0.06); }
+.paperWindow { background: #fff; box-shadow: inset 0 0 0 1px rgb(19 51 39 / 0.06); }
 .window img { width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }
 .strip {
   display: flex;
@@ -139,7 +141,7 @@
   white-space: nowrap;
 }
 .stripName { color: var(--ink-50); overflow: hidden; text-overflow: ellipsis; }
-.back .strip span:first-child { color: var(--blue); }
+.back .strip span:first-child { color: #6a5a45; /* beige-deep */ }
 
 /* Floor reflection: same card, mirrored, faded out. */
 .mirrorWrap {
@@ -175,7 +177,7 @@
 .arrow { width: 1.6em; height: 0.8em; color: var(--ink-50); }
 .on, .off { transition: color 0.35s var(--e-out); }
 .on { color: var(--ink); }
-.off { color: rgb(21 28 70 / 0.32); }
+.off { color: rgb(19 51 39 / 0.32); }
 .tabs { display: inline-flex; gap: 0.3em; }
 .tab, .tabOn {
   padding: 0.28em 0.6em;
@@ -183,7 +185,7 @@
   font-size: calc(var(--t-xs) - 1px); /* buttons: 1px under nearby text */
   transition: background-color 0.35s var(--e-out), color 0.35s var(--e-out);
 }
-.tab { color: var(--ink-50); box-shadow: inset 0 0 0 1px rgb(21 28 70 / 0.12); }
+.tab { color: var(--ink-50); box-shadow: inset 0 0 0 1px rgb(19 51 39 / 0.12); }
 .tab:hover { color: var(--ink); }
 .tabOn { background: var(--ink); color: var(--paper); }
 
@@ -207,13 +209,13 @@
      flexible part: it takes whatever height the text leaves over. */
   /* Centre the title + card + tabs in the space between the header and the foot, so spare height is shared above and below instead of pooling over the foot. */
   .hero { height: 100svh; min-height: 0; justify-content: center; padding: calc(19vw + env(safe-area-inset-top)) var(--margin) calc(42vw + env(safe-area-inset-bottom)); }
-  /* 16/20 of the old 11.6vw, like desktop: "with no limitations." (8.94em) plus
-     the ring's sparkle fits the margins, so the title stays two lines. */
-  .title { margin-top: 0; font-size: 9.2vw !important; line-height: 0.92; }
+  /* "apparel your members" in Newsreader is about 8.3em, so 10.4vw keeps it on
+     one line inside the margins and the title stays two lines. */
+  .title { margin-top: 0; font-size: 10.4vw !important; line-height: 0.94; }
   .title :global(.mask) { display: block; }
   .line2 :global(.mask), .ringWord { display: inline-block; }
-  /* 118vw: the fixed heights around the card (the title is 4vw shorter than at 11.6vw). */
-  .stage { font-size: clamp(3.2vw, calc((100svh - 118vw - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 12.5), 5.2vw); margin-top: 6vw; }
+  /* 120vw: the fixed heights around the card. */
+  .stage { font-size: clamp(3.2vw, calc((100svh - 120vw - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 12.5), 5.2vw); margin-top: 6vw; }
   .caption { margin-top: 8vw; gap: 2.4vw; }
   /* The pills stay small; an invisible pad brings each tap target to 44px tall. */
   .tab, .tabOn { position: relative; }
@@ -237,5 +239,5 @@
   right: var(--margin);
   bottom: 0;
   height: 1px;
-  background: rgb(21 28 70 / 0.14);
+  background: rgb(19 51 39 / 0.14);
 }

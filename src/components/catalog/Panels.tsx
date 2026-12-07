@@ -38,7 +38,7 @@ export function LeadTime({ product }: { product: CatalogProduct }) {
           <span key={d} style={{ left: pct(d) }}>{d / 7}</span>
         ))}
       </div>
-      <p className={s.note}>Weeks from your design approval. Have an event date? Put it on your quote and we&rsquo;ll plan back from it.</p>
+      <p className={s.note}>Weeks from your design approval. Working to a date? Put it on your quote and we&rsquo;ll plan back from it.</p>
     </div>
   );
 }
@@ -51,7 +51,7 @@ export function Decoration({ methods }: { methods: string[] }) {
       <ul className={s.methods}>
         {includedDecoration(methods).map((m) => <li key={m}>{m}</li>)}
       </ul>
-      <p className={s.note}>Every method is in the price per piece, with no decoration upcharges. Custom labels, tags and bags are quoted separately.</p>
+      <p className={s.note}>Every method is in the price per piece, woven labels and hang tags included. Customization never costs extra.</p>
     </div>
   );
 }

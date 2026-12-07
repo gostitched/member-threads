@@ -1,14 +1,12 @@
-import { Instrument_Serif } from 'next/font/google';
+import { note as hand } from '../fonts';
 import s from './DesignBoard.module.css';
 
 /**
- * Step 1's print: the rough idea as a customer would send it, a page off a
- * legal pad with a crewneck drawn from memory and four scribbled notes. It is
- * an illustration, not a real client's message.
+ * Step 1's print: the rough idea as a club would send it, a page off a legal
+ * pad with a crewneck drawn from memory and four scribbled notes, in
+ * Newsreader italic. It is an illustration, not a real client's message.
  */
-const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: 'italic', display: 'swap' });
-
-export const NOTE = ['vintage collegiate?', 'sage stripe', 'our name in script', 'oversized. matching set??'];
+export const NOTE = ['vintage collegiate?', 'forest + cream', 'club name, arched', 'boxy. crew + hoodie??'];
 const LEAN = [-1, 1.2, -0.6, 0.8];
 
 function rng(seed: number) {
@@ -49,7 +47,7 @@ export default function IdeaNote() {
           <path d={SCRIBBLE} strokeWidth="1.1" />
         </g>
       </svg>
-      <ul className={`${s.noteLines} ${serif.className}`} aria-hidden>
+      <ul className={`${s.noteLines} ${hand.className}`} aria-hidden>
         {NOTE.map((l, i) => (
           <li key={l} style={{ transform: `rotate(${LEAN[i]}deg)` }}>{l}</li>
         ))}

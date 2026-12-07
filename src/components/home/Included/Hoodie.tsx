@@ -2,22 +2,27 @@
 
 import { useMemo } from 'react';
 import { hoodie, AXIS, VIEW, type HoodieGeometry } from './geometry';
-import { COLORWAYS, linerPrintOf, type Colorway, type Custom, type Look } from './data';
+import { COLORWAYS, DARK, linerPrintOf, type Colorway, type Custom, type Look } from './data';
+import { BLOCK } from '../fonts';
 import s from './Included.module.css';
 
 /**
  * The hoodie, drawn from its pieces and finished like cloth. Ported from the
- * gostitched.com chapter (components/chapter/Hoodie.tsx): same geometry, same
+ * Member Threads chapter (components/chapter/Hoodie.tsx there): same geometry, same
  * paint order (sleeves → body → pocket → rib → hood → liner → neck →
- * decoration), same colourways. Changes for this site: the chest embroidery is
- * The Mitzvah Studio logo in satin rather than a script face, there is no pocket print,
- * and the focus marks are line-only (no small-caps labels).
+ * decoration). Dressed for a sample organization, Harbor Run Club: the chest
+ * embroidery is its name as a collegiate lockup in satin (an arched top line,
+ * a smaller straight line under it, in the block face), the sleeve patch is its
+ * chenille initial, and the colourways are Member Threads' palette.
  *
  * `look` is what the visitor has built; `focus` is the detail being pointed at,
- * drawn as a quiet blue preview of where it goes.
+ * drawn as a quiet preview of where it goes (dusty navy, or cream on dark bodies).
  */
 
-const BLUE = '#c8346e';
+
+/** The sample organization, as it is set on the chest and the patch. */
+const CLUB = { arch: 'HARBOR', line: 'RUN CLUB', initial: 'H' };
+
 /** The Signature Hoodie mockup: black line art on white, 1:1 with the geometry's units. */
 const MOCKUP = '/garments/signature-hoodie.webp';
 /** Its silhouette, cut from the mockup itself, so colour never spills past its lines. */
@@ -27,8 +32,10 @@ const SHAPE = '/garments/signature-hoodie-mask.png';
 const LINER_SHAPE = '/garments/signature-hoodie-liner-mask.png';
 /** A box round the hood opening, in geometry units; the liner mask trims it to the opening. */
 const LINER_BOX = { x: 660, y: 200, width: 640, height: 380 };
-const LOGO = { src: '/tms-logo-stitch.svg', x: 1205, y: 790, w: 230, h: 90 };
-const PATCH = { src: '/tms-mark.svg', r: 80, mark: 92 };
+/** The chest lockup's centre; the arch rises over it, the straight line sits under it. */
+const LOGO = { x: 1205, y: 800 };
+const ARCH = `M${LOGO.x - 128} ${LOGO.y + 2}Q${LOGO.x} ${LOGO.y - 52} ${LOGO.x + 128} ${LOGO.y + 2}`;
+const PATCH = { r: 80 };
 const PATCH_AT = (g: HoodieGeometry) => `translate(${g.marks.sleeveL[0] + 16} ${g.marks.sleeveL[1] - 40}) rotate(-12)`;
 const CUT = { w: 0, l: 0, band: 100 };
 /** A five-point star centred on 0,0, for the liner's star print. */
@@ -40,18 +47,14 @@ const star = (r: number) =>
   }).join('') + 'Z';
 const STAR = star(15);
 const STAR_SM = star(9);
-/** The site's four-point sparkle (the hero's and the list markers'), for the sparkle print. */
-const sparkle = (r: number) => `M0 ${-r} C ${r * 0.08} ${-r * 0.3}, ${r * 0.3} ${-r * 0.08}, ${r} 0 C ${r * 0.3} ${r * 0.08}, ${r * 0.08} ${r * 0.3}, 0 ${r} C ${-r * 0.08} ${r * 0.3}, ${-r * 0.3} ${r * 0.08}, ${-r} 0 C ${-r * 0.3} ${-r * 0.08}, ${-r * 0.08} ${-r * 0.3}, 0 ${-r} Z`;
-const SPARKLE = sparkle(17);
-const SPARKLE_SM = sparkle(9);
 
 export function describe(look: Look) {
   const c = COLORWAYS[look.color];
   const bits = [
     look.liner && `a contrast ${linerPrintOf(look.linerPrint).desc} hood liner`,
     look.rib && 'contrast 2×2 rib',
-    look.embroidery && 'The Mitzvah Studio logo embroidered in satin on the left chest',
-    look.patch && 'a round Mitzvah Studio patch on the sleeve',
+    look.embroidery && 'Harbor Run Club embroidered in satin on the left chest',
+    look.patch && 'a chenille H patch on the sleeve',
     look.construction && 'contrast topstitching',
   ].filter(Boolean);
   const body = look.colorSet ? `${c.name.toLowerCase()} heavyweight fleece` : 'undyed heavyweight fleece';
@@ -131,15 +134,12 @@ export default function Hoodie({ look, focus = null, uid }: { look: Look; focus?
 
       {look.embroidery && (
         <g className={s.add}>
-          <rect
-            x={LOGO.x - LOGO.w / 2}
-            y={LOGO.y - LOGO.h / 2}
-            width={LOGO.w}
-            height={LOGO.h}
-            fill={url('satin')}
-            mask={url('logo')}
-            filter={url('raised')}
-          />
+          <g fill={url('satin')} stroke={c.accent} strokeWidth="1.5" paintOrder="stroke" filter={url('raised')} style={BLOCK}>
+            <text fontSize="50" letterSpacing="1" textAnchor="middle">
+              <textPath href={`#${id('arch')}`} startOffset="50%">{CLUB.arch}</textPath>
+            </text>
+            <text x={LOGO.x} y={LOGO.y + 44} fontSize="25" letterSpacing="4" textAnchor="middle">{CLUB.line}</text>
+          </g>
         </g>
       )}
       {look.patch && (
@@ -148,13 +148,13 @@ export default function Hoodie({ look, focus = null, uid }: { look: Look; focus?
             <g transform={PATCH_AT(g)} filter={url('raised')}>
               <circle r={PATCH.r} fill={c.accent} />
               <circle r={PATCH.r - 11} fill="none" stroke={c.edge} strokeWidth="3" strokeDasharray="8 6" />
-              <rect x={-PATCH.mark / 2} y={-PATCH.mark / 2} width={PATCH.mark} height={PATCH.mark} fill={c.edge} mask={url('mark')} />
+              <text y="34" fontSize="96" textAnchor="middle" fill={c.edge} stroke={c.edge} strokeWidth="2" style={BLOCK}>{CLUB.initial}</text>
             </g>
           </g>
         </g>
       )}
 
-      <Overlay focus={focus} g={g} />
+      <Overlay focus={focus} g={g} mark={!flat && DARK.includes(c.id) ? '#EEE6D9' : '#223041'} />
     </svg>
   );
 }
@@ -233,20 +233,11 @@ function Defs({ uid, c, g }: { uid: string; c: Colorway; g: HoodieGeometry }) {
         <stop offset="1" stopColor="#000" stopOpacity="0.3" />
       </radialGradient>
       {/* The hood liner's prints, in the body colour on the contrast liner. */}
-      <pattern id={id('sparkles')} width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
-        <path d={SPARKLE} transform="translate(24 24)" fill={c.body} />
-        <path d={SPARKLE_SM} transform="translate(72 68)" fill={c.body} />
-      </pattern>
-      <pattern id={id('stars')} width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
-        <path d={STAR} transform="translate(24 24)" fill={c.body} />
-        <path d={STAR_SM} transform="translate(72 70) rotate(18)" fill={c.body} />
-      </pattern>
       <pattern id={id('stripes')} width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
         <rect width="40" height="14" fill={c.body} />
       </pattern>
-      <pattern id={id('dots')} width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
-        <circle cx="14" cy="14" r="8" fill={c.body} />
-        <circle cx="42" cy="42" r="8" fill={c.body} />
+      <pattern id={id('pinstripe')} width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+        <rect width="3" height="26" fill={c.body} />
       </pattern>
       <pattern id={id('checks')} width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
         <rect width="30" height="30" fill={c.body} />
@@ -262,19 +253,14 @@ function Defs({ uid, c, g }: { uid: string; c: Colorway; g: HoodieGeometry }) {
       </mask>
       <clipPath id={id('all')}><path d={g.sleeves.join('') + g.body + g.hood + g.cuffs + g.hem} /></clipPath>
       <clipPath id={id('sleeveL')}><path d={g.sleeves[0]} /></clipPath>
-      <mask id={id('mark')} style={{ maskType: 'alpha' }}>
-        <image href={PATCH.src} x={-PATCH.mark / 2} y={-PATCH.mark / 2} width={PATCH.mark} height={PATCH.mark} />
-      </mask>
-      <mask id={id('logo')} style={{ maskType: 'luminance' }}>
-        <image href={LOGO.src} x={LOGO.x - LOGO.w / 2} y={LOGO.y - LOGO.h / 2} width={LOGO.w} height={LOGO.h} />
-      </mask>
+      <path id={id('arch')} d={ARCH} />
     </defs>
   );
 }
 
-/** Quiet blue marks for the detail being pointed at: where it is, or where it would go. */
-function Overlay({ focus, g }: { focus: Custom | null; g: HoodieGeometry }) {
-  const trace = { stroke: BLUE, strokeWidth: 4, strokeDasharray: '14 10', fill: 'none', strokeLinejoin: 'round' } as const;
+/** Quiet marks for the detail being pointed at: where it is, or where it would go. */
+function Overlay({ focus, g, mark }: { focus: Custom | null; g: HoodieGeometry; mark: string }) {
+  const trace = { stroke: mark, strokeWidth: 4, strokeDasharray: '14 10', fill: 'none', strokeLinejoin: 'round' } as const;
   switch (focus) {
     case 'liner':
       return <path className={s.draw} d={g.lining} {...trace} />;
@@ -288,7 +274,7 @@ function Overlay({ focus, g }: { focus: Custom | null; g: HoodieGeometry }) {
     case 'color':
       return <path className={s.draw} d={g.body} {...trace} />;
     case 'embroidery':
-      return <rect className={s.draw} x={LOGO.x - 165} y={LOGO.y - 62} width="330" height="124" rx="10" {...trace} />;
+      return <rect className={s.draw} x={LOGO.x - 160} y={LOGO.y - 72} width="320" height="140" rx="10" {...trace} />;
     case 'patch':
       return <circle className={s.draw} r={PATCH.r + 12} {...trace} transform={PATCH_AT(g)} />;
     case 'construction':

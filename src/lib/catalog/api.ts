@@ -1,24 +1,23 @@
 /**
- * Reading the catalog from the dashboard. Server-side only.
+ * Reading the catalog. Server-side only.
  *
- * Products live in the dashboard, and this site sees only what the dashboard lets it:
- * a product appears here once it is ACTIVE and PUBLISHED to this site (the product's
- * Publishing tab, `product_site_placements`). The dashboard decides which site is
- * asking from the embed key, and its `catalog_public_*` views return that site's
- * placements and nothing else. There is no fallback content: an empty answer renders
- * as an empty catalog. This file asks the dashboard's
- * public embed API for them — the same endpoints the `<stitched-catalog>` web
- * component uses — from the server, so the page is rendered with real content (and
- * indexable) rather than filled in by a script after load.
+ * ── WHERE IT COMES FROM ──────────────────────────────────────────────────────
+ * Products live in the Stitched dashboard, and this site sees only what the dashboard
+ * lets it: a product appears here once it is ACTIVE and PUBLISHED to this site (the
+ * product's Publishing tab). The dashboard decides which site is asking from the embed
+ * key. This file asks the dashboard's public embed API for them from the server, so the
+ * page is rendered with real content (and indexable) rather than filled in after load.
+ *
+ * With no key (a fresh localhost), or with `CATALOG_SOURCE=local`, the site serves
+ * Member Threads' own list in `local.ts` instead, drawn in each colourway, with no
+ * network. The lookbook falls back the same way.
  *
  * ── THE KEY ──────────────────────────────────────────────────────────────────
- * Catalog reads require an embed key; a keyless read is refused. The key is public by
- * design (it sits in page source wherever the catalog is embedded), so falling back to
- * the dashboard's seeded default-site key is fine. `STITCHED_CATALOG_KEY` overrides it,
- * and must after a key rotation.
+ * `STITCHED_CATALOG_KEY`, else `NEXT_PUBLIC_EMBED_KEY` (the one the Member Threads
+ * Vercel project sets, and the request form uses). The key is public by design, but
+ * there is no key in code: never another site's.
  *
- * Server-side requests carry no `Origin`, which the dashboard's allowlist permits;
- * browsers never call the API from this site, so no CORS entry is involved.
+ * Server-side requests carry no `Origin`, which the dashboard's allowlist permits.
  *
  * ── CACHING ──────────────────────────────────────────────────────────────────
  * Live: the dashboard calls `/api/revalidate` after every catalog save, which drops
@@ -29,9 +28,12 @@
 /** The dashboard that serves the catalog. */
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.gostitched.com';
 import { fastProduct, fastSet } from './fast';
+import { LOCAL_CATALOG, LOCAL_LOOKBOOK } from './local';
 import type { Catalog, CatalogBrand, CatalogProduct, CatalogSource, Lookbook, LookbookSet } from './types';
 
-const KEY = process.env.STITCHED_CATALOG_KEY?.trim() || 'emb_live_NGvIwbuofqui3d54tGp97zcJ';
+const KEY = process.env.STITCHED_CATALOG_KEY?.trim() || process.env.NEXT_PUBLIC_EMBED_KEY?.trim() || '';
+/** Live from the dashboard when there is a key, unless `CATALOG_SOURCE=local` says otherwise. */
+const LIVE = Boolean(KEY) && process.env.CATALOG_SOURCE?.trim().toLowerCase() !== 'local';
 const REVALIDATE_SECONDS = 60;
 /** Every catalog read carries this tag; `/api/revalidate` drops them all at once. */
 export const CATALOG_TAG = 'stitched-catalog';
@@ -69,6 +71,7 @@ export class CatalogUnavailableError extends Error {}
 
 /** Every product placed on this site, featured first as the dashboard orders them. */
 export async function getCatalog(): Promise<Catalog> {
+  if (!LIVE) return LOCAL_CATALOG;
   const products: CatalogProduct[] = [];
   let brand: CatalogBrand | null = null;
 
@@ -98,6 +101,10 @@ export async function getCatalog(): Promise<Catalog> {
 /** One product, or null when it is not on this site. */
 export async function getProduct(slug: string): Promise<{ product: CatalogProduct; source: CatalogSource } | null> {
   const catalog = await getCatalog();
+  if (!LIVE) {
+    const local = catalog.products.find((p) => p.slug === slug);
+    return local ? { product: local, source: catalog.source } : null;
+  }
   // The list already holds the full DTO, and is cached; a second request would only
   // repeat it. Fall through to the single-product endpoint for a slug the list missed
   // (placed in the last minute).
@@ -114,10 +121,11 @@ export async function getProduct(slug: string): Promise<{ product: CatalogProduc
 
 /**
  * The lookbook (Get Inspired): this site's published concept sets, in the dashboard's
- * order. Throws if the dashboard can't be read, like getCatalog, so a refresh keeps the
- * last good page.
+ * order, or the local sets drawn from `local.ts` when the catalog is local. Throws if
+ * the dashboard can't be read, like getCatalog, so a refresh keeps the last good page.
  */
 export async function getLookbook(): Promise<LookbookSet[]> {
+  if (!LIVE) return LOCAL_LOOKBOOK;
   let result: { status: number; body: Lookbook | null };
   try {
     result = await getJson<Lookbook>(endpoint('/lookbook'));
@@ -125,5 +133,8 @@ export async function getLookbook(): Promise<LookbookSet[]> {
     throw new CatalogUnavailableError(`lookbook: could not reach the dashboard at ${APP_URL}`, { cause: error });
   }
   if (!result.body) throw new CatalogUnavailableError(`lookbook read refused (${result.status})`);
-  return result.body.sets.map(fastSet).sort((a, b) => a.sort - b.sort);
+  return result.body.sets
+    .map(fastSet)
+    .sort((a, b) => a.sort - b.sort)
+    .map((set) => ({ ...set, pieces: [...set.pieces].sort((a, b) => a.position - b.position) }));
 }

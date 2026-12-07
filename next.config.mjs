@@ -9,7 +9,7 @@ const securityHeaders = [
 export default {
   reactStrictMode: true,
   poweredByHeader: false,
-  // Pages the old Mitzvah Studio site had: keep their links working.
+  // Pages the old Member Threads site had (/quote, /custom, /work): keep their links working. /about and /catalog still exist.
   async redirects() {
     return [
       { source: '/quote', destination: '/order', permanent: true },

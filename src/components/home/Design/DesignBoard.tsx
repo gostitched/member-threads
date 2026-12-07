@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BODY, STEPS, TITLE } from './data';
 import { useReveal } from './reveal';
 import IdeaNote from './IdeaNote';
+import { block } from '../fonts';
 import s from './DesignBoard.module.css';
 
 /**
@@ -77,7 +78,7 @@ export default function DesignBoard() {
                 )}
               </div>
               <div className={s.copy} data-step-copy>
-                <span className={s.num} aria-hidden>{st.n}</span>
+                <span className={`${s.num} ${block.className}`} aria-hidden>{st.n}</span>
                 <h3 className={s.stepTitle}>{st.title}</h3>
                 <p className={s.body}>{st.body}</p>
               </div>

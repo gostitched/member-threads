@@ -1,36 +1,43 @@
-import { DESIGN } from '@/lib/content';
-
 /**
  * "Design included." The section under "One price. Everything included."
- * Copy is Stitched's own (DESIGN in lib/content); the second title line only
- * restates "from concept through final artwork".
+ * Copy is Member Threads' own (DESIGN_STEPS in the live site's lib/site.ts);
+ * the second title line restates "from first sketch to final proof".
  *
- * The prints follow one real order, Chai Society, from idea to finished piece:
- * the rough idea on a legal pad (IdeaNote), the annotated design drawing, then
- * the crewneck on.
+ * The prints follow one sample order, Harbor Run Club (the club on the hoodie
+ * above), from idea to finished piece: the rough idea on a legal pad
+ * (IdeaNote), the annotated working drawing, then a finished set, worn. The
+ * last is licensed stock (Unsplash, see public/photos/CREDITS.md in the live
+ * site), not a client's piece.
  */
 export const TITLE = ['Design included.', 'From first sketch to final proof.'] as const;
-export const BODY = DESIGN.body;
+export const BODY = 'One designer on our team owns your collection from first sketch to final proof, at no additional cost.';
 
 type Photo = { note?: true; src: string; alt: string; fit: 'cover' | 'contain'; ground: string; position?: string };
 
+const STEP_COPY = [
+  { title: 'Tell us about your organization', body: 'Your logo, your colors, who it’s for and when you need it. A brand guide or a few screenshots is plenty.' },
+  { title: 'Meet your designer', body: 'One designer on our team owns the collection from first sketch to final proof.' },
+  { title: 'Revise together', body: 'Change the colors, the pieces, the artwork. Design is part of the collection, never billed by the hour.' },
+];
+
 const PHOTOS: Photo[] = [
   // Drawn by IdeaNote; src/alt unused.
-  { note: true, src: '', alt: '', fit: 'contain', ground: '#ECE8DF' },
+  { note: true, src: '', alt: '', fit: 'contain', ground: '#EEE6D9' },
   {
-    src: '/photos/sophie-working-drawing.svg',
-    alt: 'The working drawing of Sophie’s hoodie.',
-    fit: 'contain',
-    ground: '#ffffff',
+    src: '/photos/harbor-working-drawing.svg',
+    alt: 'The working drawing of a club hoodie, annotated by the designer.',
+    fit: 'cover',
+    ground: '#223041',
+    position: '12% 50%',
   },
   {
-    src: '/photos/sophie-piece-sweatset.webp',
-    alt: 'Sophie’s finished sweat set.',
+    src: '/photos/lifestyle-sweatsuit-portrait.webp',
+    alt: 'A finished heavyweight hoodie and sweatpant set, worn.',
     fit: 'cover',
-    ground: '#e9e8e4',
+    ground: '#E4DDD0',
     position: '50% 40%',
   },
 ];
 
-export const STEPS = DESIGN.steps.map((s, i) => ({ ...s, n: i + 1, photo: PHOTOS[i] }));
+export const STEPS = STEP_COPY.map((s, i) => ({ ...s, n: i + 1, photo: PHOTOS[i] }));
 export type Step = (typeof STEPS)[number];

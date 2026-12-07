@@ -42,8 +42,8 @@ export default function Header() {
 
   return (
     <header className="site-header" data-hidden={hidden && !menu} data-solid={solid && !menu} data-menu={menu}>
-      <a href="/" className="hdr-logo hero-rise" aria-label="The Mitzvah Studio, home" style={{ ['--d' as string]: d(1.55) }}>
-        <span className="mask"><img src="/tms-logo.svg" alt="The Mitzvah Studio" width={460} height={180} /></span>
+      <a href="/" className="hdr-logo hero-rise" aria-label="Member Threads, home" style={{ ['--d' as string]: d(1.55) }}>
+        <span className="mask"><img src="/mt-logo.svg" alt="Member Threads" width={352} height={144} /></span>
       </a>
       {concept ? <NavConcepts v={concept} /> : (
       <nav aria-label="Sections" className="hdr-nav small">
@@ -56,7 +56,7 @@ export default function Header() {
         ))}
       </nav>
       )}
-      {/* The order button: a plain blue pill. Padded mask so the pill's press doesn't clip. */}
+      {/* The order button: a plain green pill. Padded mask so the pill's press doesn't clip. */}
       <span className="hdr-end">
         <span className="mask hdr-cta hdr-cta-pill">
           <span className="hero-rise" style={{ ['--d' as string]: d(1.55) }}>

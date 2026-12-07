@@ -3,7 +3,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
 /** The visitor's collection: style slugs, kept for the session so it survives a click-in and back. */
-const KEY = 'stitched-collection';
+const KEY = 'member-threads-collection';
 const EMPTY: string[] = [];
 const listeners = new Set<() => void>();
 let cache: string[] | null = null;

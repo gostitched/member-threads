@@ -4,7 +4,7 @@ import s from './Policy.module.css';
 
 export function policyMetadata(slug: string): Metadata {
   const p = getPolicy(slug);
-  return { title: `${p.title} | The Mitzvah Studio`, description: p.description, alternates: { canonical: `/${slug}` } };
+  return { title: `${p.title} | Member Threads`, description: p.description, alternates: { canonical: `/${slug}` } };
 }
 
 /** A policy, laid out like a blog post: title and date on the left, the text on the right. */

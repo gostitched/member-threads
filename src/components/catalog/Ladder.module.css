@@ -28,9 +28,9 @@
   right: 0;
   top: 50%;
   height: 1px;
-  background: rgb(21 28 70 / 0.22);
+  background: rgb(19 51 39 / 0.22);
 }
-.fill { right: auto; width: calc(var(--half) + var(--p) * (100% - 2 * var(--half))); height: 2px; margin-top: -0.5px; background: var(--blue); }
+.fill { right: auto; width: calc(var(--half) + var(--p) * (100% - 2 * var(--half))); height: 2px; margin-top: -0.5px; background: var(--accent); }
 .tick {
   position: absolute;
   left: calc(var(--half) + var(--x) * (100% - 2 * var(--half)));
@@ -61,7 +61,7 @@
   height: 1.3vw;
   margin-top: calc((2.4vw - 1.3vw) / 2);
   border-radius: 0.2vw;
-  background: var(--blue);
+  background: var(--accent);
   box-shadow: 0 0 0 0.3vw var(--paper);
   transition: border-radius 0.42s var(--e-out);
 }
@@ -70,20 +70,20 @@
   height: 1.3vw;
   border: 0;
   border-radius: 0.2vw;
-  background: var(--blue);
+  background: var(--accent);
   box-shadow: 0 0 0 0.3vw var(--paper);
 }
 .range:hover::-webkit-slider-thumb, .range:active::-webkit-slider-thumb { border-radius: 50%; }
-.range:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.range:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* The breaks, in a row: the one in play is ink, with a blue bar over it. */
+/* The breaks, in a row: the one in play is ink, with a green bar over it. */
 .tiers {
   list-style: none;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   margin-top: 2.2vw;
-  border-top: 1px solid rgb(21 28 70 / 0.14);
+  border-top: 1px solid rgb(19 51 39 / 0.14);
 }
 .tier { position: relative; }
 .tier::before {
@@ -93,7 +93,7 @@
   right: 0;
   top: -1px;
   height: 2px;
-  background: var(--blue);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: 0 50%;
   transition: transform 0.5s var(--e-out);

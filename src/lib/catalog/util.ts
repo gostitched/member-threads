@@ -37,25 +37,25 @@ export function hexToHsl(hex: string | null | undefined): Hsl | null {
 }
 
 /** Near-black or white text, whichever reads on this swatch. */
-export function inkOn(hex: string | null | undefined): '#171717' | '#FFFFFF' {
+export function inkOn(hex: string | null | undefined): '#133327' | '#FFFFFF' {
   const rgb = parseHex(hex);
-  if (!rgb) return '#171717';
+  if (!rgb) return '#133327';
   const [r, g, b] = rgb.map((x) => {
     const c = x / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? '#171717' : '#FFFFFF';
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? '#133327' : '#FFFFFF';
 }
 
 export const COLOR_FAMILIES = [
-  { id: 'neutral', label: 'Neutrals', swatch: '#D9D4C7' },
-  { id: 'red', label: 'Reds', swatch: '#B11E2E' },
-  { id: 'orange', label: 'Oranges', swatch: '#E8612C' },
-  { id: 'yellow', label: 'Yellows', swatch: '#E4BE3F' },
-  { id: 'green', label: 'Greens', swatch: '#2F6B45' },
-  { id: 'blue', label: 'Blues', swatch: '#1F3BE6' },
-  { id: 'purple', label: 'Purples', swatch: '#7A5BB5' },
-  { id: 'pink', label: 'Pinks', swatch: '#E9A5B8' },
+  { id: 'neutral', label: 'Neutrals', swatch: '#D8CEBD' },
+  { id: 'red', label: 'Reds', swatch: '#5A2230' },
+  { id: 'orange', label: 'Rusts', swatch: '#9A5434' },
+  { id: 'yellow', label: 'Khakis', swatch: '#B3A07C' },
+  { id: 'green', label: 'Greens', swatch: '#1F3D30' },
+  { id: 'blue', label: 'Blues', swatch: '#1E2A3D' },
+  { id: 'purple', label: 'Purples', swatch: '#4A3A5C' },
+  { id: 'pink', label: 'Pinks', swatch: '#C99AA0' },
 ] as const;
 
 export type ColorFamily = (typeof COLOR_FAMILIES)[number]['id'];
@@ -72,6 +72,8 @@ export function colorFamily(hex: string | null | undefined): ColorFamily | null 
   if (s < 0.18 || l < 0.1 || l > 0.93) return 'neutral';
   // Pale warm tints (cream, oat, bone, stone) read as neutrals too.
   if (l > 0.68 && s < 0.5 && h >= 20 && h <= 60) return 'neutral';
+  // Muted warm mid-tones (khaki, sand, tan) are khakis, not rusts.
+  if (s < 0.4 && l > 0.4 && h >= 25 && h < 68) return 'yellow';
   if (h < 12 || h >= 345) return l > 0.72 ? 'pink' : 'red';
   if (h < 40) return l < 0.3 ? 'red' : 'orange';
   if (h < 68) return 'yellow';
@@ -118,12 +120,17 @@ export function spectrum(products: CatalogProduct[]): SpectrumSwatch[] {
   }
   // Rotated so the band starts at crimson: hues just under 360 are reds, and belong at
   // the start next to the other reds, not stranded at the far end beside the greys.
+  // Grouped in the same order as the family chips under the band, so each chip
+  // names a run of the strip: neutrals light to dark, then each hue family.
+  const order = COLOR_FAMILIES.map((f) => f.id as ColorFamily);
   const hueKey = (h: number) => (h + 20) % 360;
-  const chromatic = out
-    .filter((s) => s.family !== 'neutral')
-    .sort((a, b) => hueKey(a.hsl.h) - hueKey(b.hsl.h) || a.hsl.l - b.hsl.l);
-  const neutral = out.filter((s) => s.family === 'neutral').sort((a, b) => b.hsl.l - a.hsl.l);
-  return [...chromatic, ...neutral].map(({ hsl: _hsl, ...rest }) => rest);
+  return out
+    .sort(
+      (a, b) =>
+        order.indexOf(a.family) - order.indexOf(b.family) ||
+        (a.family === 'neutral' ? b.hsl.l - a.hsl.l : hueKey(a.hsl.h) - hueKey(b.hsl.h) || a.hsl.l - b.hsl.l)
+    )
+    .map(({ hsl: _hsl, ...rest }) => rest);
 }
 
 /** A colourway's paint: its hex, or a mid grey when the dashboard has none. */
@@ -138,9 +145,13 @@ export type GarmentKind =
   | 'longsleeve'
   | 'hoodie'
   | 'crewneck'
+  | 'quarterzip'
   | 'polo'
+  | 'rugby'
   | 'jacket'
+  | 'vest'
   | 'cap'
+  | 'fivepanel'
   | 'beanie'
   | 'tote'
   | 'pants'
@@ -148,17 +159,24 @@ export type GarmentKind =
   | 'generic';
 
 const KIND_WORDS: Array<[GarmentKind, RegExp]> = [
+  // Packaging is drawn as the plain box, never as a bag.
+  ['generic', /packag|\bbox(es)?\b/],
   ['hoodie', /hood/],
-  ['crewneck', /crew|sweatshirt|quarter[- ]?zip|pullover/],
+  ['quarterzip', /quarter[- ]?zip|half[- ]?zip|1\/4[- ]?zip/],
+  ['crewneck', /crew|sweatshirt|pullover/],
+  ['rugby', /rugby/],
   ['polo', /polo/],
-  ['jacket', /jacket|coat|shell|anorak|windbreaker|vest|outerwear|varsity|bomber/],
+  ['vest', /\bvest|gilet/],
+  ['jacket', /jacket|coat|shell|anorak|windbreaker|outerwear|varsity|bomber/],
+  ['fivepanel', /five[- ]?panel|5[- ]?panel|camp cap/],
   ['cap', /\bcap\b|hat|snapback|trucker|visor|panel/],
   ['beanie', /beanie|toque|knit hat/],
   ['tote', /tote|\bbags?\b|backpack|pouch/],
   ['shorts', /short/],
   ['pants', /pant|jogger|trouser|legging|bottom/],
   ['longsleeve', /long[- ]?sleeve|\bls\b/],
-  ['tee', /\btee|t-shirt|tshirt|shirt|top/],
+  // Jerseys and tanks borrow the tee's silhouette.
+  ['tee', /\btee|t-shirt|tshirt|shirt|top|jersey|tank/],
 ];
 
 /** Which drawing stands in for a product that has no photo. Name first, then category. */
@@ -235,7 +253,7 @@ export function leadDays(product: CatalogProduct): { min: number; max: number } 
   return { min: lt.min, max: Math.max(lt.min, lt.max) };
 }
 
-/** The one way the site states a lead time: "4–8 weeks" (or "6 weeks" when there's no range). Spec row and panel both use it. */
+/** The one way the site states a lead time: "6–8 weeks" (or "6 weeks" when there's no range). Spec row and panel both use it. */
 export function leadTimeLabel(product: CatalogProduct): string | null {
   const lt = leadDays(product);
   if (!lt) return null;
@@ -244,6 +262,10 @@ export function leadTimeLabel(product: CatalogProduct): string | null {
   return max > min ? `${min}–${max} weeks` : `${min} weeks`;
 }
 
-/** Labels, tags, bags and packaging are paid add-ons, so they never appear as included decoration. */
+/**
+ * The decoration a style lists, as the site shows it. Member Threads charges nothing
+ * extra for customization (woven labels and hang tags included), so only packaging and
+ * bags, which are not part of a garment's price, are left out.
+ */
 export const includedDecoration = (methods: string[]) =>
-  methods.filter((m) => !/\b(labels?|tags?|bags?|packag\w*|boxe?s?)\b/i.test(m));
+  methods.filter((m) => !/\b(bags?|packag\w*|boxe?s?)\b/i.test(m));

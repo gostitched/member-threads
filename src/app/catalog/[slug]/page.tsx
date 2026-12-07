@@ -15,7 +15,7 @@ import st from '@/components/catalog/style.module.css';
 type Props = { params: Promise<{ slug: string }> };
 
 /** Old slug → new slug, for styles renamed in the dashboard. Only used once the old slug stops resolving. */
-const RENAMED: Record<string, string> = { 'heavyweight-hoodie': 'signature-hoodie' };
+const RENAMED: Record<string, string> = {};
 
 /** Build every style at deploy; the dashboard's revalidate ping refreshes them, and new slugs render on first visit. */
 export async function generateStaticParams() {
@@ -36,10 +36,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await getProduct((await params).slug);
   if (!found) return {};
   const { product } = found;
-  const image = product.images.find((i) => i.isPrimary) ?? product.images[0];
+  // A local drawing is SVG, which link previews can't show: only photos go in Open Graph.
+  const image = [product.images.find((i) => i.isPrimary), ...product.images].find((i) => i && !i.url.startsWith('/api/drawn/'));
   return {
-    title: `Custom ${product.name} | The Mitzvah Studio`,
-    description: product.description?.split(/\n\s*\n/)[0]?.trim() || `Custom ${product.name}, made to order by The Mitzvah Studio. Decoration and design included in one price per piece.`,
+    title: `Custom ${product.name} | Member Threads`,
+    description: product.description?.split(/\n\s*\n/)[0]?.trim() || `${product.name}, designed into a custom collection for your organization by Member Threads. From 36 pieces, design included.`,
     alternates: { canonical: `/catalog/${product.slug}` },
     ...(isThin(product) ? { robots: { index: false, follow: true } } : {}),
     ...(image ? { openGraph: { url: `/catalog/${product.slug}`, images: [{ url: image.url, alt: product.name }] } } : {}),

@@ -1,22 +1,39 @@
-/* Stitched, rebuilt. Type and spacing are set in vw the way Sidejob sets them,
-   so the page scales as one composition. Blue replaces Sidejob's yellow. */
+/* Member Threads, on the Stitched sister-site framework. Type and spacing are
+   set in vw the way Sidejob sets them, so the page scales as one composition. */
 :root {
-  --paper: #f9f7f1;
-  --ink: #151c46;
-  --ink-50: rgb(21 28 70 / 0.62); /* about #676767 on paper (5.4:1), so secondary text stays readable */
-  --night: #151c46;
-  --pink-soft: #fbdae5;
-  --blue-soft: #dce8f7;
-  --yellow-soft: #f5eedd;
-  --blue: #c8346e;
+  /* Brand palette (Member Threads DESIGN.md). */
+  --paper: #f4efe6;      /* main ground */
+  --cream: #eee6d9;      /* alternate ground, photo plates */
+  --green: #133327;      /* ink, primary button, the one dark band */
+  --green-deep: #0d241b; /* footer-dark, button hover */
+  --beige: #c4b19a;      /* a fill only: rules, plates, numerals on green */
+  --beige-deep: #6a5a45; /* beige as text on paper/cream (5.3:1) */
+  --dusty: #223041;      /* second dark, sparingly */
+  --rule-c: rgb(19 51 39 / 0.14); /* hairlines on paper */
+
+  /* Roles. Components use these. */
+  --ink: var(--green);
+  --ink-50: rgb(19 51 39 / 0.7); /* secondary text: about #59695f on paper, 4.9:1 */
+  --night: var(--green-deep);
+  --accent: var(--green);         /* buttons, selected states, focus */
+  --accent-text: var(--beige-deep); /* small accent text (step numbers, counters) */
+  --tint-1: var(--cream);         /* soft plates, formerly pink/blue/yellow-soft */
+  --tint-2: #e6dccb;              /* oat: cream a step deeper */
+  --tint-3: #ddd0bc;              /* sand */
+
+  /* Legacy aliases from the draft. Keep until no file uses them. */
+  --blue: var(--accent);
+  --pink-soft: var(--tint-1);
+  --blue-soft: var(--tint-2);
+  --yellow-soft: var(--tint-3);
   --margin: 2.75vw;
   --gutter: 1.3889vw;
   /* Type scale (the only sizes the site uses). Tracking tightens as size grows. */
-  --t-h2: 4.6vw;      /* section headings, -0.045em */
-  --t-medium: 2.3vw;  /* lead text, -0.04em */
-  --t-small: 1.6vw;   /* nav, large body, -0.03em */
-  --t-body: 1.2vw;    /* body, -0.02em */
-  --t-xs: 1.05vw;     /* captions, tabs, -0.01em */
+  --t-h2: 4.6vw;      /* section headings (Newsreader), -0.03em, leading 1 */
+  --t-medium: 2.3vw;  /* lead text (Newsreader), -0.02em */
+  --t-small: 1.6vw;   /* nav, large body (Hanken), -0.015em */
+  --t-body: 1.2vw;    /* body (Hanken), -0.01em */
+  --t-xs: 1.05vw;     /* captions, tabs (Hanken), 0 to -0.005em */
   --e-out: cubic-bezier(0.165, 0.84, 0.44, 1);
   --e-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -38,28 +55,37 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   font-weight: 400;
   font-size: var(--t-body);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   overflow-x: clip;
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; letter-spacing: inherit; }
 img { display: block; max-width: 100%; }
-h1, h2, h3 { font-weight: 500; font-style: normal; text-wrap: balance; }
+h1, h2, h3 { font-weight: 400; font-style: normal; text-wrap: balance; }
 
-/* ── Mitzvah type ──────────────────────────────────────────
-   Headings: Epilogue (heavy grotesk). A heading's second line switches to
-   Lora Italic, the same mix as the hero. Body stays Inter Tight. */
-h1, h2, .medium { font-family: var(--f-epilogue), sans-serif; font-weight: 800 !important; letter-spacing: -0.05em !important; }
-h1, h2 { line-height: 0.98 !important; }
-/* Skips the screen-reader space between the two lines (.sr-only). */
-h2 > :not(.sr-only) ~ :not(.sr-only) { font-family: var(--f-lora), serif; font-style: italic; font-weight: 400 !important; letter-spacing: -0.035em; }
+/* ── Type ───────────────────────────────────────────────────
+   One heading family: Newsreader, upright, 400. Tracking tightens and leading
+   closes as size grows. Body and UI stay Hanken Grotesk (--font-sans).
+   Archivo (--f-block) is for numerals and short block names only; Yellowtail
+   (--f-script) at most once per page. */
+:root {
+  /* Legacy aliases: the draft's display faces now resolve to the heading serif. */
+  --f-epilogue: var(--f-head);
+  --f-lora: var(--f-head);
+}
+h1, h2, h3, .medium { font-family: var(--f-head), Georgia, serif; font-weight: 400 !important; }
+h1, h2 { line-height: 1 !important; letter-spacing: -0.03em !important; }
+.medium { letter-spacing: -0.02em !important; }
+h3 { letter-spacing: -0.015em; }
+.t-block { font-family: var(--f-block), sans-serif; font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.02em; }
+.t-script { font-family: var(--f-script), cursive; font-weight: 400; letter-spacing: 0; }
 p { text-wrap: pretty; }
-::selection { background: var(--blue); color: #fff; }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+::selection { background: var(--green); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--dusty); outline-offset: 3px; }
 
-.small { font-size: var(--t-small); line-height: 1.2; letter-spacing: -0.03em; }
-.medium { font-size: var(--t-medium); line-height: 1; letter-spacing: -0.04em; }
+.small { font-size: var(--t-small); line-height: 1.25; letter-spacing: -0.015em; }
+.medium { font-size: var(--t-medium); line-height: 1.08; }
 .muted { color: var(--ink-50); }
 .wrap { padding-inline: var(--margin); }
 
@@ -67,14 +93,12 @@ p { text-wrap: pretty; }
 .mask { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 .mask > * { display: block; }
 
-/* Blue square marker, Sidejob's yellow square in Stitched blue. */
-.marker { display: inline-block; width: 0.72em; height: 0.72em; background: var(--blue); flex: none;
-  /* Mitzvah decoration: a four-point sparkle in place of the square. */
-  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+/* Square marker, Sidejob's yellow square in Member Threads beige. */
+.marker { display: inline-block; width: 0.72em; height: 0.72em; background: var(--beige); flex: none; }
 
 /* Printed photo: soft layered shadow and a slight radius, like a print on a table. */
 .print {
-  position: relative; overflow: hidden; border-radius: 0.25vw; background: #ddd;
+  position: relative; overflow: hidden; border-radius: 0.25vw; background: var(--cream);
   box-shadow: 0 0.2vw 0.4vw rgb(0 0 0 / 0.08), 0 1.2vw 2.4vw rgb(0 0 0 / 0.12), 0 3vw 6vw rgb(0 0 0 / 0.1);
 }
 .print img { width: 100%; height: 100%; object-fit: cover; }
@@ -87,12 +111,12 @@ p { text-wrap: pretty; }
 .btn {
   display: inline-flex; align-items: center; gap: 0.35em;
   padding: 0.18em 0.32em 0.18em 0.22em; border-radius: 0.25vw;
-  background: var(--blue); color: #fff; white-space: nowrap;
-  box-shadow: 0 0.4vw 1.6vw rgb(200 52 110 / 0.15);
+  background: var(--accent); color: var(--paper); white-space: nowrap;
+  box-shadow: 0 0.4vw 1.6vw rgb(19 51 39 / 0.14);
   transition: background-color 0.45s var(--e-out), transform 0.45s var(--e-out);
 }
 .btn-icon {
-  width: 0.78em; height: 0.78em; background: #fff; border-radius: 0.12em;
+  width: 0.78em; height: 0.78em; background: var(--paper); border-radius: 0.12em;
   transition: border-radius 0.42s var(--e-out), transform 0.42s var(--e-out);
 }
 .btn:hover .btn-icon, .btn:focus-visible .btn-icon { border-radius: 50%; transform: scale(0.86); }
@@ -105,7 +129,7 @@ p { text-wrap: pretty; }
   padding: 1.6vw var(--margin);
   transition: transform 0.6s var(--e-out), background-color 0.45s var(--e-out);
 }
-.site-header[data-solid='true'] { background: rgb(249 247 241 / 0.92); backdrop-filter: blur(10px); }
+.site-header[data-solid='true'] { background: rgb(244 239 230 / 0.92); backdrop-filter: blur(10px); }
 .site-header[data-menu='true'] { z-index: 10003; } /* over the hero's tabs while the menu sheet is open */
 .site-header[data-hidden='true'] { transform: translateY(-110%); }
 .hdr-logo img { height: 3.2vw; width: auto; }
@@ -179,4 +203,4 @@ p { text-wrap: pretty; }
 
 /* Section rule: the hero's closing hairline, repeated between homepage sections
    so each starts below a clear edge. Same inset and weight as the hero's. */
-.section-rule { height: 1px; margin-inline: var(--margin); background: rgb(21 28 70 / 0.14); border: 0; }
+.section-rule { height: 1px; margin-inline: var(--margin); background: var(--rule-c); border: 0; }

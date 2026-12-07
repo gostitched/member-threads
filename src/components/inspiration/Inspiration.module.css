@@ -4,7 +4,7 @@
 .bar {
   display: flex; align-items: baseline; justify-content: space-between; gap: 2vw;
   padding-top: 1.2vw; margin-bottom: 1.4vw;
-  border-top: 1px solid rgb(21 28 70 / 0.14);
+  border-top: 1px solid rgb(19 51 39 / 0.14);
 }
 .count { font-size: var(--t-xs); letter-spacing: -0.01em; }
 .pieces { display: flex; flex-wrap: wrap; gap: 0.4vw 1.6vw; }
@@ -26,7 +26,7 @@
   min-width: 0;
   padding: 1.25vw 1.25vw 1.5vw;
   border-radius: 0.8vw;
-  background: rgb(21 28 70 / 0.04);
+  background: rgb(19 51 39 / 0.04);
   overflow: hidden;
 }
 

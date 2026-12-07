@@ -53,7 +53,7 @@ export default function Concept({ label = 'Start Order', size = 'hero', demo = f
       {size === 'hero' && (
         <span className={s.photo} aria-hidden>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/photos/chai-tote-detail.webp" alt="" />
+          <img src="/photos/product-canvas-tote-detail.webp" alt="" />
         </span>
       )}
       <span className={s.panel}>

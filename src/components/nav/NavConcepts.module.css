@@ -23,7 +23,7 @@
   isolation: isolate;
   padding: 0.55vw 0.95vw;
   border-radius: 99px;
-  background: rgb(21 28 70 / 0.06);
+  background: rgb(19 51 39 / 0.06);
   transition: color 0.3s var(--e-out);
 }
 .v1 .link::before {
@@ -50,9 +50,9 @@
 .v2 .link {
   gap: 1.6vw;
   padding: 0.3vw 1.3vw;
-  border-left: 1px solid rgb(21 28 70 / 0.15);
+  border-left: 1px solid rgb(19 51 39 / 0.15);
 }
-.v2 .link:last-child { border-right: 1px solid rgb(21 28 70 / 0.15); }
+.v2 .link:last-child { border-right: 1px solid rgb(19 51 39 / 0.15); }
 .v2 .word { transition: transform 0.55s cubic-bezier(0.215, 0.61, 0.355, 1); }
 .v2 .word + .word { transform: translateY(110%); }
 .v2 .arrow { display: inline-grid; overflow: hidden; width: 0.8em; color: var(--ink-50); }
@@ -69,7 +69,7 @@
   position: relative;
   padding: 0.3vw;
   border-radius: 99px;
-  background: rgb(21 28 70 / 0.06);
+  background: rgb(19 51 39 / 0.06);
   font-size: calc(var(--t-body) - 1px);
 }
 .v3 .link { z-index: 1; padding: 0.5vw 1vw; border-radius: 99px; transition: color 0.3s; }
@@ -96,7 +96,7 @@
   padding-bottom: 0.15em;
   background:
     linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat,
-    linear-gradient(rgb(21 28 70 / 0.2), rgb(21 28 70 / 0.2)) 0 100% / 100% 1px no-repeat;
+    linear-gradient(rgb(19 51 39 / 0.2), rgb(19 51 39 / 0.2)) 0 100% / 100% 1px no-repeat;
   transition: background-size 0.5s var(--e-out);
 }
 .v4 .link:hover,

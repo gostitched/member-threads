@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Hoodie from './Hoodie';
 import Slip from './Slip';
 import { VIEW } from './geometry';
-import { BLANK, CALLOUTS, COLORWAYS, COPY, LINER_PRINTS, isOn, lineOf, linerPrintOf, type Callout, type Custom, type Look } from './data';
+import { BLANK, CALLOUTS, COLORWAYS, COPY, DARK, LINER_PRINTS, isOn, lineOf, linerPrintOf, type Callout, type Custom, type Look } from './data';
 import s from './Included.module.css';
 
 /**
@@ -53,7 +53,7 @@ export default function Included() {
           ? { ...look, color: look.color + 1 }
           : { ...look, colorSet: false, color: 0 };
     } else if (id === 'liner') {
-      // The liner steps through its prints (solid, sparkles, stars, stripes, dots, checks), then comes off.
+      // The liner steps through its prints (solid, rugby stripe, pinstripe, check, stars), then comes off.
       const i = LINER_PRINTS.findIndex((p) => p.id === look.linerPrint);
       next = !look.liner
         ? { ...look, liner: true, linerPrint: LINER_PRINTS[0].id }
@@ -159,7 +159,7 @@ export default function Included() {
   const done = order.length;
   const swatch = (c: Callout): CSSProperties | undefined =>
     c.id === 'color' && look.colorSet
-      ? ({ '--swatch': COLORWAYS[look.color].body, '--swatch-ink': ['navy'].includes(COLORWAYS[look.color].id) ? '#fff' : '#151c46' } as CSSProperties)
+      ? ({ '--swatch': COLORWAYS[look.color].body, '--swatch-ink': DARK.includes(COLORWAYS[look.color].id) ? '#EEE6D9' : '#133327' } as CSSProperties)
       : undefined;
   const subOf = (c: Callout) => {
     if (c.id === 'color') return look.colorSet ? `${COLORWAYS[look.color].name} · next color` : c.add;

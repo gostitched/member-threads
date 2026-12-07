@@ -5,15 +5,14 @@
 import type { CatalogProduct } from '@/lib/catalog/types';
 import { entryPrice, formatMoney, includedDecoration, leadTimeLabel } from '@/lib/catalog/util';
 
-/** The live site's grouping (CollectionBuilder.tsx GROUPS), reused as is. */
+/** Member Threads' style groups, by the dashboard's category names. Anything else lands in More Styles. */
 export const GROUPS: { label: string; cats: string[] }[] = [
   { label: 'Hoodies & Crewnecks', cats: ['Hoodies', 'Zip Hoodies', 'Crewnecks', 'Quarter Zips', 'Mock Necks', 'Track Jackets'] },
-  { label: 'Tees & Tanks', cats: ['T-Shirts', 'Baby Tees', 'Long Sleeve T-Shirts', 'Tank Tops', 'Crop Tops'] },
-  { label: 'Jerseys & Polos', cats: ['Jerseys', 'Polos'] },
-  { label: 'Sweats & Leggings', cats: ['Sweatpants', 'Track Pants', 'Leggings'] },
-  { label: 'Shorts & Skirts', cats: ['Athletic Shorts', 'Sweatshorts', 'Skirts'] },
-  { label: 'Sleep & Lounge', cats: ['Loungewear', 'Pajamas', 'Sleepwear', 'Robes'] },
-  { label: 'Hats & Accessories', cats: ['Hats', 'Beanies', 'Totes', 'Bags', 'Accessories', 'Socks'] },
+  { label: 'Tees & Long Sleeves', cats: ['T-Shirts', 'Long Sleeve T-Shirts', 'Baby Tees', 'Tank Tops', 'Crop Tops'] },
+  { label: 'Polos & Rugbys', cats: ['Polos', 'Rugbys', 'Jerseys'] },
+  { label: 'Outerwear', cats: ['Jackets', 'Coach Jackets', 'Vests', 'Outerwear'] },
+  { label: 'Sweats & Shorts', cats: ['Sweatpants', 'Track Pants', 'Leggings', 'Athletic Shorts', 'Sweatshorts', 'Skirts'] },
+  { label: 'Hats & Bags', cats: ['Hats', 'Beanies', 'Totes', 'Bags', 'Accessories', 'Socks'] },
 ];
 const OTHER = 'More Styles';
 
@@ -80,15 +79,15 @@ export function decorationLabel(methods: string[]): string {
 /** Where a quote for these styles goes. */
 export const quoteHref = (slugs: string[]) => `/order?items=${encodeURIComponent(slugs.join(','))}`;
 
-/** The homepage's four: featured styles first, then a hoodie, a tee, a jersey and sweats, then one per group. */
+/** The homepage's four: featured styles first, then a hoodie, a quarter-zip, a polo and a crewneck, then one per group. */
 export function homePicks(products: CatalogProduct[]): CatalogProduct[] {
   const out = products.filter((p) => p.isFeatured && p.images.length > 0);
-  for (const slug of ['signature-hoodie', 'heavyweight-hoodie', 'leo-t-shirt', 'eddie-football-jersey', 'levi-sweatpants']) {
+  for (const slug of ['heavyweight-hoodie', 'quarter-zip', 'embroidered-polo', 'heavyweight-crewneck', 'heavyweight-tee']) {
     const p = products.find((x) => x.slug === slug);
     if (p && !out.includes(p)) out.push(p);
   }
   for (const g of groupsOf(products)) {
-    const p = g.items.find((x) => x.images.length > 1 && !out.includes(x));
+    const p = g.items.find((x) => x.images.length > 0 && !out.includes(x));
     if (p) out.push(p);
   }
   return out.slice(0, 4);

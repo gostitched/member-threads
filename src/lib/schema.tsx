@@ -9,18 +9,20 @@ import { SITE_NAME, SITE_URL } from '@/lib/site';
 
 const ORG_ID = `${SITE_URL}/#organization`;
 
-/** Who The Mitzvah Studio is: the entity every page points back to. */
+/** Who Member Threads is: the entity every page points back to. */
 export function organization() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': ORG_ID,
     name: SITE_NAME,
-    parentOrganization: { '@type': 'Organization', name: 'Stitched', url: 'https://www.gostitched.com' },
+    parentOrganization: { '@type': 'Organization', name: 'Stitched Group', url: 'https://www.gostitched.com' },
     url: SITE_URL,
-    logo: `${SITE_URL}/tms-logo.svg`,
+    logo: `${SITE_URL}/mt-logo.svg`,
     email: EMAIL,
-    description: 'Custom apparel collections for Bar, Bat and B’nai Mitzvahs, designed around the kid and made from scratch by Stitched, with decoration and design included in one price per piece.',
+    description: 'Retail-quality custom apparel collections for organizations: university clubs, companies, nonprofits, teams and associations. Made by Stitched Group, with customizing and design included in one price per piece, from 36 pieces per style.',
+    slogan: 'Custom apparel your members actually want to wear.',
+    knowsAbout: ['Custom apparel', 'Club apparel', 'Company apparel', 'Embroidery', 'Screen printing', 'Chenille'],
     founder: { '@type': 'Person', name: 'Ethan Scher' },
     address: { '@type': 'PostalAddress', addressRegion: 'AZ', addressCountry: 'US' },
     areaServed: { '@type': 'Country', name: 'United States' },
@@ -71,7 +73,7 @@ export function product(p: CatalogProduct) {
   }
   const minimum = p.minimumOrderQuantity ?? breaks[0]?.minQuantity;
   if (offers && minimum) offers.eligibleQuantity = { '@type': 'QuantitativeValue', minValue: minimum, unitText: 'pieces' };
-  const description = p.description?.split(/\n\s*\n/)[0]?.trim() || `Custom ${p.name}, made to order by The Mitzvah Studio with decoration and design included.`;
+  const description = p.description?.split(/\n\s*\n/)[0]?.trim() || `Custom ${p.name}, made to order by Member Threads with customizing and design included.`;
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',

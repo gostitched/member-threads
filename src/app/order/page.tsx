@@ -5,8 +5,8 @@ import { views } from '@/components/catalog/data';
 import { CLOSING } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Start your collection | The Mitzvah Studio',
-  description: 'Tell us what you have in mind and when you need it. We’ll call you to work out the details.',
+  title: 'Start your collection | Member Threads',
+  description: 'Tell us about your organization, the pieces you have in mind and when you need them. We’ll call you to work out the details. From 36 pieces per style.',
   alternates: { canonical: '/order' },
 };
 

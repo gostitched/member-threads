@@ -8,16 +8,16 @@
  * (expo out) at 0.8s; hover grows a control to 1.1 (list) or 1.25 (hotspot); an
  * active control turns solid and its plus turns 45deg.
  *
- * Grain: the page grain is a fixed canvas at z 9999. The garment, the hotspots,
- * the leader line and the slip sit at z 10000 so they stay clean; nothing above
+ * Stacking: the garment, the hotspots, the leader line and the slip sit at
+ * z 10000 (under the fixed header at 10001), like the hero card. Nothing above
  * them in the tree makes a stacking context (no transform, filter or z-index on
- * .included / .stage / the columns).
+ * .included / .stage / the columns). No grain or noise overlay, ever.
  */
 
 .included {
   --e-q: cubic-bezier(0.19, 1, 0.22, 1);
   /* Secondary text here is a firmer grey than the site default (72% ink, about 7:1) so the lede and labels read easily. */
-  --ink-50: rgb(21 28 70 / 0.72);
+  --ink-50: rgb(19 51 39 / 0.74);
   position: relative;
   /* Starts just under the hero's hairline: close enough to read as the next chapter, not a gap. */
   padding: 5vw var(--margin) 10vw;
@@ -30,9 +30,9 @@
 }
 .title {
   font-size: var(--t-h2);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em; /* Newsreader: a serif needs less pull than the old grotesk */
   text-wrap: balance;
 }
 .title :global(.mask) {
@@ -89,7 +89,7 @@
   z-index: 10000;
   width: 88%;
   aspect-ratio: 1;
-  filter: drop-shadow(0 1.4vw 1.4vw rgb(40 32 20 / 0.13));
+  filter: drop-shadow(0 1.4vw 1.4vw rgb(13 36 27 / 0.13));
 }
 .garment svg {
   display: block;
@@ -110,7 +110,7 @@
   background: #fff;
   color: var(--ink);
   box-shadow:
-    0 0 0 1px rgb(21 28 70 / 0.1),
+    0 0 0 1px rgb(19 51 39 / 0.1),
     0 0.2vw 0.5vw rgb(0 0 0 / 0.12),
     0 0.6vw 1.4vw rgb(0 0 0 / 0.08);
   transition:
@@ -128,7 +128,7 @@
   border-radius: 50%;
 }
 .spot:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--green, #133327);
   outline-offset: 3px;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -136,19 +136,19 @@
 }
 .spot[data-active] {
   box-shadow:
-    0 0 0 2px var(--blue),
+    0 0 0 2px var(--green, #133327),
     0 0.2vw 0.5vw rgb(0 0 0 / 0.12),
     0 0.6vw 1.4vw rgb(0 0 0 / 0.08);
 }
 .spot[data-on] {
-  background: var(--blue);
+  background: var(--green, #133327);
   color: #fff;
 }
 .spot[data-swatch] {
   background: var(--swatch);
   color: var(--swatch-ink);
   box-shadow:
-    0 0 0 2px var(--blue),
+    0 0 0 2px var(--green, #133327),
     0 0.2vw 0.5vw rgb(0 0 0 / 0.12),
     0 0.6vw 1.4vw rgb(0 0 0 / 0.08);
 }
@@ -189,7 +189,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--blue);
+  box-shadow: 0 0 0 1px var(--green, #133327);
   opacity: 0;
   animation: ping 2.8s var(--e-q) infinite;
   animation-delay: var(--ping, 0s);
@@ -211,14 +211,14 @@
 }
 .lead {
   fill: none;
-  stroke: var(--blue);
+  stroke: var(--green, #133327);
   stroke-width: 1;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: draw 0.55s var(--e-q) forwards;
 }
 .leadDot {
-  fill: var(--blue);
+  fill: var(--green, #133327);
 }
 @keyframes draw {
   to { stroke-dashoffset: 0; }
@@ -248,7 +248,7 @@
   list-style: none;
 }
 .list > li + li .item {
-  border-top: 1px solid rgb(21 28 70 / 0.1);
+  border-top: 1px solid rgb(19 51 39 / 0.1);
 }
 .item {
   width: 100%;
@@ -261,7 +261,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .item:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--green, #133327);
   outline-offset: 2px;
   border-radius: 0.3vw;
 }
@@ -272,7 +272,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgb(21 28 70 / 0.06);
+  background: rgb(19 51 39 / 0.06);
   color: var(--ink);
   transition:
     scale 0.8s var(--e-q),
@@ -280,13 +280,13 @@
     color 0.8s var(--e-q);
 }
 .item[data-on] .icon {
-  background: var(--blue);
+  background: var(--green, #133327);
   color: #fff;
 }
 .item[data-swatch] .icon {
   background: var(--swatch);
   color: var(--swatch-ink);
-  box-shadow: 0 0 0 2px var(--blue);
+  box-shadow: 0 0 0 2px var(--green, #133327);
 }
 @media (hover: hover) and (pointer: fine) {
   .item:hover .icon { scale: 1.1; }
@@ -315,11 +315,11 @@
   transition: color 0.4s var(--e-q);
 }
 .item[data-active] .word {
-  color: var(--blue);
+  color: var(--green, #133327);
 }
 .item[data-on] .sub,
 .item[data-swatch] .sub {
-  color: var(--blue);
+  color: var(--green, #133327);
 }
 
 .status {
@@ -341,7 +341,7 @@
   font-size: calc(var(--t-xs) - 1px);
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: rgb(21 28 70 / 0.25);
+  text-decoration-color: rgb(19 51 39 / 0.25);
   text-underline-offset: 0.2em;
   transition: text-decoration-color 0.4s var(--e-q);
 }
@@ -359,7 +359,7 @@
   border-radius: 0.9vw;
   background: #fbfaf7;
   box-shadow:
-    inset 0 0 0 1px rgb(21 28 70 / 0.08),
+    inset 0 0 0 1px rgb(19 51 39 / 0.08),
     0 0.14vw 0.28vw rgb(0 0 0 / 0.06),
     0 1.2vw 2.4vw rgb(0 0 0 / 0.1),
     0 3.2vw 5.2vw rgb(0 0 0 / 0.08);
@@ -367,7 +367,7 @@
 .paper {
   border-radius: 0.5vw;
   background: #fff;
-  box-shadow: inset 0 0 0 1px rgb(21 28 70 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(19 51 39 / 0.06);
   padding: 1.5vw 1.3vw 1.3vw;
   /* Card text: 1px under the same text outside the card. */
   font-size: calc(var(--t-xs) - 1px);
@@ -391,7 +391,7 @@
   justify-content: space-between;
   margin-top: 1.1vw;
   padding: 0.6vw 0 0.4vw;
-  border-top: 1px dashed rgb(21 28 70 / 0.3);
+  border-top: 1px dashed rgb(19 51 39 / 0.3);
   color: var(--ink-50);
 }
 .rows {
@@ -417,11 +417,11 @@
   transition: color 0.3s ease;
 }
 .row[data-lit] {
-  background: rgb(200 52 110 / 0.07);
-  color: var(--blue);
+  background: rgb(196 177 154 / 0.24);
+  color: var(--green, #133327);
 }
 .row[data-lit] > span:last-child {
-  color: var(--blue);
+  color: var(--green, #133327);
 }
 /* A line printing onto the slip (the Quechua card's line reveal: expo out). */
 .rowIn {
@@ -433,7 +433,7 @@
 }
 .total {
   padding-top: 0.8vw;
-  border-top: 3px double rgb(21 28 70 / 0.8);
+  border-top: 3px double rgb(19 51 39 / 0.8);
 }
 .totalLabel {
   display: flex;
@@ -449,11 +449,13 @@
   overflow: hidden;
   padding: 0.06em 0 0.14em;
   margin-bottom: -0.08em;
+  /* The block face (Archivo 900, wide): numerals are its job. */
   font-size: calc(var(--t-h2) - 1px);
-  font-weight: 500;
+  font-weight: 900;
+  font-stretch: 125%;
   line-height: 0.95;
-  letter-spacing: -0.06em;
-  color: var(--blue);
+  letter-spacing: -0.02em;
+  color: var(--green, #133327);
 }
 .amount > span {
   display: inline-block;
@@ -469,9 +471,9 @@
   height: 2.2vw;
   margin: 1.1vw 6% 0;
   background: repeating-linear-gradient(90deg,
-    #111 0 2px, transparent 2px 4px, #111 4px 5px, transparent 5px 8px,
-    #111 8px 11px, transparent 11px 12px, #111 12px 13px, transparent 13px 16px,
-    #111 16px 17px, transparent 17px 20px, #111 20px 23px, transparent 23px 25px);
+    #133327 0 2px, transparent 2px 4px, #133327 4px 5px, transparent 5px 8px,
+    #133327 8px 11px, transparent 11px 12px, #133327 12px 13px, transparent 13px 16px,
+    #133327 16px 17px, transparent 17px 20px, #133327 20px 23px, transparent 23px 25px);
   opacity: 0.85;
 }
 
@@ -485,12 +487,12 @@
   .listCol { order: 2; margin-top: 4vw; }
   .slipCol { order: 3; padding-top: 0; margin-top: 12vw; display: flex; justify-content: center; }
 
-  .garment { width: 100%; filter: drop-shadow(0 4vw 4vw rgb(40 32 20 / 0.12)); }
+  .garment { width: 100%; filter: drop-shadow(0 4vw 4vw rgb(13 36 27 / 0.12)); }
   .spot, .leaders { display: none; }
 
   .list { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); }
   .list > li .item,
-  .list > li + li .item { border-top: 1px solid rgb(21 28 70 / 0.1); }
+  .list > li + li .item { border-top: 1px solid rgb(19 51 39 / 0.1); }
   .item { grid-template-columns: 8vw minmax(0, 1fr); column-gap: 2.6vw; padding: 2.8vw 0; min-height: 44px; align-items: start; }
   .item:focus-visible { border-radius: 1vw; }
   .icon { width: 8vw; height: 8vw; margin-top: 0.4vw; }

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import type { LookbookSet } from '@/lib/catalog/types';
-import { GROUP_OF, PIECE_GROUPS, pieceName, setName, type PieceGroup } from '@/lib/inspiration';
+import { PIECE_GROUPS, groupOf, pieceName, setName, type PieceGroup } from '@/lib/inspiration';
 import s from './Inspiration.module.css';
 
 /**
@@ -15,11 +15,11 @@ export default function Inspiration({ sets }: { sets: LookbookSet[] }) {
   const [group, setGroup] = useState<PieceGroup | null>(null);
 
   const groupsPresent = useMemo(
-    () => PIECE_GROUPS.filter((g) => sets.some((x) => x.pieces.some((p) => GROUP_OF[p.kind] === g.id))),
+    () => PIECE_GROUPS.filter((g) => sets.some((x) => x.pieces.some((p) => groupOf(p) === g.id))),
     [sets],
   );
   const shown = sets.filter(
-    (x) => !group || x.pieces.some((p) => GROUP_OF[p.kind] === group),
+    (x) => !group || x.pieces.some((p) => groupOf(p) === group),
   );
 
   return (
@@ -59,7 +59,7 @@ function SetCard({ set }: { set: LookbookSet }) {
   const name = setName(set);
   return (
     <li className={s.card} data-wide={wide || undefined} data-back={back || undefined}>
-      <p className={s.cardTitle}><span className="sr-only">Concept set: </span>{name}</p>
+      <p className={s.cardTitle}><span className="sr-only">Concept set: </span>{set.theme} · {name}</p>
       <div className={s.art}>
         {set.pieces.map((p) => (
           // Each piece keeps its own shape; a pair shares one height, like a flat lay.

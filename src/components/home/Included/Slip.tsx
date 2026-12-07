@@ -1,3 +1,4 @@
+import { block } from '../fonts';
 import { CALLOUTS, SLIP, lineOf, type Custom, type Look } from './data';
 import s from './Included.module.css';
 
@@ -11,7 +12,7 @@ export default function Slip({ look, order, focus }: { look: Look; order: Custom
   return (
     <div className={s.paper}>
       <div className={s.slipHead}>
-        <img className={s.slipLogo} src="/tms-logo.svg" alt="The Mitzvah Studio" width={460} height={180} />
+        <img className={s.slipLogo} src="/mt-logo.svg" alt="Member Threads" width={352} height={144} />
         <p className={s.slipTitle}>{SLIP.title}</p>
       </div>
       <div className={s.slipCols} aria-hidden>
@@ -35,7 +36,7 @@ export default function Slip({ look, order, focus }: { look: Look; order: Custom
       </ul>
       <div className={s.total}>
         <p className={s.totalLabel}>{SLIP.totalLabel}</p>
-        <p className={s.amount}>
+        <p className={`${s.amount} ${block.className}`}>
           <span key={order.length} className={order.length ? s.amountRoll : undefined}>{SLIP.total}</span>
         </p>
       </div>

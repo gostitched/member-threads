@@ -12,7 +12,7 @@
   letter-spacing: -0.045em;
 }
 .title :global(.mask) { padding-bottom: 0.2em; margin-bottom: -0.2em; }
-.muted { color: rgb(21 28 70 / 0.6); }
+.muted { color: rgb(19 51 39 / 0.6); }
 
 .row {
   list-style: none;
@@ -31,15 +31,15 @@
   height: var(--size);
   padding: 0 calc(var(--size) * 0.55);
   border-radius: 999px;
-  background: var(--blue);
-  color: #fff;
+  background: var(--accent);
+  color: var(--paper);
   font-weight: 500;
   font-size: calc(var(--t-body) - 1px);
   letter-spacing: -0.02em;
   white-space: nowrap;
   transition: background-color 0.3s var(--e-out);
 }
-.all:hover { background: color-mix(in srgb, var(--blue), #000 14%); }
+.all:hover { background: var(--green-deep); }
 
 @media (width <= 640px) {
   .section { padding-block: 12vw 20vw; } /* the same air under it as the other section breaks */

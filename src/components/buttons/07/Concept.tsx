@@ -16,12 +16,12 @@ import s from './Concept.module.css';
 
 const MARK = '/logos/stitched-mark.svg';
 const PHOTOS = [
-  '/photos/chai-embroidery-macro.webp',
+  '/photos/detail-embroidery-satin.webp',
   '/photos/chenille.webp',
-  '/photos/upstate-left-chest.webp',
+  '/photos/detail-chenille-numerals.webp',
   '/photos/signature-hoodie.webp',
-  '/photos/upstate-back-art.webp',
-  '/photos/chai-tote-detail.webp',
+  '/photos/detail-varsity-stripe-cuff.webp',
+  '/photos/product-canvas-tote-detail.webp',
 ];
 // Round-robin pool, like the reference's four logo colours.
 const POOL: { src: string; cls: string }[] = [

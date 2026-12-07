@@ -7,8 +7,8 @@ import s from './Ladder.module.css';
 
 /**
  * The price ladder with an estimator: drag the quantity and the price per piece steps
- * down as it crosses each break. The track is logarithmic (50 → 100 matters as much as
- * 500 → 1,000), and starts at the minimum: tiers below it are dropped.
+ * down as it crosses each break. The track is logarithmic (36 → 72 matters as much as
+ * 300 → 600), and starts at the minimum: tiers below it are dropped.
  */
 const MAX_QTY = 5000;
 
@@ -80,8 +80,8 @@ export default function Ladder({ breaks, minimum }: { breaks: PublicPriceBreak[]
 
       <p className={s.note}>
         {saving > 0
-          ? `${formatMoney(saving, currency)} less per piece than at ${minQ.toLocaleString('en-US')}. One price per piece, every decoration included.`
-          : 'One price per piece, every decoration included.'}
+          ? `${formatMoney(saving, currency)} less per piece than at ${minQ.toLocaleString('en-US')}. One price per piece, design and customization included.`
+          : 'One price per piece, design and customization included.'}
       </p>
     </div>
   );

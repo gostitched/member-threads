@@ -7,9 +7,10 @@ import s from './Footer.module.css';
 
 /**
  * Site footer, after Aside's (aside.computer, from the owner's saved Details piece),
- * toned to this site: a slim paper band a shade darker than the page with the
- * closing line left and the order button right, then link columns under small
- * grey labels, then a hairline with the copyright left and the social icon right.
+ * toned to Member Threads: a slim cream band with the closing line left and the
+ * order button right, then the wordmark and link columns under small labels,
+ * then a hairline with the copyright and policies left and the Stitched Group
+ * credit right. One Instagram account: Member Threads' own.
  *
  * The card is left off /order, whose headline is the same line beside the form.
  * Hidden on the button playgrounds (/b, /buttons), which draw their own chrome.
@@ -18,6 +19,9 @@ export default function Footer() {
   const path = usePathname();
   if (path.startsWith('/b/') || path === '/buttons') return null;
   const [first, ...rest] = CLOSING.line.split(/(?<=\.)\s+/);
+  const handle = INSTAGRAM.replace(/\/+$/, '').split('/').pop();
+  // The rest of the Stitched family: never this site itself.
+  const family = LABELS.filter((l) => !/memberthreads/i.test(l.url));
 
   return (
     <footer className={s.footer}>
@@ -31,8 +35,11 @@ export default function Footer() {
       )}
 
       <nav className={s.cols} aria-label="Footer">
+        <a href="/" className={s.logo} aria-label="Member Threads, home">
+          <img src="/mt-logo.svg" alt="" width={352} height={144} />
+        </a>
         <div className={s.col}>
-          <p className={s.label}>The Mitzvah Studio</p>
+          <p className={s.label}>Member Threads</p>
           <ul>
             {NAV.filter((n) => n.label !== 'Process').map((n) => (
               <li key={n.href}><a href={n.href}>{n.label}</a></li>
@@ -42,7 +49,7 @@ export default function Footer() {
         <div className={s.col}>
           <p className={s.label}>The Stitched Family</p>
           <ul>
-            {LABELS.map((l) => (
+            {family.map((l) => (
               <li key={l.url}><a href={l.url} target="_blank" rel="noopener">{l.name}<Out /></a></li>
             ))}
           </ul>
@@ -51,7 +58,11 @@ export default function Footer() {
           <p className={s.label}>Contact</p>
           <ul>
             <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-            <li><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram<Out /></a></li>
+            <li>
+              <a href={INSTAGRAM} target="_blank" rel="noopener" aria-label={`@${handle} on Instagram`}>
+                <InstagramIcon />@{handle}
+              </a>
+            </li>
           </ul>
         </div>
       </nav>
@@ -59,20 +70,25 @@ export default function Footer() {
 
       <div className={s.base}>
         <p className={s.legal}>
-          <span>© {new Date().getFullYear()} The Mitzvah Studio</span>
+          <span>© {new Date().getFullYear()} Member Threads</span>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/returns">Returns</a>
         </p>
-        <a href={INSTAGRAM} target="_blank" rel="noopener" aria-label="The Mitzvah Studio on Instagram" className={s.icon}>
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-            <rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.6" fill="none" stroke="currentColor" strokeWidth="1.4" />
-            <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" strokeWidth="1.4" />
-            <circle cx="11.6" cy="4.4" r="0.9" fill="currentColor" />
-          </svg>
-        </a>
+        <a href="https://www.gostitched.com" target="_blank" rel="noopener" className={s.credit}>A Stitched Group company</a>
       </div>
     </footer>
+  );
+}
+
+/** The Instagram glyph, set before the handle. */
+function InstagramIcon() {
+  return (
+    <svg className={s.ig} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.6" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="11.6" cy="4.4" r="0.9" fill="currentColor" />
+    </svg>
   );
 }
 

@@ -22,7 +22,10 @@ export default function StyleView({
   specs: Array<[string, string]>;
 }) {
   const { front, back } = views(product);
-  const shots = [front && { key: 'front', label: 'Front', img: front }, back && { key: 'back', label: 'Back', img: back }].filter(
+  // A drawn style (no photos yet) shows two colourways, not a front and a back: name them.
+  const drawnAs = (img: typeof front, fallback: string) =>
+    img?.url.startsWith('/api/drawn/') ? img.alt?.split(' in ').pop() || fallback : fallback;
+  const shots = [front && { key: 'front', label: drawnAs(front, 'Front'), img: front }, back && { key: 'back', label: drawnAs(back, 'Back'), img: back }].filter(
     (x): x is { key: string; label: string; img: NonNullable<typeof front> } => !!x,
   );
   const [view, setView] = useState(0);
@@ -69,7 +72,7 @@ export default function StyleView({
 
         {price && (
           <p className={s.price} data-a style={a()}>
-            From {price} a piece <span className={s.muted}>with decoration included</span>
+            From {price} a piece <span className={s.muted}>with design included</span>
           </p>
         )}
 

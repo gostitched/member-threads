@@ -6,8 +6,8 @@ import { JsonLd, faqPage } from '@/lib/schema';
 import page from '@/components/catalog/page.module.css';
 
 export const metadata: Metadata = {
-  title: 'FAQ: Mitzvah Collection Pricing, Minimums and Timing | The Mitzvah Studio',
-  description: 'Answers about custom Bar and Bat Mitzvah collections: what a collection costs, minimums, how far out to start, what’s included and how to get started.',
+  title: 'FAQ: Custom Apparel Pricing, Minimums and Timing | Member Threads',
+  description: 'Answers about custom apparel collections for clubs, companies, nonprofits and teams: what a collection costs, the 36-piece minimum, how far out to start and what’s included.',
   alternates: { canonical: '/faq' },
 };
 
@@ -24,7 +24,7 @@ export default function Page() {
             <span className="sr-only">{' '}</span>
             <span className={`mask ${page.muted}`}><span className="hero-rise" style={d(0.38)}>questions.</span></span>
           </h1>
-          <p className={page.lede}>Most collections land between $5k and $10k. Start 8 to 12 weeks out. Each piece lists its own minimum. Decoration and design are in the price.</p>
+          <p className={page.lede}>From 36 pieces per style. Start 6 to 8 weeks out. Every catalog piece shows a starting price. Customizing and design are in the price.</p>
         </header>
       </div>
       <hr className="section-rule" />

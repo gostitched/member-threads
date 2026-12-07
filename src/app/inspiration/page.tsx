@@ -6,8 +6,9 @@ import type { LookbookSet } from '@/lib/catalog/types';
 import page from '@/components/catalog/page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Get Inspired: Bar and Bat Mitzvah Collection Ideas | The Mitzvah Studio',
-  description: 'Concept sets for Bar, Bat and B’nai Mitzvah collections: hoodies, sweatpants, jerseys, baby tees and more, by theme. Yours gets designed and made from scratch.',
+  title: 'Get Inspired: Collection Ideas for Clubs, Teams and Companies | Member Threads',
+  description:
+    'Concept collections for clubs, teams, companies and causes: hoodies, quarter-zips, polos, rugbys and caps, drawn in each organization’s colors. Browse by piece.',
   alternates: { canonical: '/inspiration' },
 };
 
@@ -37,12 +38,12 @@ export default async function Page() {
         <h1 className={page.title}>
           <span className="mask"><span className="hero-rise" style={d(0.3)}>Get Inspired</span></span>
         </h1>
-        <p className={page.lede}>See something you love? Steal it, remix it or ignore it. These are ideas to build off of, not templates. We make anything from scratch, designed around the kid.</p>
+        <p className={page.lede}>Concept collections for clubs, teams, companies and causes. Take an idea, change it or start fresh: every collection is designed around your organization.</p>
       </header>
       {sets.length > 0 ? (
         <Inspiration sets={sets} />
       ) : (
-        <p className={page.empty}>New concepts are on the way. Tell us about the kid and we&rsquo;ll design something just for them.</p>
+        <p className={page.empty}>New concepts are on the way. Tell us about your organization and we&rsquo;ll design a collection around it.</p>
       )}
     </div>
   );

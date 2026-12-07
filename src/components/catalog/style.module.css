@@ -1,6 +1,6 @@
 .panels { margin-top: 8vw; }
 
-.similar { padding-top: 2vw; border-top: 1px solid rgb(21 28 70 / 0.12); }
+.similar { padding-top: 2vw; border-top: 1px solid rgb(19 51 39 / 0.12); }
 .similarHead {
   display: flex;
   align-items: baseline;

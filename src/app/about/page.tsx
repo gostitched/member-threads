@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import About, { type TitleConcept } from '@/components/about/About';
 
 export const metadata: Metadata = {
-  title: 'About | The Mitzvah Studio',
-  description: 'The Mitzvah Studio designs custom Bar, Bat and B’nai Mitzvah collections around the kid, and Stitched makes every piece from scratch. One designer per family, design included.',
+  title: 'About | Member Threads',
+  description: 'How Member Threads started, who it makes collections for, and how Stitched Group makes every piece. One designer per collection, one clear price, design included.',
   alternates: { canonical: '/about' },
 };
 
