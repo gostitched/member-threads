@@ -3,16 +3,15 @@
 import { useMemo } from 'react';
 import { hoodie, AXIS, VIEW, type HoodieGeometry } from './geometry';
 import { COLORWAYS, DARK, linerPrintOf, type Colorway, type Custom, type Look } from './data';
-import { BLOCK } from '../fonts';
 import s from './Included.module.css';
-import { MT_LOGO } from './logo';
+import { MT_LOGO, MT_MARK } from './logo';
 
 /**
  * The hoodie, drawn from its pieces and finished like cloth. Ported from the
  * Member Threads chapter (components/chapter/Hoodie.tsx there): same geometry, same
  * paint order (sleeves → body → pocket → rib → hood → liner → neck →
  * decoration). Dressed as Member Threads' own: the chest embroidery is the
- * Member Threads logo in satin, the sleeve patch is a chenille M, and the
+ * Member Threads logo in satin, the sleeve patch is the chenille MT monogram, and the
  * colourways are Member Threads' palette.
  *
  * `look` is what the visitor has built; `focus` is the detail being pointed at,
@@ -20,8 +19,8 @@ import { MT_LOGO } from './logo';
  */
 
 
-/** The sleeve patch's chenille letter (the chest carries the full logo). */
-const CLUB = { initial: 'M' };
+/** The sleeve patch's monogram scale: about 90 units wide inside the patch's ring. */
+const PATCH_MARK = 0.38;
 /** The chest logo's scale from its own units: about 270 units wide on the chest. */
 const CHEST = 0.77;
 
@@ -36,8 +35,8 @@ const LINER_SHAPE = '/garments/signature-hoodie-liner-mask.png';
 const LINER_BOX = { x: 660, y: 200, width: 640, height: 380 };
 /** The chest logo's centre. */
 const LOGO = { x: 1205, y: 818 };
-const PATCH = { r: 80 };
-const PATCH_AT = (g: HoodieGeometry) => `translate(${g.marks.sleeveL[0] + 16} ${g.marks.sleeveL[1] - 40}) rotate(-12)`;
+const PATCH = { r: 66 };
+const PATCH_AT = (g: HoodieGeometry) => `translate(${g.marks.sleeveL[0] + 100} ${g.marks.sleeveL[1] - 40}) rotate(-12)`;
 const CUT = { w: 0, l: 0, band: 100 };
 /** A five-point star centred on 0,0, for the liner's star print. */
 const star = (r: number) =>
@@ -55,7 +54,7 @@ export function describe(look: Look) {
     look.liner && `a contrast ${linerPrintOf(look.linerPrint).desc} hood liner`,
     look.rib && 'contrast 2×2 rib',
     look.embroidery && 'the Member Threads logo embroidered in satin on the left chest',
-    look.patch && 'a chenille M patch on the sleeve',
+    look.patch && 'a chenille Member Threads monogram patch on the sleeve',
     look.construction && 'contrast topstitching',
   ].filter(Boolean);
   const body = look.colorSet ? `${c.name.toLowerCase()} heavyweight fleece` : 'undyed heavyweight fleece';
@@ -144,12 +143,15 @@ export default function Hoodie({ look, focus = null, uid }: { look: Look; focus?
         </g>
       )}
       {look.patch && (
-        <g clipPath={url('sleeveL')}>
+        <g>
           <g className={s.add}>
             <g transform={PATCH_AT(g)} filter={url('raised')}>
               <circle r={PATCH.r} fill={c.accent} />
               <circle r={PATCH.r - 11} fill="none" stroke={c.edge} strokeWidth="3" strokeDasharray="8 6" />
-              <text y="34" fontSize="96" textAnchor="middle" fill={c.edge} stroke={c.edge} strokeWidth="2" style={BLOCK}>{CLUB.initial}</text>
+              {/* The Member Threads monogram, in chenille: scaled to sit inside the stitched ring. */}
+              <g transform={`scale(${PATCH_MARK}) translate(${-MT_MARK.w / 2} ${-MT_MARK.h / 2})`}>
+                {MT_MARK.paths.map((d, i) => <path key={i} d={d} fill={c.edge} />)}
+              </g>
             </g>
           </g>
         </g>

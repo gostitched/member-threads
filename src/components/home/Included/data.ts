@@ -36,7 +36,7 @@ export const CALLOUTS: Callout[] = [
   { id: 'liner', word: 'Hood liner', add: 'Contrast jersey inside', line: 'Contrast hood liner', pin: [1100, 300] },
   { id: 'embroidery', word: 'Embroidery', add: 'Your logo, left chest', line: 'Satin-stitch chest logo', pin: [1205, 690] },
   { id: 'color', word: 'Color', add: 'Dyed in your colors', line: 'Custom color, {color}', pin: [700, 930] },
-  { id: 'patch', word: 'Chenille', add: 'Club letter, sleeve', line: 'Chenille letter patch', pin: [455, 1200] },
+  { id: 'patch', word: 'Chenille', add: 'Your mark, sleeve', line: 'Chenille logo patch', pin: [455, 1200] },
   { id: 'construction', word: 'Construction', add: 'Contrast topstitching', line: 'Contrast topstitch', pin: [1262, 1330] },
   { id: 'rib', word: 'Rib', add: 'Contrast 2×2 heavy rib', line: '2×2 heavy rib', pin: [300, 1690] },
 ];
