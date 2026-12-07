@@ -3,6 +3,7 @@
 .card {
   --tint: #EAE8E3;
   position: relative;
+  z-index: 10000; /* above the page grain (z 9999): no static on the card */
   opacity: 0;
   transform: translateY(2rem);
   /* PrimeAsia's tile entrance: 0.75s, 25ms apart by index. */
@@ -115,4 +116,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card { opacity: 1; transform: none; }
+}
+
+/* Phones: a 44px tap around the + without changing its size. */
+@media (width <= 640px) {
+  .add::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
 }

@@ -13,6 +13,16 @@ import styles from './About.module.css';
 /** Title concepts: a = inside the story column, b = over the row, left edge, c = centred over a rule. */
 export type TitleConcept = 'a' | 'b' | 'c';
 
+/** The story with its named companies linked out (S.links). */
+function linked(text: string) {
+  const names = Object.keys(S.links);
+  if (!names.length) return text;
+  const parts = text.split(new RegExp(`(${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`));
+  return parts.map((part, i) =>
+    S.links[part] ? <a key={i} href={S.links[part]} target="_blank" rel="noopener noreferrer">{part}</a> : part,
+  );
+}
+
 export default function About({ v = 'a' }: { v?: TitleConcept }) {
   return (
     <article className={styles.page} aria-labelledby="about-title">
@@ -34,7 +44,7 @@ export default function About({ v = 'a' }: { v?: TitleConcept }) {
             </figcaption>
           </figure>
           {S.more.map((m, i) => (
-            <figure key={m.src} className={`${styles.card} ${styles.more}`} style={{ ['--d' as string]: `${0.3 + i * 0.12}s` }}>
+            <figure key={m.src} className={`${styles.card} ${styles.more}${i === S.more.length - 1 ? ` ${styles.phoneOnly}` : ''}`} style={{ ['--d' as string]: `${0.3 + i * 0.12}s` }}>
               <img className={styles.photo} src={m.src} alt={m.alt} width={800} height={1000} loading="lazy" style={{ objectPosition: m.position }} />
               <figcaption className={styles.sign}>
                 <span>{m.sign.name}</span>
@@ -52,7 +62,7 @@ export default function About({ v = 'a' }: { v?: TitleConcept }) {
           )}
           {S.story.map((p, i) => (
             <p key={i} className={[i === S.lead ? styles.lead : '', i < 2 ? styles.in : ''].join(' ').trim() || undefined}
-              style={i < 2 ? { ['--d' as string]: `${0.2 + i * 0.08}s` } : undefined}>{p}</p>
+              style={i < 2 ? { ['--d' as string]: `${0.2 + i * 0.08}s` } : undefined}>{linked(p)}</p>
           ))}
         </div>
 
@@ -75,6 +85,16 @@ export default function About({ v = 'a' }: { v?: TitleConcept }) {
               ))}
             </ul>
           </section>
+          {/* The last working photo sits under the facts on desktop, so the photos spread across the page. */}
+          {S.more.slice(-1).map((m) => (
+            <figure key={m.src} className={`${styles.card} ${styles.more} ${styles.right}`} style={{ ['--d' as string]: '0.5s' }}>
+              <img className={styles.photo} src={m.src} alt={m.alt} width={800} height={1000} loading="lazy" style={{ objectPosition: m.position }} />
+              <figcaption className={styles.sign}>
+                <span>{m.sign.name}</span>
+                <span>{m.sign.role}</span>
+              </figcaption>
+            </figure>
+          ))}
         </aside>
       </div>
     </article>

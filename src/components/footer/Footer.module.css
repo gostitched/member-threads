@@ -1,0 +1,55 @@
+/* After Aside's footer, toned to the site: a slim paper band, link columns on a
+   five-column grid with grey caption labels, a hairline above the copyright row. */
+.footer {
+  padding: 4vw var(--margin) 2.2vw;
+}
+
+/* The band: a shade darker than the page; the closing line left, the button right. */
+.card {
+  display: flex; align-items: center; justify-content: space-between; gap: 4vw;
+  padding: 2.6vw 2.8vw; border-radius: 0.6vw;
+  background: rgb(17 17 17 / 0.045);
+}
+.line {
+  text-wrap: balance;
+  font-size: var(--t-medium); font-weight: 400; letter-spacing: -0.04em; line-height: 1.08;
+}
+.line span { display: block; }
+
+.cols {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gutter);
+  padding: 3.6vw 0 4.4vw;
+}
+.label { font-size: var(--t-xs); letter-spacing: -0.01em; color: var(--ink-50); margin-bottom: 1.1vw; }
+.col ul { list-style: none; display: grid; gap: 0.55vw; }
+.col a {
+  display: inline-flex; align-items: center; gap: 0.3em;
+  font-size: var(--t-xs); letter-spacing: -0.01em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 0.06em no-repeat;
+  transition: background-size 0.45s var(--e-out);
+}
+.col a:hover { background-size: 100% 0.06em; }
+.out { width: 0.62em; height: 0.62em; flex: none; }
+
+.base {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 1.6vw; border-top: 1px solid rgb(17 17 17 / 0.14);
+  font-size: var(--t-xs); letter-spacing: -0.01em; color: var(--ink-50);
+}
+.legal { display: flex; flex-wrap: wrap; gap: 0 1.4vw; }
+.legal a { transition: color 0.3s var(--e-out); }
+.legal a:hover { color: var(--ink); }
+.icon { display: grid; place-items: center; color: var(--ink-50); transition: color 0.3s var(--e-out); }
+.icon:hover { color: var(--ink); }
+.icon svg { width: 1.15vw; height: 1.15vw; }
+
+@media (width <= 640px) {
+  .footer { padding: 10vw var(--margin) calc(6vw + env(safe-area-inset-bottom)); }
+  .card { flex-direction: column; align-items: flex-start; gap: 6vw; padding: 7vw 6vw; border-radius: 2.4vw; }
+  .cols { grid-template-columns: 1fr 1fr; row-gap: 9vw; padding: 11vw 0 12vw; }
+  .label { margin-bottom: 3.5vw; }
+  .col ul { gap: 2.4vw; }
+  .base { padding-top: 5vw; }
+  .legal { gap: 1.5vw 4vw; }
+  .icon svg { width: 4.6vw; height: 4.6vw; }
+}

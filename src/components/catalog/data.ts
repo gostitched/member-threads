@@ -3,7 +3,7 @@
  * under, and the few readings a card or style page needs. Pure, safe on both sides.
  */
 import type { CatalogProduct } from '@/lib/catalog/types';
-import { entryPrice, formatMoney, leadTimeLabel } from '@/lib/catalog/util';
+import { entryPrice, formatMoney, includedDecoration, leadTimeLabel } from '@/lib/catalog/util';
 
 /** The live site's grouping (CollectionBuilder.tsx GROUPS), reused as is. */
 export const GROUPS: { label: string; cats: string[] }[] = [
@@ -62,8 +62,8 @@ export function specRows(p: CatalogProduct, minimum: number | null): Array<[stri
     ['Weight', p.gsm ? `${p.gsm} gsm, ${ozPerSqYd(p.gsm)} oz/yd²` : null],
     ['Fit', p.fit],
     ['Minimum', minimum ? `${minimum} pieces` : null],
-    ['Lead time', leadTimeLabel(p)],
-    ['Decoration', p.decorationMethods.length ? decorationLabel(p.decorationMethods) : null],
+    ['Delivery time', leadTimeLabel(p) && `~${leadTimeLabel(p)}`],
+    ['Decoration', includedDecoration(p.decorationMethods).length ? decorationLabel(includedDecoration(p.decorationMethods)) : null],
     ['Made in', p.countryOfOrigin],
     ['Care', p.careInstructions],
   ];
@@ -83,7 +83,7 @@ export const quoteHref = (slugs: string[]) => `/order?items=${encodeURIComponent
 /** The homepage's four: featured styles first, then a hoodie, a tee, a jersey and sweats, then one per group. */
 export function homePicks(products: CatalogProduct[]): CatalogProduct[] {
   const out = products.filter((p) => p.isFeatured && p.images.length > 0);
-  for (const slug of ['heavyweight-hoodie', 'leo-t-shirt', 'eddie-football-jersey', 'levi-sweatpants']) {
+  for (const slug of ['signature-hoodie', 'heavyweight-hoodie', 'leo-t-shirt', 'eddie-football-jersey', 'levi-sweatpants']) {
     const p = products.find((x) => x.slug === slug);
     if (p && !out.includes(p)) out.push(p);
   }

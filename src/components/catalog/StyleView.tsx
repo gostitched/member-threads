@@ -4,32 +4,28 @@ import { useState, type CSSProperties } from 'react';
 import type { CatalogProduct } from '@/lib/catalog/types';
 import { quoteHref, views } from './data';
 import { useCollection } from './useCollection';
-import { useWipe } from './Wipe';
 import s from './StyleView.module.css';
 
 /**
  * The top of a style page, after PrimeAsia's leather detail: the object large on the
  * left, and on the right a back link over a hairline, the name, a subtitle, the copy,
  * the view thumbnails (here front and back, where the reference has colourways) and a
- * spec table. Assembles in sequence as the wipe opens.
+ * spec table.
  */
 export default function StyleView({
   product,
   price,
   specs,
-  total,
 }: {
   product: CatalogProduct;
   price: string | null;
   specs: Array<[string, string]>;
-  total: number;
 }) {
   const { front, back } = views(product);
   const shots = [front && { key: 'front', label: 'Front', img: front }, back && { key: 'back', label: 'Back', img: back }].filter(
     (x): x is { key: string; label: string; img: NonNullable<typeof front> } => !!x,
   );
   const [view, setView] = useState(0);
-  const { onLinkClick } = useWipe();
   const { picked, toggle } = useCollection();
   const inCollection = picked.includes(product.slug);
   const paragraphs = (product.description ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
@@ -46,7 +42,9 @@ export default function StyleView({
             <img
               key={v.key}
               src={v.img.url}
-              alt={i === view ? `${product.name}, ${v.label.toLowerCase()}` : ''}
+              alt={i === view ? v.img.alt || `${v.label} of the ${product.name}` : ''}
+              width={1600}
+              height={1600}
               aria-hidden={i !== view}
               className={s.shot}
               data-on={i === view || undefined}
@@ -58,9 +56,9 @@ export default function StyleView({
       </div>
 
       <div className={s.info}>
-        <a href="/catalog" className={s.back} onClick={(e) => onLinkClick(e, '/catalog')} data-a style={a()}>
+        <a href="/catalog" className={s.back} data-a style={a()}>
           <svg viewBox="0 0 12 12" aria-hidden><path d="M11 6H1.5M5.5 2 1.5 6l4 4" /></svg>
-          All {total} styles
+          All Styles
         </a>
         <span className={s.rule} data-a style={a()} />
 
@@ -107,7 +105,7 @@ export default function StyleView({
         )}
 
         <div className={s.actions} data-a style={a()}>
-          <a href={quoteHref([product.slug])} className={s.quote}>Get a quote for this style</a>
+          <a href={quoteHref([product.slug])} className={s.quote}>Start Order</a>
           <button type="button" className={s.collect} aria-pressed={inCollection} onClick={() => toggle(product.slug)}>
             {inCollection ? 'In your collection' : 'Add to collection'}
           </button>

@@ -1,54 +1,43 @@
-/* Order page. SOHub's contact layout (sohub.digital/contact): a big left-set
-   headline, then one large rounded panel a shade darker than the ground, with
-   a centred prompt, pill controls and back / continue pills pinned to the
-   panel's lower corners. Sizes are the site's tokens; colours are Stitched's. */
+/* Order page: a sticky column (headline, picks, what happens next) beside the
+   intake form, which sits in a rounded panel a shade darker than the ground.
+   Sizes are the site's tokens; colours are Stitched's. */
 
 .page {
-  /* The header is fixed: start the content under it. Nothing here may create a
-     stacking context, so the panel (z 10000) can rise above the grain (z 9999). */
-  padding: 7vw var(--margin) 6vw;
+  /* The header is fixed: start the content under it. */
+  padding: 7.1vw var(--margin) 6vw;
 }
 
-.title {
-  font-size: var(--t-h2);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+.titleSmall {
+  font-size: var(--t-medium);
+  line-height: 1;
+  letter-spacing: -0.04em;
   font-weight: 500;
   text-wrap: balance;
 }
-.title :global(.mask) { display: block; }
+.titleSmall :global(.mask) { display: block; }
+
+.lede {
+  max-width: 26em;
+  font-size: var(--t-body);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink-50);
+  text-wrap: pretty;
+}
 
 /* ── Panel ─────────────────────────────────────────────── */
 .panel {
   position: relative;
-  z-index: 10000;
   margin-top: 3.6vw;
-  /* SOHub's panel fills the rest of the first screen: the window height less
-     the header offset, the two-line headline, the gap above and a margin below. */
-  min-height: max(30vw, calc(100svh - 19.4vw - var(--margin)));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Bottom padding keeps the content clear of the corner pills. */
-  padding: 5vw 4vw 7.5vw;
   border-radius: 1.6vw;
   background: #E7E5DF;
   animation: panelIn 0.8s var(--e-out) 0.3s both;
 }
 @keyframes panelIn { from { opacity: 0; transform: translateY(2vw); } to { opacity: 1; transform: none; } }
 
-.step {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: stepIn 0.3s ease-out both;
-}
-@keyframes stepIn { from { opacity: 0; } to { opacity: 1; } }
-
-/* Prompt: text inside the panel sits 1px under the same size outside it. */
+/* The confirmation's line: text inside the panel sits 1px under the same size outside it. */
 .prompt {
-  max-width: 38vw;
+  max-width: 34vw;
   font-size: calc(var(--t-medium) - 1px);
   line-height: 1.05;
   letter-spacing: -0.04em;
@@ -56,105 +45,90 @@
   text-align: center;
   text-wrap: balance;
 }
-.prompt:focus { outline: none; }
-.word { display: inline-block; }
 
-.body {
-  width: 100%;
-  margin-top: 3.2vw;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+/* Sticky column + panel */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 4vw;
+  align-items: start;
 }
+.side { position: sticky; top: 7.1vw; }
+.sideInner, .after { display: flex; flex-direction: column; gap: 2.4vw; }
+.panelSplit { margin-top: 0; padding: 2.4vw 3vw 3vw; }
+.panelSplit .formSlot { width: 100%; }
 
-/* Step entrance (SOHub's sv()): words rise 4rem, the prompt starts pulled
-   down 10rem over the hidden body, the body rises 3rem. GSAP takes each to rest;
-   without scripts or with reduced motion nothing is ever hidden. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .step .word { opacity: 0; transform: translateY(4rem); }
-  .step .prompt { margin-bottom: -10rem; }
-  .step .body { opacity: 0; transform: translateY(3rem); }
+/* ── Picks ─────────────────────────────────────────────── */
+.pickLabel {
+  font-size: var(--t-xs);
+  letter-spacing: -0.01em;
+  color: var(--ink-50);
 }
-
-/* ── Choice pills ──────────────────────────────────────── */
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.8vw;
-}
-.pill {
-  padding: 0.78em 1.8em;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: calc(var(--t-small) - 1px);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  user-select: none;
-  transition: transform 0.3s cubic-bezier(0.22, 0.68, 0, 1.5), background-color 0.3s var(--e-out);
-}
-.pill:hover, .pill:focus-visible { transform: scale(1.1); }
-.pill:active { background: var(--blue); }
-
-/* ── Corner pill (Go back) ─────────────────────────────── */
-.navLeft {
-  position: absolute;
-  left: 1.875vw;
-  bottom: 1.875vw;
-  z-index: 1;
-  animation: stepIn 0.3s ease-out both;
-}
-.navBtn {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.25em;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: calc(var(--t-body) - 1px);
-  line-height: 1;
-  user-select: none;
-  will-change: transform;
-  transition: transform 0.5s cubic-bezier(0.22, 0.68, 0, 1);
-}
-.navBtn:hover, .navBtn:focus-visible { transform: scale(1.1); }
-.navCircle {
-  position: relative;
-  overflow: hidden;
+.count { margin-left: 0.4em; color: var(--ink); }
+.thumb {
+  flex: none;
   display: grid;
   place-items: center;
-  width: 2.4em;
-  height: 2.4em;
-  border-radius: 50%;
-  background: #000;
+  width: 4.6vw;
+  height: 4.6vw;
+  border-radius: 0.4vw;
+  background: #E7E5DF;
+  overflow: hidden;
 }
-.navLabel { padding: 0 1.6em 0 1.25em; }
-.icon {
-  display: block;
-  width: 33%;
-  will-change: transform;
-  transition: translate 0.5s cubic-bezier(0.22, 0.68, 0, 1.5);
+.thumb img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+
+.pickList, .pickList ul { width: 100%; }
+.pickList ul { list-style: none; margin: 0.8vw 0 1vw; border-top: 1px solid rgb(17 17 17 / 0.12); }
+.pickItem {
+  display: flex;
+  align-items: center;
+  gap: 0.9vw;
+  padding: 0.6vw 0;
+  border-bottom: 1px solid rgb(17 17 17 / 0.12);
+  font-size: var(--t-body);
+  letter-spacing: -0.02em;
 }
-.icon svg { display: block; width: 100%; height: auto; }
-/* Two copies of the arrow: on hover the first leaves left, the second arrives from the right. */
-.iconHover { position: absolute; translate: 250% 0; }
-@media (hover: hover) {
-  .navBtn:hover .iconNormal { translate: -250% 0; }
-  .navBtn:hover .iconHover { translate: 0 0; }
+
+/* ── What happens next ─────────────────────────────────── */
+.stepsTitle {
+  font-size: var(--t-xs);
+  letter-spacing: -0.01em;
+  color: var(--ink-50);
+  font-weight: 400;
 }
-.navBtn:focus-visible .iconNormal { translate: -250% 0; }
-.navBtn:focus-visible .iconHover { translate: 0 0; }
+.stepsList ol { list-style: none; }
+.stepItem { display: grid; }
+.stepNum { font-size: var(--t-xs); color: var(--blue); letter-spacing: -0.01em; }
+.stepName { font-size: var(--t-body); letter-spacing: -0.02em; }
+.stepLine { font-size: calc(var(--t-body) - 1px); line-height: 1.35; letter-spacing: -0.02em; color: var(--ink-50); }
+
+.stepsList ol { margin-top: 0.8vw; border-top: 1px solid rgb(17 17 17 / 0.12); }
+.stepsList .stepItem {
+  grid-template-columns: 2.6vw minmax(0, 1fr);
+  column-gap: 0.4vw;
+  row-gap: 0.3vw;
+  padding: 1vw 0;
+  border-bottom: 1px solid rgb(17 17 17 / 0.12);
+}
+.stepsList .stepNum { grid-row: span 2; padding-top: 0.15em; }
+
+.email { font-size: var(--t-body); letter-spacing: -0.02em; color: var(--ink-50); }
+
+.textLink {
+  font-size: inherit;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.textLink:hover { color: var(--blue); }
+.pickList .textLink { font-size: var(--t-xs); }
 
 /* ── The framed intake form ────────────────────────────── */
-.frameWrap {
-  position: relative;
-  width: min(100%, 50vw);
-}
+.formSlot { position: relative; }
+.frameWrap { position: relative; width: 100%; }
 .frame {
-  position: relative;
-  z-index: 10000;
   display: block;
   width: 100%;
   border: 0;
@@ -163,11 +137,10 @@
   transition: opacity 0.45s var(--e-out), visibility 0s;
 }
 /* Hidden until the form reports its height, so a refused or slow frame never
-   shows the browser's error page. */
-/* Out of the layout too, so the panel only grows once the form is really there. */
+   shows the browser's error page; out of the layout until then too. */
 .frame[data-ready='false'] { position: absolute; inset: 0 0 auto; opacity: 0; visibility: hidden; }
 .loading {
-  padding-top: 1.6vw;
+  padding: 2vw 0;
   text-align: center;
   font-size: calc(var(--t-body) - 1px);
   color: var(--ink-50);
@@ -178,6 +151,7 @@
   flex-direction: column;
   align-items: center;
   gap: 1.6vw;
+  padding: 3vw 0;
   text-align: center;
 }
 .fallbackLine {
@@ -187,15 +161,22 @@
   color: var(--ink-50);
   text-wrap: balance;
 }
-.fallback .fallbackBtn { font-size: calc(var(--t-small) - 2px); }
+.fallbackBtn { font-size: calc(var(--t-small) - 2px); }
 
 /* ── Sent ──────────────────────────────────────────────── */
+.sent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2vw;
+  padding: 4vw 0;
+  text-align: center;
+}
 .check {
   display: grid;
   place-items: center;
   width: 2.6vw;
   height: 2.6vw;
-  margin-bottom: 1.6vw;
   border-radius: 50%;
   background: var(--blue);
   color: #fff;
@@ -206,7 +187,6 @@
   line-height: 1.2;
   letter-spacing: -0.03em;
   color: var(--ink-50);
-  text-align: center;
   text-wrap: balance;
 }
 .call {
@@ -214,7 +194,6 @@
   flex-direction: column;
   align-items: center;
   gap: 0.4vw;
-  text-align: center;
   font-size: calc(var(--t-small) - 1px);
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -228,39 +207,38 @@
   gap: 1.6vw;
   margin-top: 1.6vw;
 }
-.callActions .fallbackBtn { font-size: calc(var(--t-small) - 2px); }
-.textLink {
-  font-size: calc(var(--t-small) - 2px);
-  letter-spacing: -0.03em;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-.textLink:hover { color: var(--blue); }
+.callActions .textLink { font-size: calc(var(--t-small) - 2px); }
 
 /* ── Phone ─────────────────────────────────────────────── */
 @media (width <= 640px) {
   .page { padding: calc(24vw + env(safe-area-inset-top)) var(--margin) 12vw; }
-  .panel {
-    margin-top: 7vw;
-    min-height: max(120vw, calc(100svh - 60vw - var(--margin)));
-    padding: 12vw 4vw 24vw;
-    border-radius: 4vw;
-  }
+  /* The headline at the size every other page's title takes on a phone. */
+  .titleSmall { font-size: var(--t-h2); line-height: 0.95; letter-spacing: -0.045em; }
+  .panel { margin-top: 7vw; border-radius: 4vw; }
   .prompt { max-width: none; padding-inline: 2vw; }
-  .body { margin-top: 8vw; }
-  .pills { flex-direction: column; align-items: center; gap: 2.5vw; }
-  .navLeft { left: 4vw; bottom: 4vw; }
-  .navBtn:hover, .navBtn:focus-visible { transform: scale(1.05); }
-  .frameWrap { width: 100%; }
+
+  /* On a phone: headline and picks, then the form, then what happens next. */
+  .split { display: flex; flex-direction: column; align-items: stretch; gap: 6vw; }
+  .side, .sideInner { display: contents; }
+  .after { order: 3; gap: 6vw; margin-top: 4vw; }
+  .panelSplit { order: 2; margin-top: 2vw; padding: 5vw 4vw 6vw; }
+
+  .thumb { width: 16vw; height: 16vw; border-radius: 1.6vw; }
+  .pickList ul { margin: 2.4vw 0 3vw; }
+  .pickItem { gap: 3vw; padding: 2vw 0; }
+
+  .stepsList ol { margin-top: 2.4vw; }
+  .stepsList .stepItem { grid-template-columns: 9vw minmax(0, 1fr); padding: 3.4vw 0; row-gap: 1vw; }
+
   .frame { border-radius: 3vw; }
-  .loading { padding-top: 6vw; }
-  .fallback { gap: 6vw; }
-  .check { width: 10vw; height: 10vw; margin-bottom: 5vw; }
+  .loading { padding: 6vw 0; }
+  .fallback { gap: 6vw; padding: 8vw 0; }
+  .sent { gap: 4vw; padding: 10vw 0; }
+  .check { width: 10vw; height: 10vw; }
   .call { gap: 1.5vw; }
   .callActions { gap: 5vw; margin-top: 5vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel, .step, .navLeft { animation: none; }
-  .pill:hover, .pill:focus-visible, .navBtn:hover, .navBtn:focus-visible { transform: none; }
+  .panel { animation: none; }
 }

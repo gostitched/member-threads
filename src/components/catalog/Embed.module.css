@@ -1,7 +1,7 @@
 /* Sits in the homepage's section family: Process's padding and centred two-tone h2. */
 .section {
   position: relative;
-  padding: 4vw var(--margin) 8vw;
+  padding: 4vw var(--margin);
   background: var(--paper);
   scroll-margin-top: 4vw;
 }
@@ -42,7 +42,7 @@
 .all:hover { background: color-mix(in srgb, var(--blue), #000 14%); }
 
 @media (width <= 640px) {
-  .section { padding-block: 12vw 18vw; }
+  .section { padding-block: 12vw; }
   .row { grid-template-columns: 1fr 1fr; gap: 2vw; margin-top: 10vw; }
   .foot { margin-top: 8vw; }
   .all { --size: 11vw; font-size: calc(var(--t-body) - 1px); }

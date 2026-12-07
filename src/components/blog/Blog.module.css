@@ -1,0 +1,84 @@
+/* The blog, in the site's own terms: paper, the shared type scale, hairline rows.
+   Index: a heading and lede, then posts as rows (date | title + summary | arrow).
+   Post: a sticky rail (title, date, contents) beside a reading column. */
+
+.page { padding: 7.1vw var(--margin) 4vw; }
+.head {
+  display: grid; grid-template-columns: 17vw 1fr; column-gap: 2.8vw; align-items: end;
+  padding-bottom: 3.2vw;
+}
+.title { grid-column: 2; font-size: var(--t-h2); font-weight: 500; letter-spacing: -0.045em; line-height: 0.95; }
+.lede { grid-column: 2; margin-top: 1.4vw; max-width: 34vw; color: var(--ink-50); text-wrap: balance; }
+
+.list { list-style: none; border-top: 1px solid rgb(17 17 17 / 0.14); }
+.list li { border-bottom: 1px solid rgb(17 17 17 / 0.14); }
+.item {
+  display: grid; grid-template-columns: 17vw 1fr auto; column-gap: 2.8vw; align-items: start;
+  padding: 2vw 0 2.2vw;
+}
+.date { font-size: var(--t-xs); letter-spacing: -0.01em; color: var(--ink-50); padding-top: 0.55vw; }
+.itemText { display: grid; gap: 0.6vw; max-width: 46vw; }
+.itemTitle {
+  font-size: var(--t-medium); font-weight: 400; letter-spacing: -0.04em; line-height: 1.08; text-wrap: balance;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 0.05em no-repeat;
+  transition: background-size 0.5s var(--e-out);
+  justify-self: start;
+}
+.itemDesc { color: var(--ink-50); text-wrap: pretty; }
+.arrow { width: 1.3vw; height: 1.3vw; margin-top: 0.8vw; transition: transform 0.45s var(--e-out); }
+.item:hover .itemTitle, .item:focus-visible .itemTitle { background-size: 100% 0.05em; }
+.item:hover .arrow, .item:focus-visible .arrow { transform: translateX(0.4vw); }
+
+/* ── Shared post pieces ── */
+.back { font-size: var(--t-xs); color: var(--ink-50); letter-spacing: -0.01em; }
+.back::before { content: '← '; }
+.back:hover { color: var(--ink); }
+.meta { margin-top: 1.4vw; font-size: var(--t-xs); letter-spacing: -0.01em; color: var(--ink-50); }
+.body h2 { margin-top: 2.6vw; font-size: var(--t-small); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; text-wrap: balance; }
+.body p { margin-top: 1vw; line-height: 1.45; }
+.body ul { list-style: none; margin-top: 1vw; border-top: 1px solid rgb(17 17 17 / 0.14); }
+.body li { padding: 0.7vw 0; border-bottom: 1px solid rgb(17 17 17 / 0.14); }
+.note { margin-top: 2.6vw; color: var(--ink-50); }
+.note a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.15em; }
+
+/* The post: a sticky left column (back, title, date, contents) beside the reading column. */
+.rail {
+  display: grid; grid-template-columns: 24vw 34vw; column-gap: 6vw; justify-content: center; align-items: start;
+  padding: 7.1vw var(--margin) 3vw;
+}
+.railSide { position: sticky; top: 7vw; }
+.railTitle { margin-top: 1.4vw; font-size: var(--t-medium); font-weight: 500; letter-spacing: -0.04em; line-height: 1.08; text-wrap: balance; }
+.toc { margin-top: 2.6vw; padding-top: 1.2vw; border-top: 1px solid rgb(17 17 17 / 0.14); }
+.toc p { font-size: var(--t-xs); color: var(--ink-50); letter-spacing: -0.01em; }
+.toc ol { list-style: none; margin-top: 0.8vw; display: grid; gap: 0.45vw; }
+.toc a { font-size: var(--t-xs); letter-spacing: -0.01em; color: var(--ink-50); transition: color 0.3s var(--e-out); }
+.toc a:hover { color: var(--ink); }
+.railLede { font-size: var(--t-small); letter-spacing: -0.03em; line-height: 1.25; text-wrap: pretty; padding-bottom: 2vw; border-bottom: 1px solid rgb(17 17 17 / 0.14); }
+
+
+.more { padding: 3vw var(--margin) 0; }
+.moreTitle { font-size: var(--t-xs); font-weight: 400; letter-spacing: -0.01em; color: var(--ink-50); padding-bottom: 1.2vw; }
+
+@media (width <= 640px) {
+  .page { padding: calc(26vw + env(safe-area-inset-top)) var(--margin) 8vw; }
+  .head { display: block; padding-bottom: 8vw; }
+  .lede { margin-top: 4vw; max-width: none; }
+  .item { grid-template-columns: 1fr auto; row-gap: 2.5vw; padding: 6vw 0 6.5vw; }
+  .date { grid-column: 1 / -1; padding-top: 0; }
+  .itemText { gap: 2vw; max-width: none; }
+  .arrow { width: 4.6vw; height: 4.6vw; margin-top: 1.6vw; }
+  .meta { margin-top: 4vw; }
+  .body h2 { margin-top: 8vw; }
+  .body p, .body ul { margin-top: 3vw; }
+  .body li { padding: 2.4vw 0; }
+  .note { margin-top: 8vw; }
+  .rail { display: block; padding: calc(26vw + env(safe-area-inset-top)) var(--margin) 8vw; }
+  .railSide { position: static; }
+  .railTitle { margin-top: 5vw; font-size: var(--t-h2); letter-spacing: -0.045em; line-height: 0.98; }
+  .toc { margin-top: 7vw; padding-top: 4vw; }
+  .toc ol { margin-top: 3vw; gap: 2vw; }
+  .railBody { margin-top: 8vw; }
+  .railLede { padding-bottom: 6vw; }
+  .more { padding: 8vw var(--margin) 0; }
+  .moreTitle { padding-bottom: 4vw; }
+}

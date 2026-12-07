@@ -6,7 +6,7 @@
  */
 
 .page {
-  padding: calc(7vw + 4vw) var(--margin) 12vw;
+  padding: 7.1vw var(--margin) 4vw; /* the footer closes the page */
 }
 
 
@@ -82,11 +82,15 @@
     0 2.4vw 4vw -1.6vw rgb(0 0 0 / 0.14);
 }
 
-/* Further cards down the photo column: same card, a step below, set down a beat later. */
+/* Further cards down the photo column: same card, well below, set down a beat later. */
 .more {
-  margin-top: 2.4vw;
+  margin-top: 7vw;
   animation-delay: var(--d, 0.3s);
 }
+/* One working photo sits in the right column, under the facts, on desktop only;
+   on a phone it stays with the others. */
+.right { position: relative; z-index: 10000; margin-top: 3vw; }
+.phoneOnly { display: none; }
 
 .photo {
   display: block;
@@ -117,6 +121,15 @@
   text-wrap: pretty;
 }
 .story p + p { margin-top: 1em; }
+.story a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+  transition: color 0.35s var(--e-out);
+}
+.story a:hover,
+.story a:focus-visible { color: var(--blue); }
 
 /* "Stitched was created to change that." set apart, one step up. */
 .story .lead {
@@ -172,14 +185,19 @@
 .rise > * { display: block; }
 
 @media (width <= 640px) {
-  .page { padding: calc(26vw + env(safe-area-inset-top)) var(--margin) 24vw; }
+  .page { padding: calc(26vw + env(safe-area-inset-top)) var(--margin) 8vw; }
   .row {
     display: flex;
     flex-direction: column;
     gap: 10vw;
   }
-  .side { width: 60vw; align-self: center; }
-  .more { margin-top: 6vw; }
+  /* Portrait on its own, then the two working photos side by side, so the story isn't pushed far down. */
+  .side { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; }
+  .side > .card:first-child { grid-column: 1 / -1; width: 60vw; justify-self: center; }
+  .more { margin-top: 0; }
+  .more .sign span:last-child { display: none; }
+  .phoneOnly { display: block; }
+  .right { display: none; }
   .headB, .headC { display: block; width: auto; margin-bottom: 8vw; }
   .titleB { font-size: 12.5vw; }
   .titleC { padding-bottom: 0; }

@@ -1,27 +1,27 @@
 'use client';
 
-import { useEffect, useRef, useState, type RefObject } from 'react';
-import gsap from 'gsap';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import Button from '@/components/Button';
 import OrderButton from '@/components/order-button/OrderButton';
-import { APP_URL, REQUEST_FORM_URL } from '@/lib/content';
+import { useCollection } from '@/components/catalog/useCollection';
+import { APP_URL, EMAIL, REQUEST_FORM_URL } from '@/lib/content';
 import s from './Order.module.css';
 
 /**
- * The order panel. SOHub's stepped contact panel, holding the real intake form.
+ * The order page: the dashboard's intake form, opened straight away, with the
+ * styles the visitor picked already added to it.
  *
- * Step 1 is a prompt with three pills. They are navigation only: each one opens
- * the form and records nothing, because the form itself is where the order is
- * described. Step 2 frames the dashboard's intake form (embed contract v1, the
- * same document gostitched.com frames), so submissions land straight in the
- * order pipeline. Step 3 is the confirmation the form reports on success.
+ * Picks come from `?items=` (the catalog's "Get a quote", a style page's
+ * "Start Order") and from the session collection (the header's "Start Order"
+ * after adding styles), merged and de-duplicated. They are read once, when the
+ * form loads: the frame's address carries them, so changing it later would
+ * throw away what the visitor has typed.
  *
- * Motion is SOHub's: steps crossfade over 0.3s; on each step the prompt's words
- * rise 4rem with a 0.02s stagger (0.4s, power3.out), then the prompt settles
- * up from its -10rem pull while the body rises into place 0.2s later.
+ * Layout: a sticky column (headline, picks, what happens next) beside the form.
+ * On a phone the form follows the picks, and what happens next comes after it.
  */
 
-type Step = 'start' | 'form' | 'sent';
+export type Pick = { slug: string; name: string; thumb: string | null };
 
 /** What the form reports on success: the consultation, when one was booked. */
 type SentRequest = {
@@ -29,12 +29,14 @@ type SentRequest = {
   bookingPending?: boolean;
 };
 
-const PROMPTS: Record<Step, string> = {
-  start: 'A sketch, a photo or a sentence is enough.',
-  form: 'Tell us what you want made, your sizes and your deadline.',
-  sent: 'Request received.',
-};
-const STARTS = ['Start with a sketch', 'Start with a photo', 'Start with a sentence'];
+const LEDE = 'Tell us what you have in mind and when you need it. We’ll call you to work out the details.';
+
+/** After the form: only what the site already promises elsewhere. */
+const NEXT = [
+  { title: 'We get on a call', line: 'We go over your order with you and walk you through how it all works.' },
+  { title: 'A designer draws it up', line: 'Send changes until it’s right. Revisions are included.' },
+  { title: 'We make it', line: 'Once you approve the design and pay, we start production.' },
+];
 
 // Embed contract v1 (stitched-dashboard/src/modules/embed/contract.ts).
 const MIN_HEIGHT = 560;
@@ -45,134 +47,133 @@ const PING_TIMEOUT_MS = 30000;
 /** No height from the form by now: the frame was refused or failed to load. */
 const FALLBACK_MS = 6000;
 
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-export default function OrderPanel() {
-  const [step, setStep] = useState<Step>('start');
+export default function OrderView({ urlItems, catalog, headline }: { urlItems: string[]; catalog: Pick[]; headline: string }) {
+  const { picked } = useCollection();
+  const [mounted, setMounted] = useState(false);
   const [sent, setSent] = useState<SentRequest | null>(null);
-  const stepRef = useRef<HTMLDivElement>(null);
-  const promptRef = useRef<HTMLHeadingElement>(null);
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const leaving = useRef(false);
-  const moved = useRef(false);
+  const formTop = useRef<HTMLDivElement>(null);
+  useEffect(() => setMounted(true), []);
 
-  const go = (next: Step) => {
-    const el = stepRef.current;
-    if (leaving.current) return;
-    moved.current = true;
-    if (!el || reducedMotion()) {
-      setStep(next);
-      return;
-    }
-    leaving.current = true;
-    gsap.to(el, {
-      opacity: 0,
-      duration: 0.3,
-      ease: 'none',
-      onComplete: () => {
-        leaving.current = false;
-        setStep(next);
-      },
-    });
-  };
-
-  useStepEntrance(promptRef, bodyRef, step);
-
-  // Keyboard and screen-reader users land on the new step's prompt.
-  useEffect(() => {
-    if (moved.current) promptRef.current?.focus({ preventScroll: true });
-  }, [step]);
-
-  useEffect(() => () => {
-    if (stepRef.current) gsap.killTweensOf(stepRef.current);
-  }, []);
+  const bySlug = useMemo(() => new Map(catalog.map((p) => [p.slug, p])), [catalog]);
+  const slugs = useMemo(() => {
+    const all = [...new Set([...urlItems, ...(mounted ? picked : [])])];
+    // Unknown slugs are dropped when the catalog is known; without it, the form does its own matching.
+    return bySlug.size ? all.filter((slug) => bySlug.has(slug)) : all;
+  }, [urlItems, picked, mounted, bySlug]);
+  const picks = slugs.map((slug) => bySlug.get(slug)).filter((p): p is Pick => !!p);
 
   const onSent = (data: SentRequest) => {
     setSent(data);
-    go('sent');
+    formTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const words = PROMPTS[step].split(' ');
+  const form = (
+    <div ref={formTop} className={s.formSlot}>
+      {!mounted ? (
+        <p className={s.loading} role="status">Loading the order form.</p>
+      ) : sent ? (
+        <Sent sent={sent} />
+      ) : (
+        <OrderFrame items={slugs} onSent={onSent} />
+      )}
+    </div>
+  );
 
   return (
-    <div className={s.panel}>
-      <div key={step} ref={stepRef} className={s.step}>
-        {step === 'sent' && (
-          <span className={s.check} aria-hidden>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3.5 8.5l3 3 6-7" />
-            </svg>
+    <section className={`${s.page} ${s.split}`} aria-labelledby="order-title">
+      <aside className={s.side}>
+        <div className={s.sideInner}>
+          <Headline text={headline} className={s.titleSmall} />
+          <p className={s.lede}>{LEDE}</p>
+          {picks.length > 0 && <PickList picks={picks} />}
+          <div className={s.after}>
+            <Steps />
+            <EmailLine />
+          </div>
+        </div>
+      </aside>
+      <div className={`${s.panel} ${s.panelSplit}`}>{form}</div>
+    </section>
+  );
+}
+
+/** The closing line as the page's headline, one masked line per sentence. */
+function Headline({ text, className }: { text: string; className: string }) {
+  const lines = text.split(/(?<=\.)\s+/);
+  return (
+    <h1 id="order-title" className={className}>
+      {lines.map((line, i) => (
+        <Fragment key={line}>
+          {i > 0 && <span className="sr-only">{' '}</span>}
+          <span className="mask">
+            <span className="hero-rise" style={{ ['--d' as string]: `${0.1 + i * 0.08}s` }}>{line}</span>
           </span>
-        )}
-        <h2 ref={promptRef} className={s.prompt} tabIndex={-1} aria-live={step === 'sent' ? 'polite' : undefined}>
-          {words.map((w, i) => (
-            <span key={i}>
-              <span data-word className={s.word}>{w}</span>
-              {i < words.length - 1 ? ' ' : ''}
-            </span>
-          ))}
-        </h2>
+        </Fragment>
+      ))}
+    </h1>
+  );
+}
 
-        <div ref={bodyRef} className={s.body}>
-          {step === 'start' && (
-            <div className={s.pills}>
-              {STARTS.map((label) => (
-                <button key={label} type="button" className={s.pill} onClick={() => go('form')}>
-                  {label}
-                </button>
-              ))}
-            </div>
-          )}
-          {step === 'form' && <OrderFrame onSent={onSent} />}
-          {step === 'sent' && <Confirmation sent={sent ?? {}} />}
-        </div>
-      </div>
+function Thumb({ p }: { p: Pick }) {
+  return (
+    <span className={s.thumb} aria-hidden>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {p.thumb && <img src={p.thumb} alt="" />}
+    </span>
+  );
+}
 
-      {step === 'form' && (
-        <div className={s.navLeft}>
-          <button type="button" className={s.navBtn} onClick={() => go('start')}>
-            <span className={s.navCircle} aria-hidden>
-              <span className={`${s.icon} ${s.iconNormal}`}><BackArrow /></span>
-              <span className={`${s.icon} ${s.iconHover}`}><BackArrow /></span>
-            </span>
-            <span className={s.navLabel}>Go back</span>
-          </button>
-        </div>
-      )}
+/** The picks as a ruled list, beside the form. */
+function PickList({ picks }: { picks: Pick[] }) {
+  return (
+    <div className={s.pickList}>
+      <p className={s.pickLabel}>Starting with <span className={s.count}>{picks.length}</span></p>
+      <ul>
+        {picks.map((p) => (
+          <li key={p.slug} className={s.pickItem}><Thumb p={p} />{p.name}</li>
+        ))}
+      </ul>
+      <a href="/catalog" className={s.textLink}>Add more styles</a>
     </div>
   );
 }
 
-/** SOHub's sv(): word rise, then the prompt settles and the body rises in. */
-function useStepEntrance(promptRef: RefObject<HTMLElement | null>, bodyRef: RefObject<HTMLElement | null>, step: Step) {
-  useEffect(() => {
-    const prompt = promptRef.current;
-    const body = bodyRef.current;
-    if (!prompt || reducedMotion()) return;
-    const words = prompt.querySelectorAll('[data-word]');
-    const tl = gsap.timeline();
-    tl.fromTo(words, { y: '4rem', opacity: 0 }, { y: 0, opacity: 1, stagger: 0.02, duration: 0.4, ease: 'power3.out' });
-    if (body) {
-      tl.addLabel('start');
-      tl.to(prompt, { marginBottom: '0rem', duration: 0.4, ease: 'power3.out' }, 'start');
-      tl.fromTo(body, { y: '3rem', opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 'start+=0.2');
-    }
-    return () => {
-      tl.kill();
-    };
-  }, [promptRef, bodyRef, step]);
+function Steps() {
+  return (
+    <section className={s.stepsList} aria-labelledby="order-next">
+      <h2 id="order-next" className={s.stepsTitle}>What happens next</h2>
+      <ol>
+        {NEXT.map((n, i) => (
+          <li key={n.title} className={s.stepItem}>
+            <span className={s.stepNum}>{String(i + 1).padStart(2, '0')}</span>
+            <span className={s.stepName}>{n.title}</span>
+            <span className={s.stepLine}>{n.line}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function EmailLine() {
+  return (
+    <p className={s.email}>
+      Rather email? <a href={`mailto:${EMAIL}`} className={s.textLink}>{EMAIL}</a>
+    </p>
+  );
 }
 
 /**
  * The dashboard's intake form in a frame, with the parent half of embed
- * contract v1, as gostitched.com's RequestForm does it: ping until the form
- * answers, size the frame to the height it reports and ack every height (the
- * form keeps its own scrollbars until it hears one), and show the confirmation
- * when it reports success. If no height arrives within 6s the frame was refused
+ * contract v1: ping until the form answers, size the frame to the height it
+ * reports and ack every height (the form keeps its own scrollbars until it hears
+ * one), and report success. If no height arrives within 6s the frame was refused
  * (the dashboard only allows framing from listed origins) or failed, and a link
- * to the form on app.gostitched.com takes its place.
+ * to the form on app.gostitched.com takes its place, carrying the same picks.
  */
-function OrderFrame({ onSent }: { onSent: (data: SentRequest) => void }) {
+function OrderFrame({ items, onSent }: { items: string[]; onSent: (data: SentRequest) => void }) {
+  // Fixed at first render: a new address would reload the form and lose what was typed.
+  const [query] = useState(() => (items.length ? `items=${encodeURIComponent(items.join(','))}` : ''));
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(DEFAULT_HEIGHT);
   const [ready, setReady] = useState(false);
@@ -250,7 +251,7 @@ function OrderFrame({ onSent }: { onSent: (data: SentRequest) => void }) {
     return (
       <div className={s.fallback} role="status">
         <p className={s.fallbackLine}>The order form opens on app.gostitched.com.</p>
-        <div className={s.fallbackBtn}><OrderButton label="Open the order form" /></div>
+        <OrderButton label="Open the order form" href={`${APP_URL}/request${query ? `?${query}` : ''}`} />
       </div>
     );
   }
@@ -260,12 +261,27 @@ function OrderFrame({ onSent }: { onSent: (data: SentRequest) => void }) {
       {!ready && <p className={s.loading} role="status">Loading the order form.</p>}
       <iframe
         ref={frameRef}
-        src={REQUEST_FORM_URL}
+        src={query ? `${REQUEST_FORM_URL}&${query}` : REQUEST_FORM_URL}
         title="Stitched order form"
         className={s.frame}
         data-ready={ready}
         style={{ height, minHeight: MIN_HEIGHT }}
       />
+    </div>
+  );
+}
+
+/** The confirmation the form reports on success. */
+function Sent({ sent }: { sent: SentRequest }) {
+  return (
+    <div className={s.sent} aria-live="polite">
+      <span className={s.check} aria-hidden>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3.5 8.5l3 3 6-7" />
+        </svg>
+      </span>
+      <h2 className={s.prompt}>Request received.</h2>
+      <Confirmation sent={sent} />
     </div>
   );
 }
@@ -310,7 +326,7 @@ function icsHref(b: NonNullable<SentRequest['booking']>): string {
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(lines.join('\r\n'))}`;
 }
 
-/** gostitched.com's Submitted copy: the call when one was booked, else how we follow up. */
+/** The call when one was booked, else how we follow up. */
 function Confirmation({ sent }: { sent: SentRequest }) {
   const b = sent.booking;
   if (!b) {
@@ -334,14 +350,5 @@ function Confirmation({ sent }: { sent: SentRequest }) {
         <a href={icsHref(b)} download="Stitched call.ics" className={s.textLink}>Add to calendar</a>
       </div>
     </div>
-  );
-}
-
-/** SOHub's back arrow, drawn in currentColor. */
-function BackArrow() {
-  return (
-    <svg viewBox="0 0 16 14" fill="none" aria-hidden>
-      <path d="M7.7523 12.5078L2 6.75353L7.7523 0.99921M15.9699 6.75353L2.41088 6.75351" stroke="currentColor" strokeWidth="1.64351" />
-    </svg>
   );
 }

@@ -34,3 +34,9 @@
   .similarHead { margin-bottom: 6vw; }
   .row { grid-template-columns: 1fr 1fr; gap: 2vw; }
 }
+
+/* Phones: a taller tap for "See all styles". */
+@media (width <= 640px) {
+  .all { position: relative; }
+  .all::after { content: ''; position: absolute; inset: -12px -4px; }
+}

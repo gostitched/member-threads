@@ -85,6 +85,9 @@
   letter-spacing: -0.02em;
   color: rgb(17 17 17 / 0.62);
 }
+/* Paragraphs of one answer sit a line apart, not a full answer's padding. */
+.a + .a { padding-top: 0; }
+.a:not(:last-child) { padding-bottom: 0.9em; }
 
 /* The grid carries on, empty, beneath the list. */
 .band {
@@ -107,6 +110,8 @@
   .row { min-height: 0; padding: 5vw 0; gap: 4vw; }
   .icon { width: 4vw; height: 4vw; }
   .a { padding: 5vw 0 6vw; }
+  .a + .a { padding-top: 0; }
+  .a:not(:last-child) { padding-bottom: 0.9em; }
   .band { height: 14vw; grid-template-columns: minmax(0, 1fr); }
   .band > span + span { display: none; }
 }

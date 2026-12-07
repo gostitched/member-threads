@@ -517,3 +517,89 @@
   .draw, .add, .rowIn, .amountRoll { animation: none; }
   .garment[data-fresh] .spot:not([data-on])::before { animation: none; opacity: 0; }
 }
+
+/* ── Dye it any color ─────────────────────────────────────────────────── */
+.colorItem { position: relative; }
+.colorItem .item { padding-right: 2.6vw; }
+.dyeToggle {
+  position: absolute; right: 0; top: 50%; translate: 0 -50%;
+  width: 1.7vw; height: 1.7vw; border-radius: 50%;
+  background: conic-gradient(#e0473f, #e8b13c, #8cc152, #3fb6c8, #4a62d8, #b04ad8, #e0473f);
+  box-shadow: inset 0 0 0 0.25vw rgb(255 255 255 / 0.55);
+  transition: scale 0.4s var(--e-out);
+}
+.dyeToggle:hover, .dyeToggle[aria-expanded='true'] { scale: 1.12; }
+.dyeToggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.dye {
+  position: absolute; z-index: 10002;
+  right: calc(100% + 1.4vw); top: 50%; translate: 0 -50%;
+  width: 15vw; padding: 1.1vw;
+  border-radius: 1.2vw; background: #fff;
+  box-shadow: 0 1.2vw 3vw rgb(40 32 20 / 0.18), 0 0 0 1px rgb(17 17 17 / 0.06);
+  animation: dyeIn 0.35s var(--e-out);
+}
+@keyframes dyeIn { from { opacity: 0; scale: 0.96; } }
+.wheel {
+  position: relative; aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #fff, rgb(255 255 255 / 0)),
+    conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+  cursor: crosshair; touch-action: none;
+}
+/* Brightness darkens the whole wheel, so it shows the colours you can pick. */
+.wheel::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: #000; opacity: calc(1 - var(--v, 1)); pointer-events: none;
+}
+.wheelMark {
+  position: absolute; z-index: 1; width: 1.3vw; height: 1.3vw; border-radius: 50%;
+  translate: -50% -50%; border: 0.18vw solid #fff;
+  box-shadow: 0 0 0 1px rgb(17 17 17 / 0.25), 0 0.2vw 0.6vw rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+.dyeRow { display: block; margin-top: 1vw; }
+.dyeRange {
+  width: 100%; height: 0.9vw; border-radius: 99px; appearance: none; cursor: pointer;
+  background: linear-gradient(90deg, #000, var(--full));
+}
+.dyeRange::-webkit-slider-thumb {
+  appearance: none; width: 1.3vw; height: 1.3vw; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 1px rgb(17 17 17 / 0.25), 0 0.2vw 0.6vw rgb(0 0 0 / 0.25);
+}
+.dyeRange::-moz-range-thumb {
+  width: 1.3vw; height: 1.3vw; border: 0; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 1px rgb(17 17 17 / 0.25), 0 0.2vw 0.6vw rgb(0 0 0 / 0.25);
+}
+.dyeFoot { display: flex; align-items: center; gap: 0.6vw; margin-top: 1vw; }
+.dyeChip { width: 1.4vw; height: 1.4vw; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(17 17 17 / 0.12); }
+.dyeHex { font-size: calc(var(--t-xs) - 1px); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: var(--ink-50); }
+.dyeDone {
+  margin-left: auto; padding: 0.4vw 0.9vw; border-radius: 99px;
+  background: var(--ink); color: #fff; font-size: calc(var(--t-xs) - 1px);
+}
+
+@media (width <= 640px) {
+  .colorItem .item { padding-right: 9vw; }
+  .dyeToggle { width: 7vw; height: 7vw; box-shadow: inset 0 0 0 1vw rgb(255 255 255 / 0.55); }
+  .dye {
+    position: fixed; left: var(--margin); right: var(--margin); top: auto; bottom: calc(4vw + env(safe-area-inset-bottom));
+    translate: none; width: auto; padding: 5vw; border-radius: 5vw;
+  }
+  .wheel { width: 60vw; margin-inline: auto; }
+  .wheelMark { width: 6vw; height: 6vw; border-width: 0.8vw; }
+  .dyeRow { margin-top: 5vw; }
+  .dyeRange { height: 4vw; }
+  .dyeRange::-webkit-slider-thumb { width: 7vw; height: 7vw; }
+  .dyeFoot { gap: 3vw; margin-top: 5vw; }
+  .dyeChip { width: 6vw; height: 6vw; }
+  .dyeDone { padding: 2.4vw 5vw; }
+}
+
+/* A new liner print fades in over the solid liner. */
+.printIn { animation: fadeIn 0.35s ease both; }
+
+/* Phones: a 44px tap around the small dye swatch. */
+@media (width <= 640px) {
+  .dyeToggle::after { content: ''; position: absolute; inset: -10px; border-radius: 50%; }
+}

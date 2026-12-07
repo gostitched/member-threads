@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { CatalogProduct } from '@/lib/catalog/types';
+import { includedDecoration, leadDays, leadTimeLabel } from '@/lib/catalog/util';
 import s from './Panels.module.css';
 
 /**
@@ -16,16 +17,17 @@ export function Panel({ title, id, children }: { title: string; id: string; chil
 }
 
 /** Approval to delivery, drawn to scale in weeks: production solid, its range lighter. */
-export function LeadTime({ lead }: { lead: NonNullable<CatalogProduct['leadTimeDays']> }) {
+export function LeadTime({ product }: { product: CatalogProduct }) {
+  const lead = leadDays(product);
+  if (!lead) return null;
   const { min, max } = lead;
-  const weeks = (d: number) => Math.round(d / 7);
   const ticks: number[] = [];
   for (let d = 7; d <= max; d += 7) ticks.push(d);
   const pct = (d: number) => `${(d / max) * 100}%`;
   return (
     <div>
       <p className={s.lead}>
-        About {weeks(min) === weeks(max) ? weeks(min) : `${weeks(min)} to ${weeks(max)}`} weeks from approval to delivery.
+        Estimated delivery {leadTimeLabel(product)} after design approval.
       </p>
       <div className={s.timeline} aria-hidden>
         <span className={s.solid} style={{ width: pct(min) } as CSSProperties} />
@@ -41,45 +43,15 @@ export function LeadTime({ lead }: { lead: NonNullable<CatalogProduct['leadTimeD
   );
 }
 
-/** Values as a spec sheet writes them: halves and quarters as decimals, no trailing zeros. */
-const num = (v: number) => (Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100));
-
-export function SizeChart({ chart, unit }: { chart: CatalogProduct['sizeChart']; unit: 'in' | 'cm' }) {
-  const sizes = Object.keys(chart);
-  const measures = [...new Set(sizes.flatMap((sz) => Object.keys(chart[sz])))];
-  const clean = (m: string) => m.replace(/\s*\((in|cm)\)\s*$/i, '');
-  return (
-    <div>
-      <div className={s.chartWrap}>
-        <table className={s.chart}>
-          <thead>
-            <tr>
-              <th scope="col"><span className="sr-only">Measurement</span></th>
-              {sizes.map((sz) => <th key={sz} scope="col">{sz}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {measures.map((m) => (
-              <tr key={m}>
-                <th scope="row">{clean(m)}</th>
-                {sizes.map((sz) => <td key={sz}>{chart[sz][m] != null ? num(chart[sz][m]) : ''}</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className={s.note}>In {unit === 'in' ? 'inches' : 'centimetres'}, measured flat. Need different measurements? We can adjust the grading for your order.</p>
-    </div>
-  );
-}
+export { SizeChart } from './SizeChart';
 
 export function Decoration({ methods }: { methods: string[] }) {
   return (
     <div>
       <ul className={s.methods}>
-        {methods.map((m) => <li key={m}>{m}</li>)}
+        {includedDecoration(methods).map((m) => <li key={m}>{m}</li>)}
       </ul>
-      <p className={s.note}>Every method is in the price per piece, with no decoration upcharges.</p>
+      <p className={s.note}>Every method is in the price per piece, with no decoration upcharges. Custom labels, tags and bags are quoted separately.</p>
     </div>
   );
 }

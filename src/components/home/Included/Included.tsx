@@ -5,8 +5,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Hoodie from './Hoodie';
 import Slip from './Slip';
+import DyePicker from './DyePicker';
 import { VIEW } from './geometry';
-import { BLANK, CALLOUTS, COLORWAYS, COPY, isOn, lineOf, type Callout, type Custom, type Look } from './data';
+import { BLANK, CALLOUTS, COLORWAYS, COPY, LINER_PRINTS, colorwayOf, isOn, lineOf, linerPrintOf, luminance, type Callout, type Custom, type Look } from './data';
 import s from './Included.module.css';
 
 /**
@@ -31,6 +32,7 @@ export default function Included() {
   const [said, setSaid] = useState('');
   const [touch, setTouch] = useState(false);
   const [leader, setLeader] = useState<Leader | null>(null);
+  const [dyeing, setDyeing] = useState(false);
 
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -46,12 +48,20 @@ export default function Included() {
     const c = CALLOUTS.find((x) => x.id === id)!;
     let next: Look;
     if (id === 'color') {
-      // Colour steps through the four colourways, then back to undyed.
-      next = !look.colorSet
-        ? { ...look, colorSet: true, color: 0 }
-        : look.color < COLORWAYS.length - 1
-          ? { ...look, color: look.color + 1 }
-          : { ...look, colorSet: false, color: 0 };
+      // Colour steps from heather grey through the presets, then back to heather.
+      // From a dyed colour it picks up the presets again at the first.
+      const at = look.dye ? 0 : look.color;
+      next = at < COLORWAYS.length - 1
+        ? { ...look, dye: null, colorSet: true, color: at + 1 }
+        : { ...look, dye: null, colorSet: false, color: 0 };
+    } else if (id === 'liner') {
+      // The liner steps through its prints (solid, stars, stripes, dots, checks), then comes off.
+      const i = LINER_PRINTS.findIndex((p) => p.id === look.linerPrint);
+      next = !look.liner
+        ? { ...look, liner: true, linerPrint: LINER_PRINTS[0].id }
+        : i < LINER_PRINTS.length - 1
+          ? { ...look, linerPrint: LINER_PRINTS[i + 1].id }
+          : { ...look, liner: false, linerPrint: LINER_PRINTS[0].id };
     } else {
       next = { ...look, [id]: !look[id] };
     }
@@ -62,7 +72,18 @@ export default function Included() {
     setSaid(on ? `${lineOf(c, next)}: included. Decoration upcharge still $0.` : `${c.word} removed.`);
   }, []);
 
+  // A colour from the dye wheel: the trims pick their own match (see trimFor).
+  const dye = useCallback((hex: string) => {
+    const next = { ...lookRef.current, dye: hex, colorSet: true };
+    lookRef.current = next;
+    setLook(next);
+    setOrder((o) => (o.includes('color') ? o : [...o, 'color']));
+    setSaid(`Dyed ${hex}: included. Decoration upcharge still $0.`);
+  }, []);
+  const closeDye = useCallback(() => setDyeing(false), []);
+
   const reset = useCallback(() => {
+    setDyeing(false);
     lookRef.current = BLANK;
     setLook(BLANK);
     setOrder([]);
@@ -149,12 +170,14 @@ export default function Included() {
   };
 
   const done = order.length;
+  const cw = colorwayOf(look);
   const swatch = (c: Callout): CSSProperties | undefined =>
     c.id === 'color' && look.colorSet
-      ? ({ '--swatch': COLORWAYS[look.color].body, '--swatch-ink': ['heather', 'cream'].includes(COLORWAYS[look.color].id) ? '#111' : '#fff' } as CSSProperties)
+      ? ({ '--swatch': cw.body, '--swatch-ink': luminance(cw.body) > 0.4 ? '#111' : '#fff' } as CSSProperties)
       : undefined;
   const subOf = (c: Callout) => {
-    if (c.id === 'color') return look.colorSet ? `${COLORWAYS[look.color].name} · next color` : c.add;
+    if (c.id === 'color') return `${cw.name} · next color`;
+    if (c.id === 'liner' && look.liner) return `${linerPrintOf(look.linerPrint).name} · next print`;
     return isOn(look, c.id) ? 'Added' : c.add;
   };
 
@@ -163,6 +186,7 @@ export default function Included() {
       <header className={s.head}>
         <h2 id={`${uid}-title`} className={s.title}>
           <span className="mask"><span data-rise>{COPY.title[0]}</span></span>
+          <span className="sr-only">{' '}</span>
           <span className={`mask ${s.titleMuted}`}><span data-rise>{COPY.title[1]}</span></span>
         </h2>
         <p className={s.lede} data-fade="head">{COPY.body}</p>
@@ -216,12 +240,12 @@ export default function Included() {
               const on = isOn(look, c.id);
               const color = c.id === 'color';
               return (
-                <li key={c.id}>
+                <li key={c.id} className={color ? s.colorItem : undefined}>
                   <button
                     type="button"
                     className={s.item}
                     aria-pressed={on}
-                    aria-label={color && on ? `Color: ${COLORWAYS[look.color].name}. Change color.` : `${c.word}: ${c.add}. ${on ? 'Remove' : 'Add'}.`}
+                    aria-label={color ? `Color: ${cw.name}. Next color.` : `${c.word}: ${c.add}. ${on ? 'Remove' : 'Add'}.`}
                     data-on={(on && !color) || undefined}
                     data-swatch={(on && color) || undefined}
                     data-active={focus === c.id || undefined}
@@ -240,6 +264,18 @@ export default function Included() {
                       <span className={s.sub}>{subOf(c)}</span>
                     </span>
                   </button>
+                  {color && (
+                    <button
+                      type="button"
+                      className={s.dyeToggle}
+                      data-dye-toggle
+                      aria-label="Dye it any color"
+                      aria-expanded={dyeing}
+                      title="Dye it any color"
+                      onClick={() => setDyeing((d) => !d)}
+                    />
+                  )}
+                  {color && dyeing && <DyePicker start={cw.body} onPick={dye} onClose={closeDye} />}
                 </li>
               );
             })}

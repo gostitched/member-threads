@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import gsap from 'gsap';
 import { HERO, WORK } from '@/lib/content';
+import { lenis } from '@/components/SmoothScroll';
 import s from './SketchCard.module.css';
 
 /**
@@ -217,10 +218,19 @@ export default function SketchCard() {
   const visible = showingBack ? back : front;
   const [t0, t1] = HERO.title;
 
+  /** "Scroll to explore": glide to the section under the hero, clear of the header (same offset as anchor links). */
+  const scrollOn = () => {
+    const next = root.current?.nextElementSibling as HTMLElement | null;
+    if (!next) return;
+    if (lenis) lenis.scrollTo(next, { offset: -60, duration: 1.1 });
+    else window.scrollTo({ top: next.getBoundingClientRect().top + window.scrollY - 60 });
+  };
+
   return (
     <section ref={root} className={s.hero} aria-labelledby="h04-title">
       <h1 id="h04-title" className={s.title}>
         <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.1s' }}>{t0}</span></span>
+        <span className="sr-only">{' '}</span>
         <span className={s.line2}>
           <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.18s' }}>{t1}</span></span>
         </span>
@@ -263,7 +273,9 @@ export default function SketchCard() {
         <p className="hero-meta">
           <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.5s' }}>{HERO.meta}</span></span>
           <span className="mask hero-div"><span className="hero-rise" style={{ ['--d' as string]: '0.6s' }}>|</span></span>
-          <span className="mask"><span className="hero-rise" style={{ ['--d' as string]: '0.65s' }}>Scroll to explore ↓</span></span>
+          <button type="button" className="mask" style={{ padding: 0 }} onClick={scrollOn}>
+            <span className="hero-rise" style={{ ['--d' as string]: '0.65s' }}>Scroll to explore ↓</span>
+          </button>
         </p>
       </div>
     </section>

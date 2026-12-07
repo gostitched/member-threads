@@ -15,6 +15,15 @@ import s from './Library.module.css';
  * columns of cards on the right. The collection lives under the groups on desktop
  * and in a bar along the bottom on a phone, and goes to a quote from either.
  */
+/** Sidebar groups that have a category landing page (the rest only filter). */
+const GROUP_PAGES: Record<string, string> = {
+  'hoodies-and-crewnecks': '/custom-hoodies',
+  'tees-and-tanks': '/custom-tank-tops',
+  'jerseys-and-polos': '/custom-jerseys',
+  'sweats-and-leggings': '/custom-sweatpants',
+  'sleep-and-lounge': '/custom-pajamas',
+};
+
 export default function Library({ products }: { products: CatalogProduct[] }) {
   const groups = useMemo(() => groupsOf(products), [products]);
   const [group, setGroup] = useState('');
@@ -50,7 +59,7 @@ export default function Library({ products }: { products: CatalogProduct[] }) {
     ScrollTrigger.refresh();
   }, [group]);
 
-  const options = [{ label: 'All styles', slug: '', count: products.length }, ...groups.map((g) => ({ label: g.label, slug: g.slug, count: g.items.length }))];
+  const options = [{ label: 'All Styles', slug: '', count: products.length }, ...groups.map((g) => ({ label: g.label, slug: g.slug, count: g.items.length }))];
 
   return (
     <div className={s.lib} ref={top} data-tray={chosen.length > 0 || undefined}>
@@ -60,19 +69,38 @@ export default function Library({ products }: { products: CatalogProduct[] }) {
             <ul className={s.groups}>
               {options.map((o) => (
                 <li key={o.slug}>
-                  <button type="button" className={s.group} aria-pressed={group === o.slug} onClick={() => choose(o.slug)}>
-                    <span className={s.groupLabel}>{o.label}</span>
-                    <span className={s.count}>{o.count}</span>
-                  </button>
+                  {/* A group with its own landing page is a real link to it (what search engines
+                      follow); a plain click still filters in place, cmd-click opens the page. */}
+                  {GROUP_PAGES[o.slug] ? (
+                    <a
+                      href={GROUP_PAGES[o.slug]}
+                      role="button"
+                      className={s.group}
+                      aria-pressed={group === o.slug}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                        e.preventDefault();
+                        choose(o.slug);
+                      }}
+                    >
+                      <span className={s.groupLabel}>{o.label}</span>
+                      <span className={s.count}>{o.count}</span>
+                    </a>
+                  ) : (
+                    <button type="button" className={s.group} aria-pressed={group === o.slug} onClick={() => choose(o.slug)}>
+                      <span className={s.groupLabel}>{o.label}</span>
+                      <span className={s.count}>{o.count}</span>
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>
           </nav>
 
           <section className={s.tray} aria-labelledby="catalog-collection">
-            <h2 id="catalog-collection" className={s.trayTitle}>
+            <p id="catalog-collection" className={s.trayTitle}>
               Your collection <span className={s.count}>{chosen.length}</span>
-            </h2>
+            </p>
             {chosen.length === 0 ? (
               <p className={s.trayEmpty}>Add styles with the + on each card, then take the list to a quote.</p>
             ) : (
