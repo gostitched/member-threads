@@ -14,10 +14,12 @@ export const BODY = 'One designer on our team owns your collection from first sk
 
 type Photo = { note?: true; src: string; alt: string; fit: 'cover' | 'contain'; ground: string; position?: string };
 
+// Each step speaks to the print above it (note, working drawing, finished
+// piece), so the board doesn't repeat the Process steps below word for word.
 const STEP_COPY = [
-  { title: 'Tell us about your organization', body: 'Your logo, your colors, who it’s for and when you need it. A brand guide or a few screenshots is plenty.' },
-  { title: 'Meet your designer', body: 'One designer on our team owns the collection from first sketch to final proof.' },
-  { title: 'Revise together', body: 'Change the colors, the pieces, the artwork. Design is part of the collection, never billed by the hour.' },
+  { title: 'Tell us about your organization', body: 'A rough idea is enough: a few words, a sketch, a screenshot of something your members already wear.' },
+  { title: 'Meet your designer', body: 'Your designer turns it into a working drawing, with every color, placement and size marked.' },
+  { title: 'Revise together', body: 'Change anything until it’s right. Revisions are part of the collection, never billed by the hour.' },
 ];
 
 const PHOTOS: Photo[] = [
@@ -26,9 +28,8 @@ const PHOTOS: Photo[] = [
   {
     src: '/photos/harbor-working-drawing.svg',
     alt: 'The working drawing of a club hoodie, annotated by the designer.',
-    fit: 'cover',
-    ground: '#223041',
-    position: '12% 50%',
+    fit: 'contain',
+    ground: '#ffffff',
   },
   {
     src: '/photos/lifestyle-sweatsuit-portrait.webp',

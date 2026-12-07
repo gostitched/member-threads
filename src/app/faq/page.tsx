@@ -4,12 +4,9 @@ import Faq from '@/components/home/Faq/Faq';
 import { FAQ } from '@/lib/content';
 import { JsonLd, faqPage } from '@/lib/schema';
 import page from '@/components/catalog/page.module.css';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'FAQ: Custom Apparel Pricing, Minimums and Timing | Member Threads',
-  description: 'Answers about custom apparel collections for clubs, companies, nonprofits and teams: what a collection costs, the 36-piece minimum, how far out to start and what’s included.',
-  alternates: { canonical: '/faq' },
-};
+export const metadata: Metadata = pageMeta('/faq', 'FAQ: Custom Apparel Pricing, Minimums and Timing | Member Threads', 'Answers about custom apparel collections for clubs, companies, nonprofits and teams: what a collection costs, the 36-piece minimum, how far out to start and what’s included.');
 
 const d = (sec: number) => ({ '--d': `${sec}s` }) as CSSProperties;
 

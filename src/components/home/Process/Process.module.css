@@ -34,6 +34,7 @@
 .num {
   /* The block face, in beige-deep: numerals are its job. */
   font-size: var(--t-xs);
+  font-family: var(--f-block), sans-serif;
   font-weight: 900;
   font-stretch: 125%;
   line-height: 1;

@@ -34,7 +34,9 @@
   transition: background-size 0.45s var(--e-out);
 }
 .col a:hover { background-size: 100% 0.06em; }
-.out { width: 0.62em; height: 0.62em; flex: none; }
+/* Inside the name's own span, so a name that wraps keeps the arrow after its last word. */
+.out { display: inline-block; width: 0.62em; height: 0.62em; margin-left: 0.3em; vertical-align: 0.02em; }
+.nowrap { white-space: nowrap; }
 .ig { width: 1.1em; height: 1.1em; flex: none; }
 
 .base {

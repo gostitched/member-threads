@@ -6,7 +6,7 @@ import s from './DesignBoard.module.css';
  * pad with a crewneck drawn from memory and four scribbled notes, in
  * Newsreader italic. It is an illustration, not a real client's message.
  */
-export const NOTE = ['vintage collegiate?', 'forest + cream', 'club name, arched', 'boxy. crew + hoodie??'];
+export const NOTE = ['vintage collegiate?', 'heather grey + sand', 'club name, arched', 'boxy. hoodie + sweats??'];
 const LEAN = [-1, 1.2, -0.6, 0.8];
 
 function rng(seed: number) {

@@ -440,29 +440,33 @@ const LOOKBOOK_KIND: Record<GarmentKind, LookbookPieceKind> = {
 /**
  * Concept sets for the lookbook when there is no dashboard to read: a pair of styles
  * per organization, in that organization's kind of colours. Each piece is one of the
- * styles above, drawn in one of its colourways. Concepts, not anyone's real order.
+ * styles above, drawn in one of its colourways and marked with a made-up club name.
+ * Concepts, not anyone's real order.
  */
-const SETS: Array<{ theme: string; pieces: Array<[slug: string, colour: string]> }> = [
-  { theme: 'University club', pieces: [['heavyweight-hoodie', 'Forest'], ['fleece-sweatpant', 'Forest']] },
-  { theme: 'Corporate team', pieces: [['quarter-zip', 'Navy'], ['quilted-vest', 'Black']] },
-  { theme: 'Alumni association', pieces: [['embroidered-polo', 'White'], ['dad-hat', 'Navy']] },
-  { theme: 'Run club', pieces: [['long-sleeve-tee', 'Sand'], ['club-short', 'Navy']] },
-  { theme: 'Nonprofit volunteers', pieces: [['heavyweight-tee', 'Cream'], ['canvas-tote', 'Natural']] },
-  { theme: 'Social club', pieces: [['heavyweight-crewneck', 'Oatmeal Heather'], ['rugby-shirt', 'Burgundy']] },
-  { theme: 'Sideline staff', pieces: [['coach-jacket', 'Khaki'], ['five-panel-cap', 'Navy']] },
-  { theme: 'Company onboarding', pieces: [['heavyweight-hoodie', 'Heather Grey'], ['canvas-tote', 'Black']] },
-  { theme: 'Fitness studio', pieces: [['heavyweight-tee', 'Black'], ['club-short', 'Heather Grey']] },
+const SETS: Array<{ theme: string; mark: [text: string, style: 'varsity' | 'script']; pieces: Array<[slug: string, colour: string, markHex: string]> }> = [
+  { theme: 'University club', mark: ['Ridgeview', 'varsity'], pieces: [['heavyweight-hoodie', 'Forest', 'EEE6D9'], ['fleece-sweatpant', 'Forest', 'EEE6D9']] },
+  { theme: 'Corporate team', mark: ['Northwind', 'varsity'], pieces: [['quarter-zip', 'Navy', 'EEE6D9'], ['quilted-vest', 'Black', 'C4B19A']] },
+  { theme: 'Alumni association', mark: ['Alumni', 'script'], pieces: [['embroidered-polo', 'White', '133327'], ['dad-hat', 'Navy', 'EEE6D9']] },
+  { theme: 'Run club', mark: ['Harbor Run Club', 'script'], pieces: [['long-sleeve-tee', 'Sand', '133327'], ['club-short', 'Navy', 'EEE6D9']] },
+  { theme: 'Nonprofit volunteers', mark: ['Green Acres', 'script'], pieces: [['heavyweight-tee', 'Cream', '133327'], ['canvas-tote', 'Natural', '133327']] },
+  { theme: 'Social club', mark: ['Lawn Society', 'script'], pieces: [['heavyweight-crewneck', 'Oatmeal Heather', '133327'], ['rugby-shirt', 'Burgundy', 'EEE6D9']] },
+  { theme: 'Sideline staff', mark: ['Staff', 'varsity'], pieces: [['coach-jacket', 'Khaki', '133327'], ['five-panel-cap', 'Navy', 'EEE6D9']] },
+  { theme: 'Company onboarding', mark: ['Fieldwork', 'varsity'], pieces: [['heavyweight-hoodie', 'Heather Grey', '133327'], ['canvas-tote', 'Black', 'EEE6D9']] },
+  { theme: 'Fitness studio', mark: ['Studio Nine', 'varsity'], pieces: [['heavyweight-tee', 'Black', 'EEE6D9'], ['club-short', 'Heather Grey', '133327']] },
 ];
 
 export const LOCAL_LOOKBOOK: LookbookSet[] = SETS.map((set, i) => ({
   id: `local-${i + 1}`,
   theme: set.theme,
   sort: i,
-  pieces: set.pieces.map(([slug, colour], position) => {
+  pieces: set.pieces.map(([slug, colour, markHex], position) => {
     const product = PRODUCTS.find((p) => p.slug === slug)!;
     const hex = (product.colorways.find((c) => c.name === colour) ?? product.colorways[0]).hex!;
     const kind = garmentKind(product);
-    const url = `/api/drawn/${kind}/${hex.replace('#', '').toUpperCase()}`;
+    // Each concept carries its made-up club's name, so the wall reads as designed sets.
+    const [text, style] = set.mark;
+    const mark = `?m=${encodeURIComponent(text)}&mc=${markHex}&ms=${style}`;
+    const url = `/api/drawn/${kind}/${hex.replace('#', '').toUpperCase()}${mark}`;
     return {
       id: `local-${i + 1}-${position}`,
       position,

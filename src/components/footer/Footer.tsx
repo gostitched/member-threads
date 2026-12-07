@@ -13,11 +13,9 @@ import s from './Footer.module.css';
  * credit right. One Instagram account: Member Threads' own.
  *
  * The card is left off /order, whose headline is the same line beside the form.
- * Hidden on the button playgrounds (/b, /buttons), which draw their own chrome.
  */
 export default function Footer() {
   const path = usePathname();
-  if (path.startsWith('/b/') || path === '/buttons') return null;
   const [first, ...rest] = CLOSING.line.split(/(?<=\.)\s+/);
   const handle = INSTAGRAM.replace(/\/+$/, '').split('/').pop();
   // The rest of the Stitched family: never this site itself.
@@ -50,7 +48,7 @@ export default function Footer() {
           <p className={s.label}>The Stitched Family</p>
           <ul>
             {family.map((l) => (
-              <li key={l.url}><a href={l.url} target="_blank" rel="noopener">{l.name}<Out /></a></li>
+              <li key={l.url}><a href={l.url} target="_blank" rel="noopener"><span>{withArrow(l.name)}</span></a></li>
             ))}
           </ul>
         </div>
@@ -89,6 +87,17 @@ function InstagramIcon() {
       <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" strokeWidth="1.4" />
       <circle cx="11.6" cy="4.4" r="0.9" fill="currentColor" />
     </svg>
+  );
+}
+
+/** A name with the arrow tied to its last word, so a name that wraps never leaves the arrow alone on a line. */
+function withArrow(name: string) {
+  const i = name.lastIndexOf(' ');
+  return (
+    <>
+      {i > 0 && `${name.slice(0, i)} `}
+      <span className={s.nowrap}>{name.slice(i + 1)}<Out /></span>
+    </>
   );
 }
 

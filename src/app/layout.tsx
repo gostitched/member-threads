@@ -5,6 +5,7 @@ import SmoothScroll from '@/components/SmoothScroll';
 import Footer from '@/components/footer/Footer';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
+import { OG_IMAGE } from '@/lib/seo';
 
 /**
  * Member Threads type (see globals.css, "Type"). All OFL / Apache, self-hosted by next/font.
@@ -27,7 +28,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
@@ -35,8 +35,9 @@ export const metadata: Metadata = {
     url: '/',
     title: TITLE,
     description: 'Custom apparel your members actually want to wear. Collections for organizations, designed and made from the fabric up.',
+    images: [OG_IMAGE],
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', images: [OG_IMAGE.url] },
 };
 
 /** Let the page run under the iPhone status bar and toolbar. The bar colour is

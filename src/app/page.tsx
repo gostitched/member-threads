@@ -4,7 +4,11 @@ import DesignBoard from '@/components/home/Design/DesignBoard';
 import Process from '@/components/home/Process/Process';
 import Faq from '@/components/home/Faq/Faq';
 import CatalogSection from '@/components/catalog/CatalogSection';
+import type { Metadata } from 'next';
 import { JsonLd, organization, website } from '@/lib/schema';
+
+/** The canonical lives here, not in the layout, so pages without their own (the 404) don't claim the home page's. */
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 /** The hero's hairline, between every section after it. */
 const Rule = () => <hr className="section-rule" />;

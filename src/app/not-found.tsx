@@ -6,7 +6,7 @@ import cases from '@/components/legal/Links.module.css';
 
 export const metadata: Metadata = {
   title: 'Page not found | Member Threads',
-  robots: { index: false },
+  // Next adds noindex to 404 responses itself.
 };
 
 const d = (sec: number) => ({ '--d': `${sec}s` }) as CSSProperties;

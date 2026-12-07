@@ -451,6 +451,7 @@
   margin-bottom: -0.08em;
   /* The block face (Archivo 900, wide): numerals are its job. */
   font-size: calc(var(--t-h2) - 1px);
+  font-family: var(--f-block), sans-serif;
   font-weight: 900;
   font-stretch: 125%;
   line-height: 0.95;

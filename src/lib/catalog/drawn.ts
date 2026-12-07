@@ -168,8 +168,51 @@ export const isGarmentKind = (k: string): k is GarmentKind => Object.prototype.h
 
 const INK = '19,51,39'; // Member Threads green, #133327
 
+/** A decoration on a drawn piece: a club name, in varsity caps or a script. */
+export type Mark = { text: string; color: string; style: 'varsity' | 'script' };
+
+/**
+ * Where a mark sits on each shape (centre x, baseline y, font size, widest it may
+ * run). Full-chest on the plain tops, a left-chest hit where a zip or placket
+ * runs down the middle, a leg hit on bottoms.
+ */
+const MARK_AT: Record<GarmentKind, { x: number; y: number; size: number; max: number; rotate?: number }> = {
+  tee: { x: 200, y: 186, size: 34, max: 140 },
+  longsleeve: { x: 200, y: 186, size: 34, max: 140 },
+  crewneck: { x: 200, y: 188, size: 36, max: 150 },
+  hoodie: { x: 200, y: 214, size: 36, max: 150 },
+  rugby: { x: 200, y: 236, size: 26, max: 150 },
+  polo: { x: 252, y: 152, size: 13, max: 50 },
+  quarterzip: { x: 250, y: 150, size: 14, max: 54 },
+  jacket: { x: 252, y: 168, size: 14, max: 54 },
+  vest: { x: 244, y: 136, size: 13, max: 50 },
+  cap: { x: 202, y: 218, size: 24, max: 104 },
+  fivepanel: { x: 210, y: 204, size: 11, max: 44 },
+  beanie: { x: 200, y: 268, size: 10, max: 30 },
+  tote: { x: 200, y: 262, size: 34, max: 150 },
+  pants: { x: 250, y: 150, size: 14, max: 50, rotate: -84 },
+  shorts: { x: 252, y: 252, size: 14, max: 56 },
+  generic: { x: 200, y: 214, size: 30, max: 160 },
+};
+
+function markSvg(kind: GarmentKind, m: Mark): string {
+  const at = MARK_AT[kind];
+  const varsity = m.style === 'varsity';
+  const text = varsity ? m.text.toUpperCase() : m.text;
+  const size = at.size;
+  // Rough width of the set line; squeeze it to fit when it would run past `max`.
+  const est = text.length * size * (varsity ? 0.72 : 0.5);
+  const fit = est > at.max ? ` textLength="${at.max}" lengthAdjust="spacingAndGlyphs"` : '';
+  const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const font = varsity
+    ? `font-family="Rockwell, 'Georgia', serif" font-weight="700" letter-spacing="${(size * 0.04).toFixed(1)}"`
+    : `font-family="'Snell Roundhand', 'Brush Script MT', 'Segoe Script', cursive" font-style="italic"`;
+  const rot = at.rotate ? ` transform="rotate(${at.rotate} ${at.x} ${at.y})"` : '';
+  return `<text x="${at.x}" y="${at.y}" text-anchor="middle" font-size="${size}" ${font} fill="${m.color}"${fit}${rot}>${esc}</text>`;
+}
+
 /** One garment, painted in `color` (a #hex), as a standalone SVG document. */
-export function drawnSvg(kind: GarmentKind, color: string): string {
+export function drawnSvg(kind: GarmentKind, color: string, mark?: Mark): string {
   const parts = SHAPES[kind];
   const onDark = inkOn(color) === '#FFFFFF';
   const stitch = onDark ? 'rgba(255,255,255,0.55)' : `rgba(${INK},0.35)`;
@@ -211,6 +254,7 @@ export function drawnSvg(kind: GarmentKind, color: string): string {
     `<clipPath id="c">${bodies.map((b) => `<path d="${b.d}"/>`).join('')}</clipPath></defs>` +
     '<ellipse cx="200" cy="362" rx="120" ry="9" fill="#000" opacity="0.07"/>' +
     drawn.join('') +
+    (mark ? markSvg(kind, mark) : '') +
     '<rect width="400" height="400" fill="url(#l)" clip-path="url(#c)"/>' +
     '</svg>'
   );

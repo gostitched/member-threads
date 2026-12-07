@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { formatDate, getPolicy } from '@/lib/legal';
 import s from './Policy.module.css';
+import { pageMeta } from '@/lib/seo';
 
 export function policyMetadata(slug: string): Metadata {
   const p = getPolicy(slug);
-  return { title: `${p.title} | Member Threads`, description: p.description, alternates: { canonical: `/${slug}` } };
+  return pageMeta(`/${slug}`, `${p.title} | Member Threads`, p.description);
 }
 
 /** A policy, laid out like a blog post: title and date on the left, the text on the right. */

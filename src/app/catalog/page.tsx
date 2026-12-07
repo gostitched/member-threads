@@ -3,13 +3,9 @@ import type { CSSProperties } from 'react';
 import Library from '@/components/catalog/Library';
 import { getCatalog } from '@/lib/catalog/api';
 import s from '@/components/catalog/page.module.css';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Catalog | Member Threads',
-  description:
-    'Build your collection from the Member Threads catalog: hoodies, crewnecks, quarter-zips, polos, sweats and hats for clubs, companies, nonprofits and teams. From 36 pieces per style, design included.',
-  alternates: { canonical: '/catalog' },
-};
+export const metadata: Metadata = pageMeta('/catalog', 'Catalog | Member Threads', 'Build your collection from the Member Threads catalog: hoodies, crewnecks, quarter-zips, polos, sweats and hats for clubs, companies, nonprofits and teams. From 36 pieces per style, design included.');
 
 const d = (sec: number) => ({ '--d': `${sec}s` }) as CSSProperties;
 

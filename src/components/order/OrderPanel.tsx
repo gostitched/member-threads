@@ -4,7 +4,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import Button from '@/components/Button';
 import OrderButton from '@/components/order-button/OrderButton';
 import { useCollection } from '@/components/catalog/useCollection';
-import { APP_URL, EMAIL, REQUEST_FORM_URL } from '@/lib/content';
+import { APP_URL, EMAIL, HAS_EMBED_KEY, REQUEST_FORM_URL } from '@/lib/content';
 import s from './Order.module.css';
 
 /**
@@ -246,6 +246,17 @@ function OrderFrame({ items, onSent }: { items: string[]; onSent: (data: SentReq
       window.clearTimeout(fallback);
     };
   }, []);
+
+  if (!HAS_EMBED_KEY) {
+    // No Member Threads key yet: framing the form would file the request under
+    // another brand, so send people to email instead.
+    return (
+      <div className={s.fallback} role="status">
+        <p className={s.fallbackLine}>Email us what you have in mind and we’ll get back to you.</p>
+        <OrderButton label="Email us" href={`mailto:${EMAIL}${items.length ? `?subject=${encodeURIComponent('New collection')}&body=${encodeURIComponent(`Pieces: ${items.join(', ')}`)}` : ''}`} />
+      </div>
+    );
+  }
 
   if (failed) {
     return (

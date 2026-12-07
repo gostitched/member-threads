@@ -13,10 +13,13 @@ export const ORDER_URL = '/order';
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.gostitched.com';
 /**
  * Member Threads's embed key (Stitched dashboard → Embed sites): it tells the dashboard
- * which brand a request belongs to. Set NEXT_PUBLIC_EMBED_KEY before launch; until then
- * the form falls back to the dashboard's default-site key so it still opens locally.
+ * which brand a request belongs to. Set NEXT_PUBLIC_EMBED_KEY before launch. There is
+ * deliberately no fallback: another brand's key would file Member Threads requests
+ * under that brand, so without a key the form simply doesn't open.
  */
-const EMBED_KEY = process.env.NEXT_PUBLIC_EMBED_KEY?.trim() || 'emb_live_NGvIwbuofqui3d54tGp97zcJ';
+const EMBED_KEY = process.env.NEXT_PUBLIC_EMBED_KEY?.trim() || '';
+/** False until Member Threads's key is set: /order then offers email instead of a frame. */
+export const HAS_EMBED_KEY = EMBED_KEY !== '';
 /** The framed intake form itself (embed contract v1), the same document gostitched.com frames. */
 export const REQUEST_FORM_URL = `${APP_URL}/embed/v1/form?embed=true&key=${encodeURIComponent(EMBED_KEY)}`;
 export const EMAIL = 'hello@memberthreads.com';
@@ -69,7 +72,7 @@ export const PROCESS = [
 ];
 
 export const WORK = [
-  { id: 'crew', name: 'Striped crewneck', sector: 'Social club', note: 'A green-striped crewneck with CHAI in varsity appliqué and “society” embroidered in script.' },
+  { id: 'crew', name: 'Striped crew', sector: 'Social club', note: 'A green-striped crewneck with CHAI in varsity appliqué and “society” embroidered in script.' },
   { id: 'tote', name: 'Boat tote', sector: 'Social club', note: 'A cream canvas tote with green handles and base, “chai society” embroidered in script.' },
 ];
 
@@ -255,13 +258,13 @@ export const ABOUT_STORY = {
       src: '/photos/ethan-embroidery-floor.jpg',
       alt: 'Ethan Scher smiling beside a row of multi-head embroidery machines loaded with thread cones, shelves of thread behind him.',
       position: '50% 80%',
-      sign: { name: 'On the Embroidery Floor', role: 'Production' },
+      sign: { name: 'Embroidery floor', role: 'Production' },
     },
     {
       src: '/photos/ethan-color-swatches.jpg',
       alt: 'Ethan Scher sourcing fabrics at a mill showroom, working through a fold-out book of fabric color swatches beside a white tee.',
       position: '40% 50%',
-      sign: { name: 'Sourcing Fabrics', role: 'Development' },
+      sign: { name: 'Sourcing fabric', role: 'Development' },
     },
   ],
 };

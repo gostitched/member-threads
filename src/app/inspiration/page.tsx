@@ -4,13 +4,9 @@ import Inspiration from '@/components/inspiration/Inspiration';
 import { getLookbook } from '@/lib/catalog/api';
 import type { LookbookSet } from '@/lib/catalog/types';
 import page from '@/components/catalog/page.module.css';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Get Inspired: Collection Ideas for Clubs, Teams and Companies | Member Threads',
-  description:
-    'Concept collections for clubs, teams, companies and causes: hoodies, quarter-zips, polos, rugbys and caps, drawn in each organization’s colors. Browse by piece.',
-  alternates: { canonical: '/inspiration' },
-};
+export const metadata: Metadata = pageMeta('/inspiration', 'Get Inspired: Collection Ideas for Clubs, Teams and Companies | Member Threads', 'Concept collections for clubs, teams, companies and causes: hoodies, quarter-zips, polos, rugbys and caps, drawn in each organization’s colors. Browse by piece.');
 
 export const revalidate = 60;
 

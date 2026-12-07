@@ -91,6 +91,7 @@
   grid-row: 1 / span 2;
   /* The block face, in beige-deep: numerals are its job. */
   font-size: var(--t-small);
+  font-family: var(--f-block), sans-serif;
   font-weight: 900;
   font-stretch: 125%;
   line-height: 1.1;
