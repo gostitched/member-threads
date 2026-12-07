@@ -108,7 +108,7 @@ export default function StyleView({
         )}
 
         <div className={s.actions} data-a style={a()}>
-          <a href={quoteHref([product.slug])} className={s.quote}>Start a collection</a>
+          <a href={quoteHref([product.slug])} className={s.quote}>Start Order</a>
           <button type="button" className={s.collect} aria-pressed={inCollection} onClick={() => toggle(product.slug)}>
             {inCollection ? 'In your collection' : 'Add to collection'}
           </button>
