@@ -19,8 +19,8 @@ import { MT_LOGO, MT_MARK } from './logo';
  */
 
 
-/** The sleeve patch's monogram scale: about 90 units wide inside the patch's ring. */
-const PATCH_MARK = 0.38;
+/** The sleeve patch's monogram scale: about 100 units wide inside the patch's ring. */
+const PATCH_MARK = 0.42;
 /** The chest logo's scale from its own units: about 270 units wide on the chest. */
 const CHEST = 0.77;
 
@@ -35,8 +35,8 @@ const LINER_SHAPE = '/garments/signature-hoodie-liner-mask.png';
 const LINER_BOX = { x: 660, y: 200, width: 640, height: 380 };
 /** The chest logo's centre. */
 const LOGO = { x: 1205, y: 818 };
-const PATCH = { r: 66 };
-const PATCH_AT = (g: HoodieGeometry) => `translate(${g.marks.sleeveL[0] + 100} ${g.marks.sleeveL[1] - 40}) rotate(-12)`;
+const PATCH = { r: 80 };
+const PATCH_AT = (g: HoodieGeometry) => `translate(${g.marks.sleeveL[0] + 16} ${g.marks.sleeveL[1] - 40}) rotate(-12)`;
 const CUT = { w: 0, l: 0, band: 100 };
 /** A five-point star centred on 0,0, for the liner's star print. */
 const star = (r: number) =>
@@ -143,7 +143,9 @@ export default function Hoodie({ look, focus = null, uid }: { look: Look; focus?
         </g>
       )}
       {look.patch && (
-        <g>
+        // Sewn onto the sleeve at the elbow, as on the Mitzvah draft and the live site:
+        // clipped to the sleeve, so it wraps out of sight round the outer edge.
+        <g clipPath={url('sleeveL')}>
           <g className={s.add}>
             <g transform={PATCH_AT(g)} filter={url('raised')}>
               <circle r={PATCH.r} fill={c.accent} />
