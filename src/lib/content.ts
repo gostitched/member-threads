@@ -71,16 +71,104 @@ export const FOUNDER = {
   ],
 };
 
-/** The FAQ. Each answer is a list of paragraphs. */
+/**
+ * The FAQ, after gostitched.com's, rewritten for The Mitzvah Studio. Each answer is a
+ * list of paragraphs. Mitzvah facts: per-piece minimums, 8 to 12 weeks, most
+ * collections $5k–$10k, one designer per family, made by Stitched (the parent company),
+ * labels/tags/bags/packaging quoted separately, US delivery.
+ */
 export const FAQ: { q: string; a: string[] }[] = [
-  { q: 'What can you make?', a: ['Heavyweight hoodies, sweatpants, pajama pants, baby tees, jerseys, hats, matching sets, totes and more, finished with chenille, puff print, embroidery, satin script and more.'] },
-  { q: 'What does a collection cost?', a: ['Cost comes down to the pieces you choose and how many of each. You can price any product in our catalog, and most collections land between $5k and $10k.'] },
-  { q: 'Does customizing cost extra?', a: ['No. Embroidery, extra print spots, custom colors and design are all built into one clear price, quoted up front.'] },
-  { q: 'Is design included?', a: ['Yes. One designer on our team owns the collection from first sketch to final proof. Design is never billed by the hour.'] },
-  { q: 'How far out should we start?', a: ['8 to 12 weeks. Tighter dates are sometimes possible. Tell us yours and we check it first.'] },
-  { q: 'Is there a minimum?', a: ['It depends on the piece. Each product in the catalog lists its own minimum. Under it? Reach out anyway and we’ll see what we can do.'] },
-  { q: 'What do I need to get started?', a: ['Their colors, what they wear, the venue, the vibe. A planner’s deck or a few screenshots is plenty.'] },
-  { q: 'Who actually makes it?', a: ['We do. Made by Stitched, our own design and production team. No blanks with a logo pressed on.'] },
+  {
+    q: 'What can you make?',
+    a: [
+      'Anything that belongs in the weekend’s collection: heavyweight hoodies, sweatpants, pajama pants, baby tees, jerseys, crewnecks, shorts, matching sets, hats, totes and more, finished with chenille, puff print, embroidery, satin script and more.',
+      'We don’t decorate pre-made blanks. Every piece is made from scratch by Stitched, our parent company, so the fabric, color, fit, stitching and every finishing detail can be designed around the kid.',
+      'Our concept sets are there for ideas, not as a menu. Bring something you’ve seen, something you’ve imagined, or nothing at all, and we’ll design it with you.',
+    ],
+  },
+  {
+    q: 'Is design included?',
+    a: [
+      'Always. One designer on our team owns the collection from first sketch to final proof, at no additional cost. Design is never billed by the hour.',
+      'You don’t need a finished design, a vector file or any design experience. Their colors, what they wear, the venue, the vibe: a planner’s deck or a few screenshots is plenty.',
+      'We revise with you until every piece is right, and you approve the full collection before anything is made.',
+    ],
+  },
+  {
+    q: 'What does a collection cost?',
+    a: [
+      'Cost comes down to the pieces you choose and how many of each, not how many embroidery placements, print colors or techniques you use.',
+      'You can price any product in our catalog, and most collections land between $5k and $10k.',
+      'You see the full collection price before you approve anything, so you can design without worrying about surprise fees.',
+    ],
+  },
+  {
+    q: 'What costs extra?',
+    a: [
+      'Customizing doesn’t. Extra embroidery placements, oversized prints, custom colors, appliqué and mixing techniques are all included in the price per piece.',
+      'Custom labels, tags, bags, branded packaging and boxes are optional add-ons, always quoted up front.',
+      'One price per piece. Every standard customization included.',
+    ],
+  },
+  {
+    q: 'Is there a minimum?',
+    a: [
+      'It depends on the piece. Each product in the catalog lists its own minimum, because we make every garment from scratch and the fabric and production set the floor.',
+      'Each style page lists its sizes, and you can mix sizes within a style, so the whole family, the friends and the grown-ups can wear the same piece.',
+      'Under the minimum? Reach out anyway. Depending on the piece, we may be able to make fewer or suggest one that works.',
+    ],
+  },
+  {
+    q: 'How far out should we start?',
+    a: [
+      '8 to 12 weeks before the date. Every piece is made to order, so the time covers design, approval, production and delivery.',
+      'Tighter dates are sometimes possible. Tell us your date first and we’ll check it before anything else, and plan the whole timeline back from it.',
+    ],
+  },
+  {
+    q: 'What do I need to get started?',
+    a: [
+      'Just the kid.',
+      'Their colors, what they wear, the venue, the vibe. A planner’s deck, a Pinterest board or a few screenshots is plenty, and so is no idea at all.',
+      'It helps to know roughly which pieces you’re thinking about, how many people they’re for and the date. If you haven’t figured that out yet, that’s what your designer is for.',
+    ],
+  },
+  {
+    q: 'Do you work with planners?',
+    a: [
+      'Yes. Send the deck or the mood board and we design to the event’s palette and look, not around it.',
+      'We work back from the date, and proofs can go to you and the family together, so nobody is chasing approvals.',
+    ],
+  },
+  {
+    q: 'Where do you deliver?',
+    a: [
+      'Throughout the United States: to the venue, the hotel or the family’s door.',
+      'We handle the whole process, from production and quality control to delivery, so there are no factories or freight companies for you to coordinate.',
+      'For delivery outside the US, reach out before you order and we’ll talk through the options.',
+    ],
+  },
+  {
+    q: 'Can you match their colors?',
+    a: [
+      'Yes. Because every piece is made from scratch, we aren’t limited to the colors in a blank catalog.',
+      'Send Pantone references, the invitation, the décor or a photo, and we’ll match as closely as the fabric and process allow.',
+    ],
+  },
+  {
+    q: 'Can we mix decoration methods?',
+    a: [
+      'Absolutely. Chenille, embroidery, puff print, screen printing, appliqué, patches and more can all go on the same piece, with no extra decoration fees.',
+      'Your designer will help you choose what works best for each piece, its fabric and the look of the weekend.',
+    ],
+  },
+  {
+    q: 'Who actually makes it?',
+    a: [
+      'We do. The Mitzvah Studio is part of Stitched, our parent company, and Stitched’s own design and production team makes every piece.',
+      'No blanks with a logo pressed on. The result is a collection made for this kid and this weekend, worth wearing long after the party.',
+    ],
+  },
 ];
 
 /** The rest of the Stitched family (this site left out). */
