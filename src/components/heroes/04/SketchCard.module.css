@@ -50,7 +50,7 @@
    Optical adjustment for Archivo: -0.045em plus 0.06em word-spacing (Mitzvah's Epilogue
    sets -0.055em). Archivo's word space is narrower, so at -0.055em the words run together;
    this gives the same word gap as Mitzvah. Size, weight and leading are Mitzvah's. */
-.title { font-family: var(--f-epilogue), sans-serif !important; font-weight: 900 !important; font-stretch: 100% !important; letter-spacing: -0.045em !important; word-spacing: 0.06em; line-height: 0.92 !important; font-size: min(6.2vw, 11.5svh); }
+.title { font-family: var(--f-epilogue), sans-serif !important; font-weight: 900 !important; font-stretch: 100% !important; letter-spacing: -0.045em !important; word-spacing: 0.06em; line-height: 0.92 !important; font-size: min(5.2vw, 9.6svh); /* under Mitzvah's 6.2vw: "apparel your members" is a longer line than "mitzvah apparel,", so this keeps the block the same width as Mitzvah's */ }
 .serif { font-family: var(--f-lora), Georgia, serif; font-style: italic; font-weight: 400; font-stretch: 100%; word-spacing: normal; letter-spacing: -0.03em; padding-right: 0.04em; font-variation-settings: 'opsz' 24; /* Newsreader's text cut, nearer Lora's colour */ }
 .ringWord { position: relative; display: inline-block; }
 .ring { position: absolute; left: -7%; top: -12%; width: 114%; height: 128%; overflow: visible; pointer-events: none; }
