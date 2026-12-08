@@ -27,13 +27,13 @@ const PROJECTS: Project[] = [
   {
     id: 'crew',
     name: byId('crew').name,
-    drawing: { src: '/photos/hero-drawing-crewneck.svg', style: { width: '100%', height: '100%', objectFit: 'cover' } },
+    drawing: { src: '/photos/hero-drawing-crewneck.webp', style: { width: '100%', height: '100%', objectFit: 'cover' } },
     made: { src: '/photos/hero-selfie-striped-crew.webp', style: { objectPosition: '45% 62%' } },
   },
   {
     id: 'tote',
     name: byId('tote').name,
-    drawing: { src: '/photos/hero-drawing-tote.svg', style: { width: '100%', height: '100%', objectFit: 'cover' } },
+    drawing: { src: '/photos/hero-drawing-tote.webp', style: { width: '100%', height: '100%', objectFit: 'cover' } },
     made: { src: '/photos/hero-chai-tote-door.webp', style: { objectPosition: '45% 78%' } },
   },
 ];
