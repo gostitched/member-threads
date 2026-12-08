@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import { hoodie, AXIS, VIEW, type HoodieGeometry } from './geometry';
-import { COLORWAYS, DARK, linerPrintOf, type Colorway, type Custom, type Look } from './data';
+import { COLORWAYS, DARK, linerPrintOf, panelSetOf, type Colorway, type Custom, type Look } from './data';
 import s from './Included.module.css';
 import { MT_LOGO, MT_MARK } from './logo';
 
@@ -52,6 +52,7 @@ export function describe(look: Look) {
   const c = COLORWAYS[look.color];
   const bits = [
     look.liner && `a contrast ${linerPrintOf(look.linerPrint).desc} hood liner`,
+    look.panels && panelSetOf(look.panelSet).desc,
     look.rib && 'contrast 2×2 rib',
     look.embroidery && 'the Member Threads logo embroidered in satin on the left chest',
     look.patch && 'a chenille Member Threads monogram patch on the sleeve',
@@ -71,6 +72,9 @@ export default function Hoodie({ look, focus = null, uid }: { look: Look; focus?
 
   const rib = look.rib ? c.accent : c.body;
   const liner = look.liner ? c.accent : c.body;
+  const panels = look.panels ? panelSetOf(look.panelSet) : null;
+  const sleeveFill = panels?.sleeves ? c.accent : c.body;
+  const pocketFill = panels?.pocket ? c.accent : c.body;
   const cuffs = g.cuffs.split('Z').filter(Boolean).map((p) => p + 'Z');
   const stitch = look.construction
     ? ({ fill: 'none', stroke: c.accent, strokeWidth: 4.2, strokeDasharray: '12 8', strokeLinecap: 'round' } as const)
@@ -91,10 +95,10 @@ export default function Hoodie({ look, focus = null, uid }: { look: Look; focus?
 
       <g mask={url('shape')}>
         <rect x={0} y={0} width={AXIS} height={AXIS} style={{ ...ease, fill: c.body }} />
-        {piece(g.sleeves[0], c.body, url('sleeveShadeL'))}
-        {piece(g.sleeves[1], c.body, url('sleeveShadeR'))}
+        {piece(g.sleeves[0], sleeveFill, url('sleeveShadeL'))}
+        {piece(g.sleeves[1], sleeveFill, url('sleeveShadeR'))}
         {piece(g.body, c.body, url('sideShade'))}
-        {piece(g.pocket, c.body)}
+        {piece(g.pocket, pocketFill)}
 
         <g clipPath={url('all')} fill="none" strokeLinecap="round" filter={url('soft')} style={{ transition: 'opacity 0.5s' }} opacity={flat ? 0 : 1}>
           <g stroke="#000" strokeOpacity="0.1" strokeWidth="40">
@@ -277,6 +281,8 @@ function Overlay({ focus, g, mark }: { focus: Custom | null; g: HoodieGeometry; 
       );
     case 'color':
       return <path className={s.draw} d={g.body} {...trace} />;
+    case 'panels':
+      return <path className={s.draw} d={g.sleeves.join('') + g.pocket} {...trace} />;
     case 'embroidery':
       return <rect className={s.draw} x={LOGO.x - 160} y={LOGO.y - 72} width="320" height="140" rx="10" {...trace} />;
     case 'patch':

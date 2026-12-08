@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Hoodie from './Hoodie';
 import Slip from './Slip';
 import { VIEW } from './geometry';
-import { BLANK, CALLOUTS, COLORWAYS, COPY, DARK, LINER_PRINTS, isOn, lineOf, linerPrintOf, type Callout, type Custom, type Look } from './data';
+import { BLANK, CALLOUTS, COLORWAYS, COPY, DARK, LINER_PRINTS, PANEL_SETS, panelSetOf, isOn, lineOf, linerPrintOf, type Callout, type Custom, type Look } from './data';
 import s from './Included.module.css';
 
 /**
@@ -60,6 +60,14 @@ export default function Included() {
         : i < LINER_PRINTS.length - 1
           ? { ...look, linerPrint: LINER_PRINTS[i + 1].id }
           : { ...look, liner: false, linerPrint: LINER_PRINTS[0].id };
+    } else if (id === 'panels') {
+      // Colour blocking steps through sleeves, pocket, both, then back to the body colour.
+      const i = PANEL_SETS.findIndex((p) => p.id === look.panelSet);
+      next = !look.panels
+        ? { ...look, panels: true, panelSet: PANEL_SETS[0].id }
+        : i < PANEL_SETS.length - 1
+          ? { ...look, panelSet: PANEL_SETS[i + 1].id }
+          : { ...look, panels: false, panelSet: PANEL_SETS[0].id };
     } else {
       next = { ...look, [id]: !look[id] };
     }
@@ -164,6 +172,7 @@ export default function Included() {
   const subOf = (c: Callout) => {
     if (c.id === 'color') return look.colorSet ? `${COLORWAYS[look.color].name} · next color` : c.add;
     if (c.id === 'liner' && look.liner) return `${linerPrintOf(look.linerPrint).name} · next print`;
+    if (c.id === 'panels' && look.panels) return `${panelSetOf(look.panelSet).name} · next`;
     return isOn(look, c.id) ? 'Added' : c.add;
   };
 

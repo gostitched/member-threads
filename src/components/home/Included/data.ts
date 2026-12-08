@@ -18,7 +18,7 @@ export const COPY = {
   payoff: 'All added. The upcharge is still $0.',
 };
 
-export type Custom = 'color' | 'rib' | 'liner' | 'embroidery' | 'patch' | 'construction';
+export type Custom = 'color' | 'panels' | 'rib' | 'liner' | 'embroidery' | 'patch' | 'construction';
 
 export type Callout = {
   id: Custom;
@@ -36,6 +36,7 @@ export const CALLOUTS: Callout[] = [
   { id: 'liner', word: 'Hood liner', add: 'Contrast jersey inside', line: 'Contrast hood liner', pin: [1100, 300] },
   { id: 'embroidery', word: 'Embroidery', add: 'Your logo, left chest', line: 'Satin-stitch chest logo', pin: [1205, 690] },
   { id: 'color', word: 'Color', add: 'Dyed in your colors', line: 'Custom color, {color}', pin: [700, 930] },
+  { id: 'panels', word: 'Color blocking', add: 'Contrast sleeves & pocket', line: 'Contrast sleeves', pin: [1585, 1040] },
   { id: 'patch', word: 'Chenille', add: 'Your mark, sleeve', line: 'Chenille logo patch', pin: [455, 1200] },
   { id: 'construction', word: 'Construction', add: 'Contrast topstitching', line: 'Contrast topstitch', pin: [1262, 1330] },
   { id: 'rib', word: 'Rib', add: 'Contrast 2×2 heavy rib', line: '2×2 heavy rib', pin: [300, 1690] },
@@ -69,18 +70,33 @@ export const LINER_PRINTS = [
 export type LinerPrint = (typeof LINER_PRINTS)[number]['id'];
 export const linerPrintOf = (id: LinerPrint) => LINER_PRINTS.find((p) => p.id === id) ?? LINER_PRINTS[0];
 
-/** `linerPrint` only counts while `liner` is on. */
-export type Look = Record<Exclude<Custom, 'color'>, boolean> & { color: number; colorSet: boolean; linerPrint: LinerPrint };
+/**
+ * Colour blocking: which pieces take the contrast colour, in the order presses
+ * step through them; after the last one the panels go back to the body colour.
+ */
+export const PANEL_SETS = [
+  { id: 'sleeves', name: 'Sleeves', line: 'Contrast sleeves', desc: 'contrast sleeves', sleeves: true, pocket: false },
+  { id: 'pocket', name: 'Pocket', line: 'Contrast pocket', desc: 'a contrast pocket', sleeves: false, pocket: true },
+  { id: 'both', name: 'Sleeves + pocket', line: 'Contrast sleeves & pocket', desc: 'contrast sleeves and pocket', sleeves: true, pocket: true },
+] as const;
+export type PanelSet = (typeof PANEL_SETS)[number]['id'];
+export const panelSetOf = (id: PanelSet) => PANEL_SETS.find((p) => p.id === id) ?? PANEL_SETS[0];
+
+/** `linerPrint` only counts while `liner` is on, `panelSet` while `panels` is. */
+export type Look = Record<Exclude<Custom, 'color'>, boolean> & { color: number; colorSet: boolean; linerPrint: LinerPrint; panelSet: PanelSet };
 
 export const BLANK: Look = {
   color: 0, colorSet: false, rib: false, liner: false, linerPrint: 'solid',
+  panels: false, panelSet: 'sleeves',
   embroidery: false, patch: false, construction: false,
 };
 
 export const isOn = (look: Look, id: Custom) => (id === 'color' ? look.colorSet : look[id]);
 
 export const lineOf = (c: Callout, look: Look) =>
-  c.id === 'liner' ? linerPrintOf(look.linerPrint).line : c.line.replace('{color}', COLORWAYS[look.color].name);
+  c.id === 'liner' ? linerPrintOf(look.linerPrint).line
+  : c.id === 'panels' ? panelSetOf(look.panelSet).line
+  : c.line.replace('{color}', COLORWAYS[look.color].name);
 
 export const SLIP = {
   title: 'Upcharge summary',
