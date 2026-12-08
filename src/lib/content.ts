@@ -72,8 +72,8 @@ export const PROCESS = [
 ];
 
 export const WORK = [
-  { id: 'crew', name: 'Striped crew', sector: 'Social club', note: 'A green-striped crewneck with CHAI in varsity appliqué and “society” embroidered in script.' },
-  { id: 'tote', name: 'Boat tote', sector: 'Social club', note: 'A cream canvas tote with green handles and base, “chai society” embroidered in script.' },
+  { id: 'crew', name: 'Striped Mockneck', sector: 'Social club', note: 'A green-striped mockneck with CHAI in varsity appliqué and “society” embroidered in script.' },
+  { id: 'tote', name: 'Boat Tote', sector: 'Social club', note: 'A cream canvas tote with green handles and base, “chai society” embroidered in script.' },
 ];
 
 export const FOUNDER = {

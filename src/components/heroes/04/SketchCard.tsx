@@ -38,8 +38,8 @@ const PROJECTS: Project[] = [
   },
 ];
 
-const IDEA = 'Your idea';
-const MADE = 'What we made';
+const IDEA = 'Sketched';
+const MADE = 'Stitched';
 
 function Faces({ front, back, hidden }: { front: Project; back: Project; hidden?: boolean }) {
   return (
