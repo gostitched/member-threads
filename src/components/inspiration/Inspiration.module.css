@@ -1,0 +1,86 @@
+/* Get Inspired, after Floema's listing: a results line with piece filters, then the wall. */
+
+/* ── Results line + piece filters ─────────────────────────────────────── */
+.bar {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 2vw;
+  padding-top: 1.2vw; margin-bottom: 1.4vw;
+  border-top: 1px solid rgb(19 51 39 / 0.14);
+}
+.count { font-size: var(--t-xs); letter-spacing: -0.01em; }
+.pieces { display: flex; flex-wrap: wrap; gap: 0.4vw 1.6vw; }
+.pieces button { font-size: var(--t-xs); letter-spacing: -0.01em; color: var(--ink-50); transition: color 0.3s; }
+.pieces button:hover, .pieces button[aria-pressed='true'] { color: var(--ink); }
+.pieces button[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+
+/* ── The wall ─────────────────────────────────────────────────────────── */
+.wall {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* most sets are pairs, so even columns, not Floema's mixed tiles */
+  grid-auto-rows: 31vw;
+  gap: var(--gutter);
+}
+.card {
+  position: relative;
+  display: flex; flex-direction: column;
+  min-width: 0;
+  padding: 1.25vw 1.25vw 1.5vw;
+  border-radius: 0.8vw;
+  background: rgb(19 51 39 / 0.04);
+  overflow: hidden;
+}
+
+/* Card text a step under the page's body size (design laws 2 and 5). */
+.cardTitle { font-size: var(--t-xs); line-height: 1.2; letter-spacing: -0.01em; }
+
+.art {
+  flex: 1; min-height: 0;
+  display: flex; align-items: center; justify-content: center; gap: 4%;
+  padding-top: 1vw;
+}
+.piece { position: relative; height: 88%; min-width: 0; } /* flex share = the flat's width/height, so a pair always fits side by side */
+.card:not([data-wide]) .piece { max-width: 80%; }
+.piece img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.45s var(--e-out), transform 2.5s var(--e-soft); }
+.back { opacity: 0; }
+.card:hover .piece img { transform: scale(1.03); }
+
+/* The back shows on hover (mouse) or from the See back button. */
+.card[data-back] .piece:has(.back) .front { opacity: 0; }
+.card[data-back] .back { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .piece:has(.back) .front { opacity: 0; }
+  .card:hover .back { opacity: 1; }
+}
+
+/* Touch has no hover, so the flip is a button there; on desktop it appears for the keyboard only. */
+.flip {
+  position: absolute; right: 1.25vw; bottom: 1.1vw;
+  padding: 0.35em 0.9em; border-radius: 99px;
+  font-size: var(--t-xs); letter-spacing: -0.01em;
+  background: var(--paper);
+  opacity: 0;
+}
+.flip:focus-visible { opacity: 1; outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (hover: none) { .flip { opacity: 1; } }
+
+.none { padding: 6vw 0; font-size: var(--t-small); letter-spacing: -0.03em; color: var(--ink-50); }
+.none button { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ── Phones: two columns, then one ──────────────────────────────────── */
+@media (width <= 900px) {
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 52vw; }
+  .card { padding: 3vw; border-radius: 2.4vw; }
+  .flip { right: 3vw; bottom: 3vw; }
+  .bar { display: block; padding-top: 3vw; margin-bottom: 4vw; }
+  .pieces { margin-top: 2.4vw; gap: 2vw 4vw; }
+}
+@media (width <= 640px) {
+  .wall { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 78vw; }
+  /* Thumb-sized hit areas (about 44px) for the filters and the flip, drawn the same. */
+  .pieces button { position: relative; }
+  .pieces button::after { content: ''; position: absolute; inset: -3.4vw -2vw; }
+  .flip::after { content: ''; position: absolute; inset: -2.4vw -1vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece img { transition: none; }
+}

@@ -1,0 +1,35 @@
+/* Same size and type as the liquid button's pill, so the header doesn't shift. */
+.root {
+  --size: 2.6vw;
+  display: inline-flex;
+  align-items: center;
+  height: var(--size);
+  padding: 0 calc(var(--size) * 0.55);
+  border-radius: 999px;
+  background: var(--order-bg, var(--accent));
+  color: var(--order-fg, var(--paper));
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: calc(var(--t-body) - 1px); /* button text: 1px under the nav beside it */
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.3s var(--e-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.root:hover { background: color-mix(in srgb, var(--order-bg, var(--accent)), #000 14%); }
+.root:focus-visible { outline: 2px solid var(--order-bg, var(--accent)); outline-offset: 3px; }
+
+/* Tablets: the desktop vw sizes run too small here (an 8px label at 768),
+   so the pill keeps a floor. */
+@media (641px <= width <= 1024px) {
+  .root { --size: max(2.6vw, 36px); font-size: max(calc(var(--t-body) - 1px), 13px); }
+}
+@media (width <= 640px) {
+  .root { --size: 9.6vw; font-size: calc(var(--t-xs) - 1px); }
+}
+/* Touch sizes: the tap area reaches 44px tall without changing the drawn pill. */
+@media (width <= 1024px) {
+  .root { position: relative; }
+  .root::after { content: ''; position: absolute; inset: min(0px, calc(50% - 22px)) 0; }
+}

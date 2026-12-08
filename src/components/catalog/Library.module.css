@@ -1,0 +1,221 @@
+.lib {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+}
+
+/* ── The groups: a quiet list, sticky beside the grid ─────── */
+.side { grid-column: 1 / span 3; align-self: stretch; }
+.sticky {
+  position: sticky;
+  top: 7vw;
+  padding-bottom: 2vw;
+  /* Never taller than the window: the collection list scrolls inside, so
+     "Get a quote" stays in view however many styles are picked. */
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100svh - 7vw);
+}
+
+.groups { list-style: none; border-top: 1px solid rgb(19 51 39 / 0.12); }
+.groups li { border-bottom: 1px solid rgb(19 51 39 / 0.12); }
+.group {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1vw;
+  padding: 0.85vw 0;
+  text-align: left;
+  color: var(--ink-50);
+  transition: color 0.3s var(--e-out), padding-left 0.45s var(--e-out);
+}
+.groupLabel { font-size: var(--t-body); letter-spacing: -0.02em; line-height: 1.2; }
+.count {
+  font-size: var(--t-xs);
+  letter-spacing: -0.01em;
+  color: var(--ink-50);
+  font-variant-numeric: tabular-nums;
+}
+/* The chosen group: ink, nudged in behind the site's blue square. */
+.group::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.55vw;
+  height: 0.55vw;
+  margin-top: -0.3vw;
+  border-radius: 0.08vw;
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform 0.45s var(--e-out);
+}
+.group[aria-pressed='true'] { color: var(--ink); padding-left: 1.2vw; }
+.group[aria-pressed='true']::before { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .group:hover { color: var(--ink); }
+}
+.group:focus-visible { outline-offset: -2px; }
+
+/* ── The collection, under the groups ─────────────────────── */
+.tray { margin-top: 3vw; display: flex; flex-direction: column; min-height: 0; }
+.trayTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: var(--t-body);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  padding-bottom: 0.85vw;
+  border-bottom: 1px solid rgb(19 51 39 / 0.12);
+}
+.trayEmpty {
+  margin-top: 0.85vw;
+  max-width: 18em;
+  font-size: var(--t-xs);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink-50);
+}
+.picks {
+  list-style: none;
+  flex: 0 1 auto;
+  min-height: 3.6vw;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pick {
+  display: grid;
+  grid-template-columns: 2.6vw 1fr auto;
+  align-items: center;
+  gap: 0.8vw;
+  padding: 0.5vw 0;
+  border-bottom: 1px solid rgb(19 51 39 / 0.12);
+  animation: pickIn 0.5s var(--e-out) both;
+}
+@keyframes pickIn { from { opacity: 0; transform: translateY(0.6vw); } }
+.pickThumb {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 0.2vw;
+  background: var(--cream);
+}
+.pickThumb img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.pickName { font-size: var(--t-xs); letter-spacing: -0.01em; line-height: 1.2; min-width: 0; }
+.remove {
+  display: grid;
+  place-items: center;
+  width: 1.6vw;
+  height: 1.6vw;
+  border-radius: 50%;
+  color: var(--ink-50);
+  transition: color 0.3s var(--e-out), background-color 0.3s var(--e-out);
+}
+.remove svg { width: 0.6vw; height: 0.6vw; fill: none; stroke: currentColor; stroke-width: 1.3px; overflow: visible; }
+.remove path { vector-effect: non-scaling-stroke; }
+@media (hover: hover) and (pointer: fine) {
+  .remove:hover { color: var(--ink); background: rgb(19 51 39 / 0.06); }
+}
+
+.trayActions { display: flex; align-items: center; gap: 1.2vw; margin-top: 1.2vw; }
+/* The site's blue pill (OrderButton.module.css). */
+.quote {
+  --size: 2.6vw;
+  display: inline-flex;
+  align-items: center;
+  height: var(--size);
+  padding: 0 calc(var(--size) * 0.55);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 500;
+  font-size: calc(var(--t-body) - 1px);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: background-color 0.3s var(--e-out);
+}
+.quote:hover { background: var(--green-deep); }
+.clear {
+  font-size: var(--t-xs);
+  letter-spacing: -0.01em;
+  color: var(--ink-50);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 0.06em no-repeat;
+  transition: color 0.3s var(--e-out), background-size 0.45s var(--e-out);
+}
+.clear:hover { color: var(--ink); background-size: 100% 0.06em; }
+
+/* ── The grid ─────────────────────────────────────────────── */
+.main { grid-column: 4 / -1; }
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6vw;
+}
+
+.bar { display: none; }
+
+@media (width <= 640px) {
+  .lib { display: block; }
+  .side { margin-inline: calc(-1 * var(--margin)); }
+  .sticky { position: static; padding: 0; display: block; max-height: none; }
+  /* Groups: one row that scrolls sideways, under a hairline. */
+  .groups {
+    display: flex;
+    gap: 5vw;
+    overflow-x: auto;
+    padding: 0 var(--margin);
+    border-top: 0;
+    border-bottom: 1px solid rgb(19 51 39 / 0.12);
+    scrollbar-width: none;
+  }
+  .groups::-webkit-scrollbar { display: none; }
+  .groups li { border: 0; flex: none; }
+  .group { padding: 3.5vw 0; gap: 1.4vw; justify-content: flex-start; }
+  .group::before { display: none; }
+  .group[aria-pressed='true'] { padding-left: 0; box-shadow: inset 0 -2px 0 var(--ink); }
+  .groupLabel { font-size: var(--t-xs); white-space: nowrap; }
+  .tray { display: none; }
+
+  .main { margin-top: 5vw; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2vw; }
+
+  /* Sticky to the foot of the window while the grid is in view, then it parks
+     under the last row, so it never sits over the closing card or the footer.
+     Out of the flow (and out of sight) until something is picked. */
+  .bar {
+    position: sticky;
+    bottom: calc(4vw + env(safe-area-inset-bottom));
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    gap: 3vw;
+    margin-top: 6vw;
+    padding: 2.4vw 2.4vw 2.4vw 3vw;
+    border-radius: 3vw;
+    background: var(--paper);
+    box-shadow: 0 0.6vw 1.2vw rgb(0 0 0 / 0.06), 0 3vw 8vw rgb(0 0 0 / 0.12);
+  }
+  .lib[data-tray] .bar { display: flex; animation: barIn 0.6s var(--e-out) both; }
+  .barThumbs { display: flex; }
+  .barThumb {
+    width: 9vw;
+    height: 9vw;
+    border-radius: 1.4vw;
+    background: var(--cream);
+    border: 2px solid var(--paper);
+  }
+  .barThumb + .barThumb { margin-left: -3.5vw; }
+  .barThumb img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .barCount { flex: 1; font-size: var(--t-xs); }
+  .quote { --size: 10vw; font-size: calc(var(--t-xs) - 1px); position: relative; }
+  /* A 44px tap around the pill without changing its size. */
+  .quote::after { content: ''; position: absolute; inset: -4px -2px; border-radius: 999px; }
+}
+@keyframes barIn { from { opacity: 0; transform: translateY(4vw); } }
+@media (prefers-reduced-motion: reduce) {
+  .bar { animation: none !important; }
+}

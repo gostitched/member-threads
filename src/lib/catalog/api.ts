@@ -2,30 +2,22 @@
  * Reading the catalog. Server-side only.
  *
  * ── WHERE IT COMES FROM ──────────────────────────────────────────────────────
- * The pieces come from the Stitched dashboard by default. Set
- * `CATALOG_SOURCE=local` to serve Member Threads' own list in `local.ts` instead
- * (drawn in each colorway, no network), which is kept so switching is one
- * environment variable, not a rewrite.
+ * Products live in the Stitched dashboard, and this site sees only what the dashboard
+ * lets it: a product appears here once it is ACTIVE and PUBLISHED to this site (the
+ * product's Publishing tab). The dashboard decides which site is asking from the embed
+ * key. This file asks the dashboard's public embed API for them from the server, so the
+ * page is rendered with real content (and indexable) rather than filled in after load.
  *
- * Products live in the dashboard, and this site sees only what the dashboard lets it:
- * a product appears here once it is ACTIVE and PUBLISHED to this site (the product's
- * Publishing tab, `product_site_placements`). The dashboard decides which site is
- * asking from the embed key, and its `catalog_public_*` views return that site's
- * placements and nothing else. There is no fallback content: an empty answer renders
- * as an empty catalog. This file asks the dashboard's
- * public embed API for them — the same endpoints the dashboard's catalog web
- * component uses — from the server, so the page is rendered with real content (and
- * indexable) rather than filled in by a script after load.
+ * With no key (a fresh localhost), or with `CATALOG_SOURCE=local`, the site serves
+ * Member Threads' own list in `local.ts` instead, drawn in each colourway, with no
+ * network. The lookbook falls back the same way.
  *
  * ── THE KEY ──────────────────────────────────────────────────────────────────
- * Catalog reads require an embed key; a keyless read is refused. The key is public by
- * design (it sits in page source wherever the catalog is embedded). It is
- * `STITCHED_CATALOG_KEY`, else `NEXT_PUBLIC_EMBED_KEY` (`EMBED_KEY`, the one the request
- * form uses). There is no key in code: never another site's. Without one, nothing is
- * read and the catalog and lookbook render empty.
+ * `STITCHED_CATALOG_KEY`, else `NEXT_PUBLIC_EMBED_KEY` (the one the Member Threads
+ * Vercel project sets, and the request form uses). The key is public by design, but
+ * there is no key in code: never another site's.
  *
- * Server-side requests carry no `Origin`, which the dashboard's allowlist permits;
- * browsers never call the API from this site, so no CORS entry is involved.
+ * Server-side requests carry no `Origin`, which the dashboard's allowlist permits.
  *
  * ── CACHING ──────────────────────────────────────────────────────────────────
  * Live: the dashboard calls `/api/revalidate` after every catalog save, which drops
@@ -33,17 +25,15 @@
  * 60-second timer is the fallback for a ping that never arrives.
  */
 
-import { APP_URL, EMBED_KEY } from '@/lib/site';
-import { LOCAL_CATALOG } from './local';
+/** The dashboard that serves the catalog. */
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.gostitched.com';
 import { fastProduct, fastSet } from './fast';
+import { LOCAL_CATALOG, LOCAL_LOOKBOOK } from './local';
 import type { Catalog, CatalogBrand, CatalogProduct, CatalogSource, Lookbook, LookbookSet } from './types';
 
-/** The dashboard is the default; `CATALOG_SOURCE=local` serves the local list. */
-const LIVE = process.env.CATALOG_SOURCE?.trim().toLowerCase() !== 'local';
-
-/** `STITCHED_CATALOG_KEY`, else `NEXT_PUBLIC_EMBED_KEY` (`EMBED_KEY` in `@/lib/site`), else none. */
-const KEY = process.env.STITCHED_CATALOG_KEY?.trim() || EMBED_KEY;
-const NO_KEY = 'no embed key: set STITCHED_CATALOG_KEY or NEXT_PUBLIC_EMBED_KEY';
+const KEY = process.env.STITCHED_CATALOG_KEY?.trim() || process.env.NEXT_PUBLIC_EMBED_KEY?.trim() || '';
+/** Live from the dashboard when there is a key, unless `CATALOG_SOURCE=local` says otherwise. */
+const LIVE = Boolean(KEY) && process.env.CATALOG_SOURCE?.trim().toLowerCase() !== 'local';
 const REVALIDATE_SECONDS = 60;
 /** Every catalog read carries this tag; `/api/revalidate` drops them all at once. */
 export const CATALOG_TAG = 'stitched-catalog';
@@ -72,13 +62,16 @@ async function getJson<T>(url: string): Promise<{ status: number; body: T | null
 
 const nothing = (source: CatalogSource, brand: CatalogBrand | null): Catalog => ({ source, brand, products: [] });
 
+/**
+ * Thrown when the dashboard can't be read. Throwing (rather than returning an empty
+ * catalog) is deliberate: during a background refresh Next keeps serving the last good
+ * page, and during a deploy the build fails instead of going live with no products.
+ */
+export class CatalogUnavailableError extends Error {}
+
 /** Every product placed on this site, featured first as the dashboard orders them. */
 export async function getCatalog(): Promise<Catalog> {
   if (!LIVE) return LOCAL_CATALOG;
-  if (!KEY) {
-    console.warn(`[catalog] ${NO_KEY}`);
-    return nothing('unavailable', null);
-  }
   const products: CatalogProduct[] = [];
   let brand: CatalogBrand | null = null;
 
@@ -89,15 +82,16 @@ export async function getCatalog(): Promise<Catalog> {
       );
       if (!body) {
         console.error('[catalog] the dashboard refused the catalog read', { status });
-        return nothing('unavailable', null);
+        throw new CatalogUnavailableError(`catalog read refused (${status})`);
       }
       brand = body.catalog.brand;
       products.push(...body.products.map(fastProduct));
       if (!body.page.more) break;
     }
   } catch (error) {
+    if (error instanceof CatalogUnavailableError) throw error;
     console.error('[catalog] could not reach the dashboard', { appUrl: APP_URL, error });
-    return nothing('unavailable', null);
+    throw new CatalogUnavailableError('could not reach the dashboard', { cause: error });
   }
 
   if (products.length === 0) return nothing('empty', brand);
@@ -107,12 +101,15 @@ export async function getCatalog(): Promise<Catalog> {
 /** One product, or null when it is not on this site. */
 export async function getProduct(slug: string): Promise<{ product: CatalogProduct; source: CatalogSource } | null> {
   const catalog = await getCatalog();
+  if (!LIVE) {
+    const local = catalog.products.find((p) => p.slug === slug);
+    return local ? { product: local, source: catalog.source } : null;
+  }
   // The list already holds the full DTO, and is cached; a second request would only
   // repeat it. Fall through to the single-product endpoint for a slug the list missed
   // (placed in the last minute).
   const listed = catalog.products.find((p) => p.slug === slug);
   if (listed) return { product: listed, source: catalog.source };
-  if (!LIVE || !KEY) return null;
 
   try {
     const { body } = await getJson<{ product: CatalogProduct }>(endpoint(`/products/${encodeURIComponent(slug)}`));
@@ -123,24 +120,21 @@ export async function getProduct(slug: string): Promise<{ product: CatalogProduc
 }
 
 /**
- * The lookbook's published sets for this site, in the dashboard's order. Read live
- * whatever `CATALOG_SOURCE` says: there is no local lookbook. No key reads nothing.
- * Throws when the dashboard refuses or can't be reached, so the page keeps its last good
- * render instead of going blank.
+ * The lookbook (Get Inspired): this site's published concept sets, in the dashboard's
+ * order, or the local sets drawn from `local.ts` when the catalog is local. Throws if
+ * the dashboard can't be read, like getCatalog, so a refresh keeps the last good page.
  */
 export async function getLookbook(): Promise<LookbookSet[]> {
-  if (!KEY) {
-    console.warn(`[lookbook] ${NO_KEY}`);
-    return [];
-  }
-  let result: Awaited<ReturnType<typeof getJson<Lookbook>>>;
+  if (!LIVE) return LOCAL_LOOKBOOK;
+  let result: { status: number; body: Lookbook | null };
   try {
     result = await getJson<Lookbook>(endpoint('/lookbook'));
   } catch (error) {
-    throw new Error(`[lookbook] could not reach the dashboard at ${APP_URL}`, { cause: error });
+    throw new CatalogUnavailableError(`lookbook: could not reach the dashboard at ${APP_URL}`, { cause: error });
   }
-  if (!result.body) throw new Error(`[lookbook] the dashboard refused the lookbook read (${result.status})`);
-  return [...result.body.sets.map(fastSet)]
+  if (!result.body) throw new CatalogUnavailableError(`lookbook read refused (${result.status})`);
+  return result.body.sets
+    .map(fastSet)
     .sort((a, b) => a.sort - b.sort)
     .map((set) => ({ ...set, pieces: [...set.pieces].sort((a, b) => a.position - b.position) }));
 }

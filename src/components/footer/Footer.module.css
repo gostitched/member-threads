@@ -1,0 +1,84 @@
+/* After Aside's footer, toned to Member Threads: a slim cream band, link columns
+   on a five-column grid with muted caption labels, a hairline above the copyright row. */
+.footer {
+  padding: 4vw var(--margin) 2.2vw;
+}
+
+/* The band: cream on paper; the closing line left, the button right. */
+.card {
+  display: flex; align-items: center; justify-content: space-between; gap: 4vw;
+  padding: 2.6vw 2.8vw; border-radius: 0.6vw;
+  background: var(--cream);
+}
+.line {
+  text-wrap: balance;
+  font-size: var(--t-medium); font-weight: 400; letter-spacing: -0.04em; line-height: 1.08;
+}
+.line span { display: block; }
+
+.cols {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gutter);
+  padding: 3.6vw 0 4.4vw;
+}
+.label { font-size: var(--t-xs); letter-spacing: -0.01em; color: var(--ink-50); margin-bottom: 1.1vw; }
+.col ul { list-style: none; display: grid; gap: 0.55vw; }
+.col a {
+  display: inline-flex; align-items: center; gap: 0.3em;
+  font-size: var(--t-xs); letter-spacing: -0.01em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 0.06em no-repeat;
+  transition: background-size 0.45s var(--e-out);
+}
+.col a:hover { background-size: 100% 0.06em; }
+.out { width: 0.62em; height: 0.62em; flex: none; }
+/* Family links: the arrow rides with the last word (see withArrow), at the flex gap's 0.3em. */
+.nowrap { white-space: nowrap; }
+.nowrap .out { display: inline-block; margin-left: 0.3em; vertical-align: 0.02em; }
+
+.base {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 1.6vw; border-top: 1px solid var(--rule-c);
+  font-size: var(--t-xs); letter-spacing: -0.01em; color: var(--ink-50);
+}
+.legal { display: flex; flex-wrap: wrap; gap: 0 1.4vw; }
+.legal a { transition: color 0.3s var(--e-out); }
+.legal a:hover { color: var(--ink); }
+.icon { display: grid; place-items: center; color: var(--ink-50); transition: color 0.3s var(--e-out); }
+.icon:hover { color: var(--ink); }
+.icon svg { width: 1.15vw; height: 1.15vw; }
+
+/* Tablets: the desktop vw sizes run too small here (8px links at 768), so
+   the footer text keeps a floor. */
+@media (641px <= width <= 1024px) {
+  .label, .col a, .base { font-size: max(var(--t-xs), 13px); }
+  .icon svg { width: max(1.15vw, 16px); height: max(1.15vw, 16px); }
+}
+
+/* Touch sizes: column links sit on 32px rows so the list stays tight, and a
+   hit area 6px above and below makes each one 44px to tap. The list's negative
+   margin cancels the extra row height above the first link and below the last,
+   so labels and rules stay where they were. */
+@media (width <= 1024px) {
+  .col ul { gap: 0; margin-block: calc((1.25em - 32px) / 2); font-size: var(--t-xs); }
+  .col a { min-height: 32px; position: relative; }
+  .col a::after { content: ''; position: absolute; inset: -6px 0; }
+  .legal a { min-height: 44px; }
+  .legal { align-items: center; }
+  .legal a { display: inline-flex; align-items: center; }
+  .icon { flex: none; width: 44px; height: 44px; margin: -13px; }
+}
+@media (641px <= width <= 1024px) {
+  .col ul { font-size: max(var(--t-xs), 13px); }
+  .base { padding-top: max(0.4vw, 2px); }
+}
+
+@media (width <= 640px) {
+  .footer { padding: 10vw var(--margin) calc(6vw + env(safe-area-inset-bottom)); }
+  .card { flex-direction: column; align-items: flex-start; gap: 6vw; padding: 7vw 6vw; border-radius: 2.4vw; }
+  .cols { grid-template-columns: 1fr 1fr; row-gap: 9vw; padding: 11vw 0 12vw; }
+  .label { margin-bottom: 3.5vw; }
+  .base { padding-top: 5vw; }
+  .legal { gap: 0 4vw; }
+  .legal span { flex-basis: 100%; padding-block: 1vw 1.5vw; } /* the copyright on its own line, the links under it */
+  .base { align-items: flex-end; }
+  .icon svg { width: 4.6vw; height: 4.6vw; }
+}

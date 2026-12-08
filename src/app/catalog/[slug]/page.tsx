@@ -1,111 +1,115 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import '../catalog.css';
-import ProductCard from '@/components/catalog/ProductCard';
-import ProductPanels from '@/components/catalog/ProductPanels';
-import ProductView from '@/components/catalog/ProductView';
-import { getCatalog, getProduct } from '@/lib/catalog/api';
 import type { CatalogProduct } from '@/lib/catalog/types';
-import { flatBreaks, leadTimeLabel } from '@/lib/catalog/util';
+import { notFound, permanentRedirect } from 'next/navigation';
+import Ladder from '@/components/catalog/Ladder';
+import { Decoration, LeadTime, Panel, SizeChart } from '@/components/catalog/Panels';
+import StyleCard from '@/components/catalog/StyleCard';
+import StyleView from '@/components/catalog/StyleView';
+import { GROUPS, fromPrice, specRows } from '@/components/catalog/data';
+import { getCatalog, getProduct } from '@/lib/catalog/api';
+import { flatBreaks, includedDecoration, isThin } from '@/lib/catalog/util';
+import { JsonLd, breadcrumbs, product as productLd } from '@/lib/schema';
+import s from '@/components/catalog/page.module.css';
+import st from '@/components/catalog/style.module.css';
+import { pageMeta } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
+
+/** Old slug → new slug, for styles renamed in the dashboard. Only used once the old slug stops resolving. */
+const RENAMED: Record<string, string> = {};
+
+/** Build every style at deploy; the dashboard's revalidate ping refreshes them, and new slugs render on first visit. */
+export async function generateStaticParams() {
+  const { products } = await getCatalog();
+  return products.map((p) => ({ slug: p.slug }));
+}
+
+/** Same category first, then the same group (e.g. Hoodies & Crewnecks). None beats an unrelated pick (a hat suggesting leggings). */
+function similarTo(product: CatalogProduct, all: CatalogProduct[]): CatalogProduct[] {
+  const group = GROUPS.find((g) => g.cats.includes(product.category ?? ''));
+  const others = all.filter((p) => p.slug !== product.slug && p.images.length > 0);
+  const sameCat = others.filter((p) => product.category && p.category === product.category);
+  const sameGroup = others.filter((p) => !sameCat.includes(p) && group?.cats.includes(p.category ?? ''));
+  // A small catalog can have fewer than four in the group: fill the row with the rest.
+  const rest = others.filter((p) => !sameCat.includes(p) && !sameGroup.includes(p));
+  return [...sameCat, ...sameGroup, ...rest].slice(0, 4);
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await getProduct((await params).slug);
   if (!found) return {};
   const { product } = found;
-  const image = product.images.find((i) => i.isPrimary) ?? product.images[0];
+  // A local drawing is SVG, which link previews can't show: only photos go in Open Graph.
+  const image = [product.images.find((i) => i.isPrimary), ...product.images].find((i) => i && !i.url.startsWith('/api/drawn/'));
+  const title = `Custom ${product.name} | Member Threads`;
+  const description = product.description?.split(/\n\s*\n/)[0]?.trim() || `${product.name}, designed into a custom collection for your organization by Member Threads. From 36 pieces, design included.`;
   return {
-    // The first paragraph only: product descriptions run to two.
-    description:
-      product.description?.split(/\n\s*\n/)[0] ??
-      `${product.name}, designed into a custom collection for your organization by Member Threads. From 36 pieces, design included.`,
-    ...(image ? { openGraph: { images: [{ url: image.url }] } } : {}),
+    ...pageMeta(`/catalog/${product.slug}`, title, description, image ? [{ url: image.url, alt: product.name }] : undefined),
+    ...(isThin(product) ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
-const SIZE_LADDER = ['2XS', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'];
-
-/** One run of sizes: unbroken, it collapses to its ends ("S–2XL"); otherwise it is listed. */
-function runLabel(codes: string[]): string {
-  const at = codes.map((c) => SIZE_LADDER.indexOf(c));
-  const unbroken = codes.length > 2 && at.every((n, i) => n >= 0 && (i === 0 || n === at[i - 1] + 1));
-  return unbroken ? `${codes[0]}–${codes[codes.length - 1]}` : codes.join(', ');
-}
-
-/**
- * Sizes, youth and adult as two runs ("Youth XS–XL · Adult S–2XL"): a team or a family
- * day can be both. Youth sizes are coded with a leading Y (YXS, YM). Sizes only: bigger
- * sizes cost the same, so no upcharges are shown.
- */
-function sizesLabel(p: CatalogProduct): string | null {
-  if (p.sizeMode === 'one_size') return 'One size';
-  if (p.sizes.length === 0) return null;
-  const codes = p.sizes.map((s) => s.code.toUpperCase().replace(/^XXS$/, '2XS').replace(/^XXL$/, '2XL'));
-  const youth = codes.filter((c) => /^Y./.test(c)).map((c) => c.slice(1));
-  const adult = codes.filter((c) => !/^Y./.test(c));
-  if (youth.length === 0) return runLabel(adult);
-  return [`Youth ${runLabel(youth)}`, adult.length ? `Adult ${runLabel(adult)}` : null].filter(Boolean).join(' · ');
-}
-
-/** The few facts a buyer asks about; the rest is for the call with your designer. */
-function specRows(p: CatalogProduct): Array<[string, string]> {
-  const rows: Array<[string, string | null]> = [
-    ['Sizes', sizesLabel(p)],
-    ['Fabric', p.fabric],
-    ['Weight', p.gsm ? `${p.gsm} gsm` : null],
-    ['Fit', p.fit],
-    ['Turnaround', leadTimeLabel(p)],
-    ['Minimum', p.minimumOrderQuantity ? `${p.minimumOrderQuantity} pieces` : null],
-  ];
-  return rows.filter((r): r is [string, string] => Boolean(r[1]));
-}
-
-export default async function ProductPage({ params }: Props) {
+/** A style page: the sketch large on the left, the facts on the right, then the panels. */
+export default async function StylePage({ params }: Props) {
   const { slug } = await params;
   const [found, catalog] = await Promise.all([getProduct(slug), getCatalog()]);
-  if (!found) notFound();
+  // getCatalog throws if the dashboard is unreachable, so reaching here means the
+  // catalog loaded and this slug really isn't in it: only then redirect or 404.
+  if (!found) {
+    if (catalog.source === 'live' && RENAMED[slug]) permanentRedirect(`/catalog/${RENAMED[slug]}`);
+    notFound();
+  }
   const { product } = found;
 
-  const specs = specRows(product);
   const breaks = flatBreaks(product.pricing);
-  const others = catalog.products.filter((p) => p.slug !== product.slug);
-  const related = [
-    ...others.filter((p) => p.category && p.category === product.category),
-    ...others.filter((p) => !p.category || p.category !== product.category),
-  ].slice(0, 3);
+  const minimum = product.minimumOrderQuantity ?? breaks[0]?.minQuantity ?? null;
+  const specs = specRows(product, minimum);
+  const similar = similarTo(product, catalog.products);
+  const hasChart = Object.keys(product.sizeChart).length > 0;
 
   return (
-    <div>
-      <div className="shell pb-16 pt-4 sm:pt-6">
-        <nav aria-label="Breadcrumb" className="mb-8">
-          <Link href="/catalog" className="link-arrow text-ink">
-            <span aria-hidden>←</span> <span className="link-u">All pieces</span>
-          </Link>
-        </nav>
-        <ProductView product={product} />
+    <>
+      <div className={s.page} key={slug}>
+        <StyleView product={product} price={fromPrice(product)} specs={specs} />
+
+        <div className={st.panels}>
+          {breaks.length > 0 && (
+            <Panel title="Order more, pay less." id="catalog-ladder">
+              <Ladder breaks={breaks} minimum={minimum} />
+            </Panel>
+          )}
+          {product.leadTimeDays && (
+            <Panel title="When you’ll have it." id="catalog-lead">
+              <LeadTime product={product} />
+            </Panel>
+          )}
+          {hasChart && (
+            <Panel title="Size chart." id="catalog-sizes">
+              <SizeChart chart={product.sizeChart} unit={product.sizeChartUnit} />
+            </Panel>
+          )}
+          {includedDecoration(product.decorationMethods).length > 0 && (
+            <Panel title="Decoration, included." id="catalog-decoration">
+              <Decoration methods={product.decorationMethods} />
+            </Panel>
+          )}
+        </div>
+
+        {similar.length > 0 && (
+          <section className={st.similar} aria-labelledby="catalog-similar">
+            <div className={st.similarHead}>
+              <h2 id="catalog-similar" className={st.similarTitle}>Similar styles.</h2>
+              <a href="/catalog" className={st.all}>See all styles</a>
+            </div>
+            <ul className={st.row}>
+              {similar.map((p, i) => (
+                <li key={p.slug}><StyleCard product={p} index={i} /></li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
-
-      <ProductPanels product={product} specs={specs} breaks={breaks} />
-
-      {related.length > 0 && (
-        <section className="shell pb-20 sm:pb-28">
-          <div className="mb-8 flex items-end justify-between gap-6">
-            <h2 className="t-h2">
-              Goes <em>with it.</em>
-            </h2>
-            <Link href="/catalog" className="link-arrow">
-              <span className="link-u">Every piece</span> <span aria-hidden>→</span>
-            </Link>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
-        </section>
-      )}
-    </div>
+      <JsonLd data={[productLd(product), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Catalog', path: '/catalog' }, { name: product.name, path: `/catalog/${product.slug}` }])]} />
+    </>
   );
 }

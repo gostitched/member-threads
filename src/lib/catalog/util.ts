@@ -243,8 +243,29 @@ export function countBy<T>(items: T[], keysOf: (item: T) => Iterable<string>): M
   return counts;
 }
 
-export function leadTimeLabel(product: CatalogProduct): string | null {
+/** A style page with too little of its own copy to be worth indexing (until the dashboard fills it in). */
+export const isThin = (p: { description: string | null }) => (p.description ?? '').trim().split(/\s+/).filter(Boolean).length < 40;
+
+/** A product's lead time in days, exactly as the dashboard's production from/to sets it. */
+export function leadDays(product: CatalogProduct): { min: number; max: number } | null {
   const lt = product.leadTimeDays;
   if (!lt) return null;
-  return lt.min === lt.max ? `${lt.min} days` : `${lt.min}–${lt.max} days`;
+  return { min: lt.min, max: Math.max(lt.min, lt.max) };
 }
+
+/** The one way the site states a lead time: "6–8 weeks" (or "6 weeks" when there's no range). Spec row and panel both use it. */
+export function leadTimeLabel(product: CatalogProduct): string | null {
+  const lt = leadDays(product);
+  if (!lt) return null;
+  const min = Math.round(lt.min / 7);
+  const max = Math.round(lt.max / 7);
+  return max > min ? `${min}–${max} weeks` : `${min} weeks`;
+}
+
+/**
+ * The decoration a style lists, as the site shows it. Member Threads charges nothing
+ * extra for customization (woven labels and hang tags included), so only packaging and
+ * bags, which are not part of a garment's price, are left out.
+ */
+export const includedDecoration = (methods: string[]) =>
+  methods.filter((m) => !/\b(bags?|packag\w*|boxe?s?)\b/i.test(m));

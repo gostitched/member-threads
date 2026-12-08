@@ -1,0 +1,43 @@
+/* Shared by the catalog pages. */
+.page {
+  padding: 7.1vw var(--margin) 4vw; /* under the header by about a side margin; the footer closes the page */
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4vw;
+  margin-bottom: 3.4vw;
+}
+.title {
+  font-size: var(--t-h2);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.title :global(.mask) { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.muted { color: rgb(19 51 39 / 0.6); }
+.lede {
+  max-width: 24em;
+  font-size: var(--t-body);
+  line-height: 1.3;
+  color: rgb(19 51 39 / 0.72);
+  text-align: right;
+  text-wrap: balance; /* MT's longer copy: even lines, no short last line */
+}
+
+.empty {
+  padding: 6vw 0;
+  font-size: var(--t-small);
+  letter-spacing: -0.03em;
+  color: var(--ink-50);
+}
+
+@media (width <= 640px) {
+  .page { padding: 28vw var(--margin) 8vw; }
+  .head { display: block; margin-bottom: 7vw; }
+  .lede { margin-top: 4vw; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page { animation: none; }
+}

@@ -1,23 +1,33 @@
-import Faq from '@/components/Faq';
-import Hero from '@/components/Hero';
-import Intro from '@/components/Intro';
-import HowItWorks from '@/components/HowItWorks';
-import Chapter from '@/components/chapter/Chapter';
+import SketchCard from '@/components/heroes/04/SketchCard';
+import Included from '@/components/home/Included/Included';
+import DesignBoard from '@/components/home/Design/DesignBoard';
+import Process from '@/components/home/Process/Process';
+import Faq from '@/components/home/Faq/Faq';
+import CatalogSection from '@/components/catalog/CatalogSection';
+import type { Metadata } from 'next';
+import { JsonLd, organization, website } from '@/lib/schema';
 
-/**
- * The home page, in order: the hero (the headline and two photographs on a beige
- * plate), the chapter (the toy hoodie on its grid, the three-piece row, the green
- * finale), what we are, four steps, the questions. Every other ground is paper; one
- * frame (`.shell`) so every left edge lines up with the logo.
- */
-export default function HomePage() {
+/** The canonical lives here, not in the layout, so pages without their own (the 404) don't claim the home page's. */
+export const metadata: Metadata = { alternates: { canonical: '/' } };
+
+/** The hero's hairline, between every section after it. */
+const Rule = () => <hr className="section-rule" />;
+
+/** Home: the chosen hero (sketch → product card), "One price. Everything included.", then free design, then how it works, then the catalog, then the FAQ. */
+export default function Home() {
   return (
     <>
-      <Hero />
-      <Chapter />
-      <Intro />
-      <HowItWorks />
+      <SketchCard />
+      <Included />
+      <Rule />
+      <DesignBoard />
+      <Rule />
+      <Process />
+      <Rule />
+      <CatalogSection />
+      <Rule />
       <Faq />
+      <JsonLd data={[organization(), website()]} />
     </>
   );
 }
