@@ -34,6 +34,7 @@ export const fastProduct = (p: CatalogProduct): CatalogProduct => ({
   marketingImages: p.marketingImages.map(asset),
 });
 
+/** A lookbook set with its flats served the same way. */
 export const fastSet = (s: LookbookSet): LookbookSet => ({
   ...s,
   pieces: s.pieces.map((piece) => ({ ...piece, front: asset(piece.front), back: piece.back ? asset(piece.back) : null })),

@@ -1,0 +1,30 @@
+/* Case studies: the catalog head, photos in a two-column grid, then ruled panels. */
+.grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6vw; }
+.cardLink { display: block; }
+.cardImg { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0.4vw; background: #e8e6e1; }
+.cardText { display: flex; justify-content: space-between; gap: 1vw; padding: 0.9vw 0.2vw 0; font-size: calc(var(--t-body) - 1px); letter-spacing: -0.02em; }
+.cardText span:last-child { color: var(--ink-50); }
+.photos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6vw; }
+.photos img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0.4vw; background: #e8e6e1; }
+.photos li:first-child { grid-column: 1 / -1; }
+.photos li:first-child img { aspect-ratio: 16 / 10; }
+.photos img.drawing { object-fit: contain; background: #fff; }
+.panels { margin-top: 8vw; }
+.panels p { font-size: var(--t-body); line-height: 1.4; letter-spacing: -0.02em; max-width: 36em; }
+.panels p + p { margin-top: 1vw; }
+.links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.8vw 2.4vw; }
+.links a { font-size: var(--t-small); letter-spacing: -0.03em; background: linear-gradient(currentColor, currentColor) 0 100% / 0 0.06em no-repeat; transition: background-size 0.45s var(--e-out); }
+.links a:hover { background-size: 100% 0.06em; }
+
+@media (width <= 640px) {
+  .grid, .photos { grid-template-columns: 1fr; gap: 3vw; }
+  .cardImg, .photos img { border-radius: 1.6vw; }
+  /* One column: show every photo at its own shape, nothing cropped. */
+  .cardImg, .photos img, .photos li:first-child img { aspect-ratio: auto; height: auto; }
+  .cardText { padding: 2.4vw 0.4vw 0; }
+  .panels { margin-top: 14vw; }
+  .panels p + p { margin-top: 3vw; }
+  .links { gap: 2vw 6vw; }
+  /* Taller hit area for thumbs (about 44px), without moving the row. */
+  .links a { display: inline-block; padding-block: 3.2vw; margin-block: -3.2vw; }
+}

@@ -1,5 +1,9 @@
 /**
- * Member Threads' catalog, held here rather than in the dashboard.
+ * Member Threads' own catalog, held here rather than in the dashboard.
+ *
+ * The site reads the dashboard when it has an embed key (see api.ts). With none, as on
+ * a fresh localhost, or with `CATALOG_SOURCE=local`, it serves this list, so the
+ * catalog always shows real Member Threads styles instead of an empty page.
  *
  * Every style below is a foundation, not a finished SKU: an organization starts
  * from the established pattern and changes the color, fabric, fit, graphics,
@@ -10,12 +14,13 @@
  * [CONFIRM] and must be checked against real costing before launch. Size charts
  * are standard blank measurements, also [CONFIRM].
  *
- * There are no photographs yet, on purpose: `images` stays empty and GarmentArt
- * draws each piece in its colorways. Served when `CATALOG_SOURCE=local`; by default the site reads the
- * dashboard instead (see api.ts).
+ * There are no photographs yet: each style's images are flat drawings in its first
+ * two colourways, served by `/api/drawn/[kind]/[hex]` (see drawn.ts).
  */
 
-import type { Catalog, CatalogProduct, Colorway, PublicPricing } from './types';
+import type { Catalog, CatalogProduct, Colorway, LookbookPieceKind, LookbookSet, PublicPricing } from './types';
+import { garmentKind, type GarmentKind } from './util';
+import { DRAWN_FIT } from './drawn';
 
 const UPDATED = '2026-10-01T00:00:00.000Z';
 
@@ -139,6 +144,19 @@ function style(p: Partial<CatalogProduct> & Pick<CatalogProduct, 'slug' | 'name'
   };
 }
 
+/** The style drawn in its first two colourways: the first is the card, the second its hover. */
+function drawn(p: CatalogProduct): CatalogProduct {
+  const kind = garmentKind(p);
+  const images = p.colorways
+    .filter((c) => c.hex)
+    .slice(0, 2)
+    .map((c, i) => {
+      const url = `/api/drawn/${kind}/${c.hex!.replace('#', '').toUpperCase()}`;
+      return { url, thumbUrl: url, alt: `${p.name} in ${c.name}`, isPrimary: i === 0 };
+    });
+  return { ...p, images };
+}
+
 /** Segment tags, so search and the list read the way buyers describe themselves. */
 const SEG = {
   campus: 'University clubs',
@@ -154,7 +172,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'heavyweight-hoodie',
     name: 'Heavyweight Hoodie',
     styleNumber: 'MT-01',
-    category: 'Fleece',
+    category: 'Hoodies',
     isFeatured: true,
     description:
       'The piece most collections are built on. A dense brushed-back fleece with a relaxed body, a lined double-layer hood and ribbed cuffs and hem that hold their shape wash after wash.\n\n' +
@@ -172,7 +190,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'quarter-zip',
     name: 'Quarter-Zip Pullover',
     styleNumber: 'MT-02',
-    category: 'Fleece',
+    category: 'Quarter Zips',
     isFeatured: true,
     description:
       'A clean mid-layer for offices, sidelines and alumni weekends. Smooth-faced fleece outside, brushed inside, with a stand collar and a metal quarter zip.\n\n' +
@@ -190,7 +208,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'embroidered-polo',
     name: 'Embroidered Polo',
     styleNumber: 'MT-03',
-    category: 'Polos & Rugbys',
+    category: 'Polos',
     isFeatured: true,
     description:
       'A heavy cotton piqué polo with a knit collar, a two-button placket and a side-vented hem. The polo you wear to the club, the client dinner and the tournament.\n\n' +
@@ -210,7 +228,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'heavyweight-crewneck',
     name: 'Heavyweight Crewneck',
     styleNumber: 'MT-04',
-    category: 'Fleece',
+    category: 'Crewnecks',
     description:
       'A heavyweight crewneck in the same fleece as the hoodie, with a tall rib collar, a cover-stitched neck and a straight hem. Quiet enough for an embroidered crest, sturdy enough for chenille.',
     fabric: '80/20 cotton-poly brushed-back fleece',
@@ -228,7 +246,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'heavyweight-tee',
     name: 'Heavyweight Tee',
     styleNumber: 'MT-05',
-    category: 'Tees',
+    category: 'T-Shirts',
     description:
       'A thick, structured cotton tee with a tight rib neck and a slightly boxy body. Garment-dyed on request, so it wears in rather than out.',
     fabric: '100% combed cotton jersey',
@@ -244,7 +262,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'long-sleeve-tee',
     name: 'Long Sleeve Tee',
     styleNumber: 'MT-06',
-    category: 'Tees',
+    category: 'Long Sleeve T-Shirts',
     description:
       'The heavyweight tee with a full sleeve and rib cuffs. Room for a sleeve print or a running sleeve hit, which is most of the reason to choose it.',
     fabric: '100% combed cotton jersey',
@@ -262,7 +280,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'rugby-shirt',
     name: 'Rugby Shirt',
     styleNumber: 'MT-07',
-    category: 'Polos & Rugbys',
+    category: 'Rugbys',
     description:
       'A heavy jersey rugby with a woven twill collar, a rubber-button placket and reinforced side vents. Solid or hooped, in your colors.\n\n' +
       'An embroidered crest on the chest and a number or year on the sleeve make it a club piece.',
@@ -281,7 +299,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'coach-jacket',
     name: 'Coach Jacket',
     styleNumber: 'MT-08',
-    category: 'Outerwear',
+    category: 'Jackets',
     description:
       'A water-resistant nylon shell with a mesh lining, a snap front and a drawcord hem. Light enough for three seasons, with a large back panel for a print or a full embroidered mark.',
     fabric: 'Nylon taslan, water-resistant, mesh lined',
@@ -298,7 +316,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'quilted-vest',
     name: 'Quilted Vest',
     styleNumber: 'MT-09',
-    category: 'Outerwear',
+    category: 'Vests',
     description:
       'A lightweight quilted vest with a stand collar, a full zip and zip hand pockets. Worn over a quarter-zip or an oxford, it is the corporate team piece that people keep.',
     fabric: 'Poly shell, synthetic insulation',
@@ -317,7 +335,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'fleece-sweatpant',
     name: 'Fleece Sweatpant',
     styleNumber: 'MT-10',
-    category: 'Bottoms',
+    category: 'Sweatpants',
     description:
       'Cut to pair with the hoodie: the same fleece and the same color, with a straight leg, a rib cuff, an elastic drawcord waist and a back patch pocket. Embroidery on the hip.',
     fabric: '80/20 cotton-poly brushed-back fleece',
@@ -333,7 +351,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'club-short',
     name: 'Club Short',
     styleNumber: 'MT-11',
-    category: 'Bottoms',
+    category: 'Athletic Shorts',
     description:
       'A French terry short with a 6.5 inch inseam, an elastic drawcord waist and side pockets. The run-club and studio piece, made to match the tee.',
     fabric: 'Cotton French terry',
@@ -351,7 +369,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'dad-hat',
     name: 'Dad Hat',
     styleNumber: 'MT-12',
-    category: 'Headwear',
+    category: 'Hats',
     description:
       'An unstructured six-panel cap in washed cotton twill, with a curved brim and a self-fabric strap with a brass buckle. Low profile, broken in from the first wear.',
     fabric: 'Washed cotton twill',
@@ -369,7 +387,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'five-panel-cap',
     name: 'Five-Panel Cap',
     styleNumber: 'MT-13',
-    category: 'Headwear',
+    category: 'Hats',
     description:
       'A flat-brim five-panel in nylon or cotton ripstop, with a seamless front panel built for a woven label or a single line of embroidery, and a quick-release strap.',
     fabric: 'Nylon or cotton ripstop',
@@ -389,7 +407,7 @@ const PRODUCTS: CatalogProduct[] = [
     slug: 'canvas-tote',
     name: 'Canvas Tote',
     styleNumber: 'MT-14',
-    category: 'Bags',
+    category: 'Totes',
     description:
       'A heavy cotton canvas tote with long handles and a gusseted base. The welcome-kit and event piece that keeps going to the grocery store for years.',
     fabric: '100% cotton canvas',
@@ -408,5 +426,60 @@ const PRODUCTS: CatalogProduct[] = [
 export const LOCAL_CATALOG: Catalog = {
   source: 'live',
   brand: { slug: 'member-threads', displayName: 'Member Threads' },
-  products: PRODUCTS,
+  products: PRODUCTS.map(drawn),
 };
+
+// ── the lookbook ─────────────────────────────────────────────────────────────
+
+/** The lookbook's kind for a drawn silhouette. Jackets, vests and rugbys have none yet. */
+const LOOKBOOK_KIND: Record<GarmentKind, LookbookPieceKind> = {
+  tee: 'tee', longsleeve: 'tee', hoodie: 'hoodie', crewneck: 'crewneck', quarterzip: 'quarter_zip',
+  polo: 'polo', rugby: 'other', jacket: 'other', vest: 'other', cap: 'hat', fivepanel: 'hat',
+  beanie: 'hat', tote: 'tote', pants: 'sweatpant', shorts: 'short', generic: 'other',
+};
+
+/**
+ * Concept sets for the lookbook when there is no dashboard to read: a pair of styles
+ * per organization, in that organization's kind of colours. Each piece is one of the
+ * styles above, drawn in one of its colourways and marked with a made-up club name.
+ * Concepts, not anyone's real order.
+ */
+const SETS: Array<{ theme: string; mark: [text: string, style: 'varsity' | 'script']; pieces: Array<[slug: string, colour: string, markHex: string]> }> = [
+  { theme: 'University club', mark: ['Ridgeview', 'varsity'], pieces: [['heavyweight-hoodie', 'Forest', 'EEE6D9'], ['fleece-sweatpant', 'Forest', 'EEE6D9']] },
+  { theme: 'Corporate team', mark: ['Northwind', 'varsity'], pieces: [['quarter-zip', 'Navy', 'EEE6D9'], ['quilted-vest', 'Black', 'C4B19A']] },
+  { theme: 'Alumni association', mark: ['Alumni', 'script'], pieces: [['embroidered-polo', 'White', '133327'], ['dad-hat', 'Navy', 'EEE6D9']] },
+  { theme: 'Run club', mark: ['Harbor Run Club', 'script'], pieces: [['long-sleeve-tee', 'Sand', '133327'], ['club-short', 'Navy', 'EEE6D9']] },
+  { theme: 'Nonprofit volunteers', mark: ['Green Acres', 'script'], pieces: [['heavyweight-tee', 'Cream', '133327'], ['canvas-tote', 'Natural', '133327']] },
+  { theme: 'Social club', mark: ['Lawn Society', 'script'], pieces: [['heavyweight-crewneck', 'Oatmeal Heather', '133327'], ['rugby-shirt', 'Burgundy', 'EEE6D9']] },
+  { theme: 'Sideline staff', mark: ['Staff', 'varsity'], pieces: [['coach-jacket', 'Khaki', '133327'], ['five-panel-cap', 'Navy', 'EEE6D9']] },
+  { theme: 'Company onboarding', mark: ['Fieldwork', 'varsity'], pieces: [['heavyweight-hoodie', 'Heather Grey', '133327'], ['canvas-tote', 'Black', 'EEE6D9']] },
+  { theme: 'Fitness studio', mark: ['Studio Nine', 'varsity'], pieces: [['heavyweight-tee', 'Black', 'EEE6D9'], ['club-short', 'Heather Grey', '133327']] },
+];
+
+export const LOCAL_LOOKBOOK: LookbookSet[] = SETS.map((set, i) => ({
+  id: `local-${i + 1}`,
+  theme: set.theme,
+  sort: i,
+  pieces: set.pieces.map(([slug, colour, markHex], position) => {
+    const product = PRODUCTS.find((p) => p.slug === slug)!;
+    const hex = (product.colorways.find((c) => c.name === colour) ?? product.colorways[0]).hex!;
+    const kind = garmentKind(product);
+    // Each concept carries its made-up club's name, so the wall reads as designed sets.
+    const [text, style] = set.mark;
+    // Cropped to the garment (fit=1), so the flats fill the wall's frames like Mitzvah's mockups.
+    const mark = `?m=${encodeURIComponent(text)}&mc=${markHex}&ms=${style}&fit=1`;
+    const url = `/api/drawn/${kind}/${hex.replace('#', '').toUpperCase()}${mark}`;
+    return {
+      id: `local-${i + 1}-${position}`,
+      position,
+      kind: LOOKBOOK_KIND[kind],
+      label: product.name,
+      product: { slug: product.slug, name: product.name },
+      w: DRAWN_FIT.w,
+      h: DRAWN_FIT.h,
+      front: { url, thumbUrl: url },
+      back: null,
+    };
+  }),
+}));
+

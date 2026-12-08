@@ -1,0 +1,214 @@
+/*
+ * About: one quiet page, after Oliver Bernotat's About (Details bf66fa8f).
+ * A centred heading, then one profile row: portrait | story | facts.
+ * The reference sizes its columns 280 / 472 / 280 at 1280px; here they are
+ * 19.5vw / 34vw / 19.5vw so the row reads at the same proportions.
+ */
+
+.page {
+  padding: 7.1vw var(--margin) 4vw; /* the footer closes the page */
+}
+
+
+.row,
+.headB,
+.headC {
+  display: grid;
+  grid-template-columns: 17vw 30vw 15vw;
+  justify-content: center;
+  align-items: start;
+  column-gap: 2.8vw;
+}
+
+/* ── Title concepts ───────────────────────────────────────────── */
+.titleA,
+.titleB,
+.titleC {
+  margin: 0;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+/* A: the title is the story column's first line, top-aligned with the
+   photo and the facts, so the row starts as one block. */
+.titleA {
+  margin-bottom: 1.6vw;
+  font-size: var(--t-h2);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+/* B: display title over the row, on the row's own left edge. */
+.headB { margin-bottom: 3.2vw; }
+.titleB {
+  grid-column: 1 / -1;
+  font-size: min(6.4vw, 12.5svh);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+/* C: centred title, a hairline across the row, then the row. */
+.headC {
+  width: calc(17vw + 30vw + 15vw + 2 * 2.8vw); /* the row's own width */
+  margin-inline: auto;
+  margin-bottom: 3.2vw;
+  padding-bottom: 2.4vw;
+  border-bottom: 1px solid rgb(19 51 39 / 0.15);
+}
+.titleC {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: var(--t-h2);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+/* Portrait column sits above the page grain (fixed canvas, z 9999). The column
+   is the transformed element, so it carries the z-index itself. */
+.side {
+  position: relative;
+  z-index: 10000;
+}
+
+.card {
+  animation: fade-up 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.1s both;
+  margin: 0;
+  padding: 0.45vw;
+  background: #fff;
+  border-radius: 0.9vw;
+  box-shadow:
+    0 0.1vw 0.2vw rgb(0 0 0 / 0.06),
+    0 0.8vw 1.6vw -0.4vw rgb(0 0 0 / 0.12),
+    0 2.4vw 4vw -1.6vw rgb(0 0 0 / 0.14);
+}
+
+/* Further cards down the photo column: same card, well below, set down a beat later. */
+.more {
+  margin-top: 7vw;
+  animation-delay: var(--d, 0.3s);
+}
+/* One working photo sits in the right column, under the facts, on desktop only;
+   on a phone it stays with the others. */
+.right { position: relative; z-index: 10000; margin-top: 3vw; }
+.phoneOnly { display: none; }
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 0.55vw;
+}
+
+/* Text inside the card: 1px under the same text outside (law 5). */
+.sign {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6vw 0.35vw 0.2vw;
+  font-size: calc(var(--t-xs) - 1px);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.sign span:last-child { color: var(--ink-50); }
+
+.story p {
+  margin: 0;
+  font-size: var(--t-body);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.story p + p { margin-top: 1em; }
+.story a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+  transition: color 0.35s var(--e-out);
+}
+.story a:hover,
+.story a:focus-visible { color: var(--blue); }
+
+/* "Stitched was created to change that." set apart, one step up. */
+.story .lead {
+  margin-block: 0.5em;
+  font-size: var(--t-medium);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.facts {
+  display: grid;
+  gap: 3vw;
+}
+
+.facts h2 {
+  margin: 0 0 0.6vw;
+  font-size: var(--t-xs);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.facts ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-xs);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink-50);
+}
+
+.facts a {
+  color: inherit;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 0.06em no-repeat;
+  transition: color 0.35s var(--e-out), background-size 0.45s var(--e-out);
+}
+.facts a:hover,
+.facts a:focus-visible { color: var(--blue); background-size: 100% 0.06em; }
+
+/* Opening lines fade up once on load (CSS, so there is no flash). */
+.in { animation: fade-up 0.9s cubic-bezier(0.25, 1, 0.5, 1) var(--d, 0s) both; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(1.2vw); } }
+@media (prefers-reduced-motion: reduce) { .card, .in { animation: none; } }
+
+/* Reveal masks: a little room for descenders. */
+.rise {
+  overflow: hidden;
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
+}
+.rise > * { display: block; }
+
+@media (width <= 640px) {
+  .page { padding: calc(26vw + env(safe-area-inset-top)) var(--margin) 8vw; }
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: 10vw;
+  }
+  /* Portrait on its own, then the two working photos side by side, so the story isn't pushed far down. */
+  .side { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; }
+  .side > .card:first-child { grid-column: 1 / -1; width: 60vw; justify-self: center; }
+  .more { margin-top: 0; }
+  .more .sign span:last-child { display: none; }
+  .phoneOnly { display: block; }
+  .right { display: none; }
+  .headB, .headC { display: block; width: auto; margin-bottom: 8vw; }
+  .titleB { font-size: 12.5vw; }
+  .titleC { padding-bottom: 0; }
+  .headC { padding-bottom: 6vw; }
+  .titleA { margin-bottom: 5vw; }
+  .card { padding: 1.4vw; border-radius: 3vw; }
+  .photo { border-radius: 1.8vw; }
+  .sign { padding: 2vw 1vw 0.6vw; }
+  .story p { font-size: var(--t-body); line-height: 1.35; }
+  .story .lead { font-size: var(--t-medium); }
+  .facts { grid-template-columns: 1fr 1fr; gap: 8vw 4vw; }
+  .facts h2 { margin-bottom: 2vw; }
+  .family { grid-column: 1 / -1; }
+}

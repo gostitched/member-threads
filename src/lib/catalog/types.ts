@@ -1,8 +1,7 @@
 /**
  * The dashboard's public catalog DTOs, as the embed API serves them.
  *
- * Mirrors `PublicCatalogProduct` in the dashboard (`src/modules/catalog/public.ts`),
- * plus the optional site-only `sticker`.
+ * Mirrors `PublicCatalogProduct` in stitched-dashboard `src/modules/catalog/public.ts`.
  * That shape is a frozen public contract (its key list is snapshot-tested there), so
  * copying it is safer than it looks — but if the dashboard appends a field, add it
  * here before reading it.
@@ -94,11 +93,6 @@ export interface CatalogProduct {
   updatedAt: string;
   /** Absent when the site shows no prices. */
   pricing?: PublicPricing;
-  /**
-   * Site-only, never sent by the dashboard: a short note drawn as a small label on
-   * the piece. Member Threads' own catalog does not use it.
-   */
-  sticker?: string;
 }
 
 export interface CatalogBrand {
@@ -120,18 +114,49 @@ export interface Catalog {
   products: CatalogProduct[];
 }
 
-// ── The lookbook ──────────────────────────────────────────────────────────────
-
 /**
- * The dashboard's lookbook, as `GET /api/embed/v1/catalog/lookbook` serves it: the
- * published sets of design flats placed on this site. Kinds and labels mirror the
- * dashboard (`src/modules/catalog/lookbook/types.ts`).
+ * The lookbook (Get Inspired): published design flats, grouped into sets, as the embed
+ * API's `/lookbook` serves them. Mirrors the dashboard's
+ * `src/modules/catalog/lookbook/types.ts`.
  */
 export type LookbookPieceKind =
   | 'hoodie' | 'zip_hoodie' | 'crewneck' | 'quarter_zip'
   | 'jersey' | 'polo' | 'tee' | 'baby_tee' | 'tank' | 'crop_top'
   | 'sweatpant' | 'jogger' | 'legging' | 'pj_pant' | 'short' | 'skirt'
   | 'hat' | 'tote' | 'other';
+
+export interface LookbookFlat {
+  /** Absolute; redirects to a signed URL. */
+  url: string;
+  thumbUrl: string;
+}
+
+export interface LookbookPiece {
+  id: string;
+  position: number;
+  kind: LookbookPieceKind;
+  label: string | null;
+  /** The product this piece is made from, when it has one on this site. */
+  product: { slug: string; name: string } | null;
+  /** The flat's pixel size, for its shape. */
+  w: number;
+  h: number;
+  front: LookbookFlat;
+  back: LookbookFlat | null;
+}
+
+export interface LookbookSet {
+  id: string;
+  theme: string;
+  sort: number;
+  pieces: LookbookPiece[];
+}
+
+export interface Lookbook {
+  siteId: string;
+  version: string | number;
+  sets: LookbookSet[];
+}
 
 export const LOOKBOOK_KIND_LABELS: Readonly<Record<LookbookPieceKind, string>> = {
   hoodie: 'Hoodie',
@@ -154,37 +179,3 @@ export const LOOKBOOK_KIND_LABELS: Readonly<Record<LookbookPieceKind, string>> =
   tote: 'Tote',
   other: 'Other',
 };
-
-/** One side of a flat. Absolute URLs that redirect to a signed image. */
-export interface LookbookImage {
-  url: string;
-  thumbUrl: string;
-}
-
-export interface LookbookPiece {
-  id: string;
-  position: number;
-  kind: LookbookPieceKind;
-  /** The editor's name for the piece; the kind's label when null. */
-  label: string | null;
-  /** The catalog piece it is made from, if any. */
-  product: { slug: string; name: string } | null;
-  /** The flat's pixel size. */
-  w: number;
-  h: number;
-  front: LookbookImage;
-  back: LookbookImage | null;
-}
-
-export interface LookbookSet {
-  id: string;
-  theme: string;
-  sort: number;
-  pieces: LookbookPiece[];
-}
-
-export interface Lookbook {
-  siteId: string;
-  version: string | number;
-  sets: LookbookSet[];
-}
