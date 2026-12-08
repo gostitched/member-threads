@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import { hoodie, AXIS, VIEW, type HoodieGeometry } from './geometry';
-import { COLORWAYS, DARK, linerPrintOf, panelSetOf, type Colorway, type Custom, type Look } from './data';
+import { colorwayOf, luminance, linerPrintOf, panelSetOf, type Colorway, type Custom, type Look } from './data';
 import s from './Included.module.css';
 import { MT_LOGO, MT_MARK } from './logo';
 
@@ -49,7 +49,7 @@ const STAR = star(15);
 const STAR_SM = star(9);
 
 export function describe(look: Look) {
-  const c = COLORWAYS[look.color];
+  const c = colorwayOf(look);
   const bits = [
     look.liner && `a contrast ${linerPrintOf(look.linerPrint).desc} hood liner`,
     look.panels && panelSetOf(look.panelSet).desc,
@@ -58,7 +58,7 @@ export function describe(look: Look) {
     look.patch && 'a chenille Member Threads monogram patch on the sleeve',
     look.construction && 'contrast topstitching',
   ].filter(Boolean);
-  const body = look.colorSet ? `${c.name.toLowerCase()} heavyweight fleece` : 'undyed heavyweight fleece';
+  const body = look.dye ? `heavyweight fleece dyed ${look.dye}` : look.colorSet ? `${c.name.toLowerCase()} heavyweight fleece` : 'undyed heavyweight fleece';
   return `Oversized hoodie in ${body}` + (bits.length ? `, with ${bits.join(', ')}` : '') + '.';
 }
 
@@ -66,7 +66,7 @@ export default function Hoodie({ look, focus = null, uid }: { look: Look; focus?
   const g = useMemo(() => hoodie(CUT), []);
   // Until a colour is chosen it is the catalog mockup as-is: white, flat, line art only.
   const flat = !look.colorSet;
-  const c: Colorway = flat ? { ...COLORWAYS[look.color], body: '#FFFFFF', heather: false } : COLORWAYS[look.color];
+  const c: Colorway = flat ? { ...colorwayOf(look), body: '#FFFFFF', heather: false } : colorwayOf(look);
   const id = (x: string) => `${uid}-${x}`;
   const url = (x: string) => `url(#${id(x)})`;
 
@@ -163,7 +163,7 @@ export default function Hoodie({ look, focus = null, uid }: { look: Look; focus?
         </g>
       )}
 
-      <Overlay focus={focus} g={g} mark={!flat && DARK.includes(c.id) ? '#EEE6D9' : '#223041'} />
+      <Overlay focus={focus} g={g} mark={!flat && luminance(c.body) < 0.18 ? '#EEE6D9' : '#223041'} />
     </svg>
   );
 }

@@ -28,7 +28,7 @@ export const INSTAGRAM = 'https://www.instagram.com/memberthreads/';
 export const NAV = [
   { href: '/about', label: 'About' },
   { href: '/catalog', label: 'Catalog' },
-  { href: '/faq', label: 'FAQ' },
+  { href: '/#faq', label: 'FAQ' },
   { href: '/inspiration', label: 'Inspiration' },
 ];
 
@@ -189,6 +189,7 @@ export const FAQ: { q: string; a: string[] }[] = [
 export const LABELS = [
   { name: 'Stitched', url: 'https://www.gostitched.com', blurb: 'Custom apparel made from scratch, decoration and design included.' },
   { name: 'Celebration Collective', url: 'https://www.wearcelebration.com', blurb: 'Matching sets for bachelorettes, birthdays and every group trip.' },
+  { name: 'The Mitzvah Studio', url: 'https://themitzvahstudio.com', blurb: 'Favors and party pieces, ready for the date.' },
   { name: 'Altar Atelier', url: 'https://www.altaratelier.com', blurb: 'Robes, gifts and pieces for your welcome bags.' },
 ];
 

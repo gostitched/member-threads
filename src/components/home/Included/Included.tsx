@@ -4,9 +4,10 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Hoodie from './Hoodie';
+import DyePicker from './DyePicker';
 import Slip from './Slip';
 import { VIEW } from './geometry';
-import { BLANK, CALLOUTS, COLORWAYS, COPY, DARK, LINER_PRINTS, PANEL_SETS, panelSetOf, isOn, lineOf, linerPrintOf, type Callout, type Custom, type Look } from './data';
+import { BLANK, CALLOUTS, COLORWAYS, COPY, colorwayOf, luminance, LINER_PRINTS, PANEL_SETS, panelSetOf, isOn, lineOf, linerPrintOf, type Callout, type Custom, type Look } from './data';
 import s from './Included.module.css';
 
 /**
@@ -41,13 +42,17 @@ export default function Included() {
 
   // The latest look, so presses in quick succession each build on the last.
   const lookRef = useRef<Look>(BLANK);
+  const [dyeing, setDyeing] = useState(false);
   const press = useCallback((id: Custom) => {
     const look = lookRef.current;
     const c = CALLOUTS.find((x) => x.id === id)!;
     let next: Look;
     if (id === 'color') {
       // Colour steps through the four colourways, then back to undyed.
-      next = !look.colorSet
+      // From a dyed colour it picks up the presets again at the first.
+      next = look.dye
+        ? { ...look, dye: null, colorSet: true, color: 0 }
+        : !look.colorSet
         ? { ...look, colorSet: true, color: 0 }
         : look.color < COLORWAYS.length - 1
           ? { ...look, color: look.color + 1 }
@@ -78,7 +83,18 @@ export default function Included() {
     setSaid(on ? `${lineOf(c, next)}: included. Decoration upcharge still $0.` : `${c.word} removed.`);
   }, []);
 
+  // A colour from the dye wheel: the trims pick their own match (see trimFor).
+  const dye = useCallback((hex: string) => {
+    const next = { ...lookRef.current, dye: hex, colorSet: true };
+    lookRef.current = next;
+    setLook(next);
+    setOrder((o) => (o.includes('color') ? o : [...o, 'color']));
+    setSaid(`Dyed ${hex}: included. Decoration upcharge still $0.`);
+  }, []);
+  const closeDye = useCallback(() => setDyeing(false), []);
+
   const reset = useCallback(() => {
+    setDyeing(false);
     lookRef.current = BLANK;
     setLook(BLANK);
     setOrder([]);
@@ -165,12 +181,13 @@ export default function Included() {
   };
 
   const done = order.length;
+  const cw = colorwayOf(look);
   const swatch = (c: Callout): CSSProperties | undefined =>
     c.id === 'color' && look.colorSet
-      ? ({ '--swatch': COLORWAYS[look.color].body, '--swatch-ink': DARK.includes(COLORWAYS[look.color].id) ? '#EEE6D9' : '#133327' } as CSSProperties)
+      ? ({ '--swatch': cw.body, '--swatch-ink': luminance(cw.body) > 0.4 ? '#133327' : '#EEE6D9' } as CSSProperties)
       : undefined;
   const subOf = (c: Callout) => {
-    if (c.id === 'color') return look.colorSet ? `${COLORWAYS[look.color].name} · next color` : c.add;
+    if (c.id === 'color') return look.colorSet ? `${cw.name} · next color` : c.add;
     if (c.id === 'liner' && look.liner) return `${linerPrintOf(look.linerPrint).name} · next print`;
     if (c.id === 'panels' && look.panels) return `${panelSetOf(look.panelSet).name} · next`;
     return isOn(look, c.id) ? 'Added' : c.add;
@@ -234,12 +251,12 @@ export default function Included() {
               const on = isOn(look, c.id);
               const color = c.id === 'color';
               return (
-                <li key={c.id}>
+                <li key={c.id} className={color ? s.colorItem : undefined}>
                   <button
                     type="button"
                     className={s.item}
                     aria-pressed={on}
-                    aria-label={color && on ? `Color: ${COLORWAYS[look.color].name}. Change color.` : `${c.word}: ${c.add}. ${on ? 'Remove' : 'Add'}.`}
+                    aria-label={color && on ? `Color: ${cw.name}. Change color.` : `${c.word}: ${c.add}. ${on ? 'Remove' : 'Add'}.`}
                     data-on={(on && !color) || undefined}
                     data-swatch={(on && color) || undefined}
                     data-active={focus === c.id || undefined}
@@ -258,6 +275,18 @@ export default function Included() {
                       <span className={s.sub}>{subOf(c)}</span>
                     </span>
                   </button>
+                  {color && (
+                    <button
+                      type="button"
+                      className={s.dyeToggle}
+                      data-dye-toggle
+                      aria-label="Dye it any color"
+                      aria-expanded={dyeing}
+                      title="Dye it any color"
+                      onClick={() => setDyeing((d) => !d)}
+                    />
+                  )}
+                  {color && dyeing && <DyePicker start={cw.body} onPick={dye} onClose={closeDye} />}
                 </li>
               );
             })}
