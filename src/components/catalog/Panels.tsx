@@ -51,7 +51,7 @@ export function Decoration({ methods }: { methods: string[] }) {
       <ul className={s.methods}>
         {includedDecoration(methods).map((m) => <li key={m}>{m}</li>)}
       </ul>
-      <p className={s.note}>Every method is in the price per piece, woven labels and hang tags included. Customization never costs extra.</p>
+      <p className={s.note}>Every method is in the price per piece, with no decoration upcharges. Custom labels, tags and bags are quoted separately.</p>
     </div>
   );
 }

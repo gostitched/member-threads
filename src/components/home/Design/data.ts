@@ -3,11 +3,9 @@
  * Copy is Member Threads' own (DESIGN_STEPS in the live site's lib/site.ts);
  * the second title line restates "from first sketch to final proof".
  *
- * The prints follow one sample order, Harbor Run Club (the club on the hoodie
- * above), from idea to finished piece: the rough idea on a legal pad
- * (IdeaNote), the annotated working drawing, then a finished set, worn. The
- * last is licensed stock (Unsplash, see public/photos/CREDITS.md in the live
- * site), not a client's piece.
+ * The prints follow one real collection, Blossoms, from idea to finished piece:
+ * the rough idea on a legal pad (IdeaNote, an illustration, not the club's
+ * actual message), the annotated working drawing, then the finished set, worn.
  */
 export const TITLE = ['Design included.', 'From first sketch to final proof.'] as const;
 export const BODY = 'One designer on our team owns your collection from first sketch to final proof, at no additional cost.';
@@ -26,17 +24,17 @@ const PHOTOS: Photo[] = [
   // Drawn by IdeaNote; src/alt unused.
   { note: true, src: '', alt: '', fit: 'contain', ground: '#EEE6D9' },
   {
-    src: '/photos/harbor-working-drawing.svg',
-    alt: 'The working drawing of a club hoodie, annotated by the designer.',
+    src: '/photos/blossoms-working-drawing.svg',
+    alt: 'The working drawing of the Blossoms striped mockneck: a blue and white stripe, white collar, cuffs and bottom band, BLOSSOMS embroidered across the chest and “est. 2014” on the cuff.',
     fit: 'contain',
     ground: '#ffffff',
   },
   {
-    src: '/photos/lifestyle-sweatsuit-portrait.webp',
-    alt: 'A finished heavyweight hoodie and sweatpant set, worn.',
+    src: '/photos/blossoms-set.webp',
+    alt: 'Three members in the finished Blossoms set: striped crewnecks with BLOSSOMS embroidered in blue, a tank and matching shorts with the name in script.',
     fit: 'cover',
-    ground: '#E4DDD0',
-    position: '50% 40%',
+    ground: '#E9E4DC',
+    position: '50% 38%',
   },
 ];
 

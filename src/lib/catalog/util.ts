@@ -262,10 +262,6 @@ export function leadTimeLabel(product: CatalogProduct): string | null {
   return max > min ? `${min}–${max} weeks` : `${min} weeks`;
 }
 
-/**
- * The decoration a style lists, as the site shows it. Member Threads charges nothing
- * extra for customization (woven labels and hang tags included), so only packaging and
- * bags, which are not part of a garment's price, are left out.
- */
+/** Labels, tags, bags and packaging are paid add-ons, so they never appear as included decoration. */
 export const includedDecoration = (methods: string[]) =>
-  methods.filter((m) => !/\b(bags?|packag\w*|boxe?s?)\b/i.test(m));
+  methods.filter((m) => !/\b(labels?|tags?|bags?|packag\w*|boxe?s?)\b/i.test(m));
