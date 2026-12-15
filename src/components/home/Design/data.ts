@@ -24,8 +24,8 @@ const PHOTOS: Photo[] = [
   // Drawn by IdeaNote; src/alt unused.
   { note: true, src: '', alt: '', fit: 'contain', ground: '#EEE6D9' },
   {
-    src: '/photos/blossoms-working-drawing.webp',
-    alt: 'The working drawing of the Blossoms crewneck: a blue and white stripe, white collar, cuffs and bottom band, BLOSSOMS embroidered across the chest and “est. 2014” on the cuff.',
+    src: '/photos/blossoms-working-drawing.svg',
+    alt: 'The working drawing of the Blossoms striped mockneck: a blue and white stripe, white collar, cuffs and bottom band, BLOSSOMS embroidered across the chest and “est. 2014” on the cuff.',
     fit: 'contain',
     ground: '#ffffff',
   },
