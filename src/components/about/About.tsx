@@ -14,13 +14,18 @@ import styles from './About.module.css';
 export type TitleConcept = 'a' | 'b' | 'c';
 
 /** The story with its named companies linked out (S.links). */
-function linked(text: string) {
+function linked(text: string, at: number) {
   const names = Object.keys(S.links);
   if (!names.length) return text;
   const parts = text.split(new RegExp(`(${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`));
-  return parts.map((part, i) =>
-    S.links[part] ? <a key={i} href={S.links[part]} target="_blank" rel="noopener noreferrer">{part}</a> : part,
-  );
+  // Only a name's first mention in the story links out.
+  const seen = new Set<string>();
+  return parts.map((part, i) => {
+    if (!S.links[part]) return part;
+    const first = !seen.has(part) && S.story.findIndex((p) => p.includes(part)) === at;
+    seen.add(part);
+    return first ? <a key={i} href={S.links[part]} target="_blank" rel="noopener noreferrer">{part}</a> : part;
+  });
 }
 
 export default function About({ v = 'a' }: { v?: TitleConcept }) {
@@ -62,7 +67,7 @@ export default function About({ v = 'a' }: { v?: TitleConcept }) {
           )}
           {S.story.map((p, i) => (
             <p key={i} className={[i === S.lead ? styles.lead : '', i < 2 ? styles.in : ''].join(' ').trim() || undefined}
-              style={i < 2 ? { ['--d' as string]: `${0.2 + i * 0.08}s` } : undefined}>{linked(p)}</p>
+              style={i < 2 ? { ['--d' as string]: `${0.2 + i * 0.08}s` } : undefined}>{linked(p, i)}</p>
           ))}
         </div>
 
