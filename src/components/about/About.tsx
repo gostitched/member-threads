@@ -1,6 +1,6 @@
 'use client';
 
-import { ABOUT_STORY as S, LABELS } from '@/lib/content';
+import { ABOUT_STORY as S, FAMILY } from '@/lib/content';
 import styles from './About.module.css';
 
 /**
@@ -83,7 +83,7 @@ export default function About({ v = 'a' }: { v?: TitleConcept }) {
           <section className={styles.family}>
             <h2>{S.familyTitle}</h2>
             <ul>
-              {LABELS.map((l) => (
+              {FAMILY.map((l) => (
                 <li key={l.name}>
                   <a href={l.url} target="_blank" rel="noopener noreferrer">{l.name}</a>
                 </li>

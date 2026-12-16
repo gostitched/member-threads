@@ -11,7 +11,7 @@ import { flatBreaks, includedDecoration, isThin } from '@/lib/catalog/util';
 import { JsonLd, breadcrumbs, product as productLd } from '@/lib/schema';
 import s from '@/components/catalog/page.module.css';
 import st from '@/components/catalog/style.module.css';
-import { pageMeta } from '@/lib/seo';
+import { clip, pageMeta } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // A local drawing is SVG, which link previews can't show: only photos go in Open Graph.
   const image = [product.images.find((i) => i.isPrimary), ...product.images].find((i) => i && !i.url.startsWith('/api/drawn/'));
   const title = `Custom ${product.name} | Member Threads`;
-  const description = product.description?.split(/\n\s*\n/)[0]?.trim() || `${product.name}, designed into a custom collection for your organization by Member Threads. From 36 pieces, design included.`;
+  const description = clip(product.description?.split(/\n\s*\n/)[0]?.trim() || `${product.name}, designed into a custom collection for your organization by Member Threads. From 36 pieces, design included.`);
   return {
     ...pageMeta(`/catalog/${product.slug}`, title, description, image ? [{ url: image.url, alt: product.name }] : undefined),
     ...(isThin(product) ? { robots: { index: false, follow: true } } : {}),

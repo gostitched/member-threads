@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import OrderButton from '../order-button/OrderButton';
-import { CLOSING, EMAIL, INSTAGRAM, LABELS, NAV } from '@/lib/content';
+import { CLOSING, EMAIL, FAMILY, INSTAGRAM, NAV } from '@/lib/content';
 import s from './Footer.module.css';
 
 /**
@@ -17,8 +17,6 @@ import s from './Footer.module.css';
 export default function Footer() {
   const path = usePathname();
   const [first, ...rest] = CLOSING.line.split(/(?<=\.)\s+/);
-  // The rest of the Stitched family: never this site itself.
-  const family = LABELS.filter((l) => !/memberthreads/i.test(l.url));
 
   return (
     <footer className={s.footer}>
@@ -43,7 +41,7 @@ export default function Footer() {
         <div className={s.col}>
           <p className={s.label}>The Stitched Family</p>
           <ul>
-            {family.map((l) => (
+            {FAMILY.map((l) => (
               <li key={l.url}><a href={l.url} target="_blank" rel="noopener"><span>{withArrow(l.name)}</span></a></li>
             ))}
           </ul>
@@ -56,7 +54,6 @@ export default function Footer() {
           </ul>
         </div>
       </nav>
-
 
       <div className={s.base}>
         <p className={s.legal}>

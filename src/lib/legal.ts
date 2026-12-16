@@ -83,7 +83,7 @@ export const POLICIES: Policy[] = [
   {
     slug: 'returns',
     title: 'Returns and Production Policy',
-    description: 'Every Member Threads piece is made to order, so it can’t be returned for a change of mind. Here’s what we do if something arrives damaged or not as approved.',
+    description: 'Every Member Threads piece is made to order, so it can’t be returned for a change of mind. Here’s what happens if something arrives damaged or wrong.',
     updated: UPDATED,
     lede: 'Everything we make is made to order for you, so we can’t resell it. That’s why approval matters, and why we fix anything we get wrong.',
     blocks: [

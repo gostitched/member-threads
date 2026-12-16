@@ -21,9 +21,9 @@ const sans = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600'],
 const head = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--f-head', display: 'swap' });
 const block = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--f-block', display: 'swap' });
 
-const TITLE = 'Member Threads | Custom Apparel Collections for Clubs, Teams & Organizations';
+const TITLE = 'Custom Apparel for Clubs, Teams & Companies | Member Threads';
 const DESCRIPTION =
-  'Retail-quality custom apparel for clubs, companies, nonprofits, teams and associations. Pick the pieces, then customize the colors, fabric, fit and finish. From 36 pieces.';
+  'Custom apparel collections for clubs, companies, nonprofits and teams, designed with you and made from the fabric up. Design included, from 36 pieces.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -35,10 +35,10 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: '/',
     title: TITLE,
-    description: 'Custom apparel your members actually want to wear. Collections for organizations, designed and made from the fabric up.',
+    description: DESCRIPTION,
     images: [OG_IMAGE],
   },
-  twitter: { card: 'summary_large_image', images: [OG_IMAGE.url] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [{ url: OG_IMAGE.url, alt: OG_IMAGE.alt }] },
 };
 
 /** Let the page run under the iPhone status bar and toolbar. The bar colour is

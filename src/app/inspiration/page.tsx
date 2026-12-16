@@ -6,7 +6,7 @@ import type { LookbookSet } from '@/lib/catalog/types';
 import page from '@/components/catalog/page.module.css';
 import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = pageMeta('/inspiration', 'Get Inspired: Collection Ideas for Clubs, Teams and Companies | Member Threads', 'Concept collections for clubs, teams, companies and causes: hoodies, quarter-zips, polos, rugbys and caps, drawn in each organization’s colors. Browse by piece.');
+export const metadata: Metadata = pageMeta('/inspiration', 'Inspiration: Club and Team Collection Ideas | Member Threads', 'Concept collections for clubs, teams, companies and causes: hoodies, quarter-zips, polos, rugbys and caps, drawn in each organization’s colors.');
 
 export const revalidate = 60;
 

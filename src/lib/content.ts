@@ -39,50 +39,10 @@ export const HERO = {
   title: ['apparel your members', 'actually wear.'],
 };
 
-export const ABOUT = {
-  title: ['One price.', 'Everything', 'included.'],
-  body: [
-    'Club merch used to mean picking a blank and paying extra for every change.',
-    'We build each piece properly instead, so the fit, fabric, color and decoration are all yours to shape, at the price we quote up front.',
-  ],
-};
-
-export const SERVICES = {
-  intro: 'If you can describe it, sketch it, screenshot it or dream it up, we’ll figure out how to make it. Decoration included, like everything else.',
-  garments: ['Hoodies', 'Crewnecks', 'Tees', 'Quarter-zips', 'Polos', 'Rugbys', 'Varsity jackets', 'Hats', 'Totes'],
-  decoration: ['Embroidery', '3D puff embroidery', 'Screen printing', 'Chenille appliqué', 'Tackle twill', 'Woven patches', 'Puff print', 'Garment dye'],
-};
-
-export const DESIGN = {
-  title: 'Design included.',
-  body: 'One designer on our team owns the collection from first sketch to final proof, at no additional cost.',
-  steps: [
-    { title: 'Tell us about your organization', body: 'Your logo, your colors, who it’s for and when you need it. A brand guide or a few screenshots is plenty.' },
-    { title: 'Meet your designer', body: 'One designer on our team owns the collection from first sketch to final proof.' },
-    { title: 'Revise together', body: 'Change the colors, the pieces, the artwork. Design is part of the collection, never billed by the hour.' },
-  ],
-};
-
-export const PROCESS = [
-  { title: 'Tell us about your organization', body: 'Your logo, your colors, who it’s for and when you need it. A brand guide or a few screenshots is plenty.' },
-  { title: 'Meet your designer', body: 'One designer on our team owns the collection from first sketch to final proof.' },
-  { title: 'Revise together', body: 'Change the colors, the pieces, the artwork. Design is part of the collection, never billed by the hour.' },
-  { title: 'Approve it', body: 'You sign off on every piece and the full collection price before anything is made.' },
-  { title: 'We make it', body: 'Stitched Group sources, sews and finishes every piece, then delivers the collection packed by size.' },
-];
-
 export const WORK = [
   { id: 'crew', name: 'Striped Mockneck', sector: 'Social club', note: 'A green-striped mockneck with CHAI in varsity appliqué and “society” embroidered in script.' },
   { id: 'tote', name: 'Boat Tote', sector: 'Social club', note: 'A cream canvas tote with green handles and base, “chai society” embroidered in script.' },
 ];
-
-export const FOUNDER = {
-  hi: 'hi, I’m Ethan',
-  body: [
-    'I started Stitched in 2023 making apparel for my own college clubs.',
-    'Member Threads brings the same idea to every kind of organization: you tell us what your members would wear, and we make it properly.',
-  ],
-};
 
 /**
  * The FAQ, after gostitched.com's, rewritten for Member Threads. Each answer is a
@@ -104,7 +64,7 @@ export const FAQ: { q: string; a: string[] }[] = [
     q: 'Is design included?',
     a: [
       'Always. One designer on our team owns the collection from first sketch to final proof, at no additional cost. Design is never billed by the hour.',
-      'You don’t need a finished design, a vector file or any design experience. Your logo, your colors, who it’s for: a brand guide or a few screenshots is plenty.',
+      'You don’t need a finished design, a vector file or any design experience. Your logo, your colors, who it’s for: a brand guide or a few screenshots are plenty.',
       'We revise with you until every piece is right, and you approve the full collection before anything is made.',
     ],
   },
@@ -143,7 +103,7 @@ export const FAQ: { q: string; a: string[] }[] = [
     q: 'What do I need to get started?',
     a: [
       'Just your logo.',
-      'Your colors, who it’s for, when you need it. A brand guide, a Pinterest board or a few screenshots is plenty, and so is no idea at all.',
+      'Your colors, who it’s for, when you need it. A brand guide, a Pinterest board or a few screenshots are plenty, and so is no idea at all.',
       'It helps to know roughly which pieces you’re thinking about, how many people they’re for and the date. If you haven’t figured that out yet, that’s what your designer is for.',
     ],
   },
@@ -185,47 +145,18 @@ export const FAQ: { q: string; a: string[] }[] = [
   },
 ];
 
-/** The rest of the Stitched family (this site left out). */
+/** The Stitched family: the same five entries on every site. Each site leaves itself out where it lists them (Footer, About). */
 export const LABELS = [
   { name: 'Stitched', url: 'https://www.gostitched.com', blurb: 'Custom apparel made from scratch, decoration and design included.' },
-  { name: 'Celebration Collective', url: 'https://www.wearcelebration.com', blurb: 'Matching sets for bachelorettes, birthdays and every group trip.' },
-  { name: 'The Mitzvah Studio', url: 'https://themitzvahstudio.com', blurb: 'Favors and party pieces, ready for the date.' },
-  { name: 'Altar Atelier', url: 'https://www.altaratelier.com', blurb: 'Robes, gifts and pieces for your welcome bags.' },
+  { name: 'Celebration Collective', url: 'https://www.wearcelebration.com', blurb: 'Matching sets for birthdays, bach trips, reunions and every group trip.' },
+  { name: 'The Mitzvah Studio', url: 'https://themitzvahstudio.com', blurb: 'Custom apparel collections for Bar, Bat and B’nai Mitzvahs.' },
+  { name: 'Altar Atelier', url: 'https://www.altaratelier.com', blurb: 'Custom apparel for every celebration around a wedding.' },
+  { name: 'Member Threads', url: 'https://www.memberthreads.com', blurb: 'Custom apparel collections for clubs, companies and teams.' },
 ];
+/** The family as this site lists it: everyone but Member Threads. */
+export const FAMILY = LABELS.filter((l) => !/memberthreads/i.test(l.url));
 
 export const CLOSING = { big: ['got a club?', 'a team?', 'a company?'], line: 'Anything you can imagine. Everything included.' };
-
-/**
- * About section copy. Everything here comes from memberthreads.com's About
- * (founder, origin, what you get, Stitched Group); nothing new is claimed.
- */
-export const ABOUT_PAGE = {
-  label: 'About',
-  kicker: 'who makes it',
-  since: 'Since 2023',
-  statement: 'Most organizations want better merchandise. They just don’t know how to create it, or where to source it.',
-  founder: {
-    name: 'Ethan Scher',
-    role: 'Founder',
-    photo: '/photos/ethan-scher.jpg',
-    photoAlt: 'Ethan Scher, founder of Stitched and Member Threads, at his graduation',
-    hi: 'hi, I’m Ethan',
-    body: [
-      'I started Stitched in 2023 making apparel for my own college clubs.',
-      'Member Threads brings the same idea to every kind of organization: you tell us what your members would wear, and we make it properly.',
-    ],
-  },
-  /** Who Member Threads makes for, as the live site lists it. */
-  forWho: ['University clubs', 'Companies', 'Nonprofits', 'Teams & fitness', 'Clubs & associations'],
-  /** What every organization gets, from the live site's "What you get". */
-  pillars: [
-    { n: '01', title: 'A dedicated designer', body: 'One person owns your collection from first sketch to final proof.' },
-    { n: '02', title: 'One clear price', body: 'Embroidery, custom colors and design in one per-piece price, quoted up front.' },
-    { n: '03', title: 'Reorders on file', body: 'Every approved piece is saved, so the next run starts where the last ended.' },
-  ],
-  idea: 'A logo, a brand guide, a screenshot or just a rough idea. Whatever you have, we’ll take it from there.',
-  labelsIntro: 'Stitched Group',
-};
 
 /**
  * The About page story, top to bottom. Built only from what memberthreads.com's
