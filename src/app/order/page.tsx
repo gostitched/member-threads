@@ -5,7 +5,7 @@ import { views } from '@/components/catalog/data';
 import { CLOSING } from '@/lib/content';
 import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = pageMeta('/order', 'Start your collection | Member Threads', 'Tell us about your organization, the pieces you have in mind and when you need them. We’ll call you to work out the details. From 36 pieces per style.');
+export const metadata: Metadata = pageMeta('/order', 'Start your collection | Member Threads', 'Tell us about your organization, the pieces you have in mind and when you need them. We’ll call you to work out the details. From 36 pieces.');
 
 /** Every style's name and thumbnail, so the page can show what was picked. Empty if the dashboard is down. */
 async function allPicks(): Promise<Pick[]> {

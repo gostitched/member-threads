@@ -13,12 +13,20 @@ export const OG_IMAGE = { url: '/og.jpg', width: 1200, height: 630, alt: 'Three 
  * Twitter fields, so link previews show the page itself rather than the home
  * page. The share image is OG_IMAGE unless `images` is given.
  */
+/** A description cut to about 155 characters at a word, for search snippets. */
+export function clip(text: string, max = 155): string {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s]+$/, '')}…`;
+}
+
 export function pageMeta(path: string, title: string, description: string, images?: { url: string; alt?: string }[]): Metadata {
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: { ...OG_BASE, url: path, title, description, images: images ?? [OG_IMAGE] },
-    twitter: { card: 'summary_large_image', title, description, images: (images ?? [OG_IMAGE]).map((i) => i.url) },
+    twitter: { card: 'summary_large_image', title, description, images: (images ?? [OG_IMAGE]).map(({ url, alt }) => ({ url, alt })) },
   };
 }
