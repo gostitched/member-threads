@@ -83,7 +83,7 @@ export function product(p: CatalogProduct) {
     sku: p.styleNumber ?? p.slug,
     ...(p.category ? { category: p.category } : {}),
     ...(p.fabric ? { material: p.fabric } : {}),
-    image: p.images.map((i) => i.url),
+    image: p.images.map((i) => new URL(i.url, SITE_URL).href),
     brand: { '@type': 'Brand', name: SITE_NAME },
     ...(offers ? { offers } : {}),
   };

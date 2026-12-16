@@ -64,7 +64,7 @@ export const FAQ: { q: string; a: string[] }[] = [
     q: 'Is design included?',
     a: [
       'Always. One designer on our team owns the collection from first sketch to final proof, at no additional cost. Design is never billed by the hour.',
-      'You don’t need a finished design, a vector file or any design experience. Your logo, your colors, who it’s for: a brand guide or a few screenshots is plenty.',
+      'You don’t need a finished design, a vector file or any design experience. Your logo, your colors, who it’s for: a brand guide or a few screenshots are plenty.',
       'We revise with you until every piece is right, and you approve the full collection before anything is made.',
     ],
   },
@@ -103,7 +103,7 @@ export const FAQ: { q: string; a: string[] }[] = [
     q: 'What do I need to get started?',
     a: [
       'Just your logo.',
-      'Your colors, who it’s for, when you need it. A brand guide, a Pinterest board or a few screenshots is plenty, and so is no idea at all.',
+      'Your colors, who it’s for, when you need it. A brand guide, a Pinterest board or a few screenshots are plenty, and so is no idea at all.',
       'It helps to know roughly which pieces you’re thinking about, how many people they’re for and the date. If you haven’t figured that out yet, that’s what your designer is for.',
     ],
   },

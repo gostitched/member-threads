@@ -198,6 +198,7 @@ export default function Included() {
       <header className={s.head}>
         <h2 id={`${uid}-title`} className={s.title}>
           <span className="mask"><span data-rise>{COPY.title[0]}</span></span>
+          <span className="sr-only">{' '}</span>
           <span className={`mask ${s.titleMuted}`}><span data-rise>{COPY.title[1]}</span></span>
         </h2>
         <p className={s.lede} data-fade="head">{COPY.body}</p>
