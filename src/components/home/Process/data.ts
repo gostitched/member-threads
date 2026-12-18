@@ -5,9 +5,9 @@
 export const TITLE = ['How it works.', 'From first idea to delivery day.'] as const;
 
 export const PROCESS = [
-  { title: 'Tell us about your group', body: 'Your logo, your colors, how many people and when you need it. A few screenshots are plenty.' },
-  { title: 'Meet your designer', body: 'One designer on our team owns the collection from first sketch to final proof.' },
-  { title: 'Revise together', body: 'Change the colors, the pieces, the artwork. Design is part of the collection, never billed by the hour.' },
-  { title: 'Approve it', body: 'You sign off on every piece and the full collection price before anything is made. The price you approve is the price you pay.' },
+  { title: 'Introduce your group', body: 'Your logo, your colors, how many people and when you need it. A few screenshots are plenty.' },
+  { title: 'Meet your designer', body: 'One dedicated designer takes you from initial sketch to final proof.' },
+  { title: 'Revise together', body: 'Refine colors, pieces, and artwork as many times as you’d like; design is included, never billed hourly.' },
+  { title: 'Approve it', body: 'Sign off on every piece and the total price before production begins. The price you approve is the price you pay.' },
   { title: 'We make it', body: 'We make every piece from scratch and deliver the collection. Every piece is saved on file for reorders.' },
 ];

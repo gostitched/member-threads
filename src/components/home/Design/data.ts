@@ -15,7 +15,7 @@ type Photo = { note?: true; src: string; alt: string; fit: 'cover' | 'contain'; 
 // Each step speaks to the print above it (note, working drawing, finished
 // piece), so the board doesn't repeat the Process steps below word for word.
 const STEP_COPY = [
-  { title: 'Tell us about your organization', body: 'A rough idea is enough: a few words, a sketch, a screenshot of something your members already wear.' },
+  { title: 'Introduce your organization', body: 'A rough idea is enough: a few words, a sketch, a screenshot of something your members already wear.' },
   { title: 'Meet your designer', body: 'Your designer turns it into a working drawing, with every color, placement and size marked.' },
   { title: 'Revise together', body: 'Change anything until it’s right. Revisions are part of the collection, never billed by the hour.' },
 ];

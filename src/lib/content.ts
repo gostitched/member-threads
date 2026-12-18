@@ -164,7 +164,7 @@ export const CLOSING = { big: ['got a club?', 'a team?', 'a company?'], line: 'A
  * why he started it, why Member Threads exists, how it works.
  */
 export const ABOUT_STORY = {
-  title: 'Our story',
+  title: 'Our Story',
   /** A company About page: what this brand is, why it exists, how it works, then a short note on Stitched and its founder (facts from gostitched.com's About). `lead` marks the short line set apart. */
   story: [
     'Member Threads designs and makes custom apparel collections for organizations: university clubs, companies, nonprofits, teams and associations.',
@@ -191,7 +191,7 @@ export const ABOUT_STORY = {
       src: '/photos/ethan-embroidery-floor.jpg',
       alt: 'Ethan Scher smiling beside a row of multi-head embroidery machines loaded with thread cones, shelves of thread behind him.',
       position: '50% 80%',
-      sign: { name: 'Embroidery floor', role: 'Production' },
+      sign: { name: 'Embroidery Floor', role: 'Production' },
     },
     {
       src: '/photos/ethan-color-swatches.jpg',

@@ -167,7 +167,7 @@ export const lineOf = (c: Callout, look: Look) =>
   : c.line.replace('{color}', colorwayOf(look).name);
 
 export const SLIP = {
-  title: 'Upcharge summary',
+  title: 'No Upcharges',
   item: 'Item',
   upcharge: 'Upcharge',
   included: 'Included',

@@ -28,8 +28,12 @@ const asset = <T extends Pick<PublicAsset, 'url' | 'thumbUrl'>>(a: T): T => ({
   thumbUrl: viaSite(a.thumbUrl, THUMB),
 });
 
+/** The dashboard stores "Screenprint"; the sites write it as two words. */
+const methodName = (m: string) => m.replace(/\bscreen-?print\b/gi, 'Screen Print');
+
 export const fastProduct = (p: CatalogProduct): CatalogProduct => ({
   ...p,
+  decorationMethods: p.decorationMethods.map(methodName),
   images: p.images.map(asset),
   marketingImages: p.marketingImages.map(asset),
 });

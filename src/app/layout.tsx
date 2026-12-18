@@ -17,7 +17,7 @@ import { OG_IMAGE } from '@/lib/seo';
  * - Newsreader Italic 400: a heading's second line and the hero's emphasised
  *   word (--f-head, aliased as --f-lora; Mitzvah's Lora Italic).
  */
-const sans = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-sans', display: 'swap' });
+const sans = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-sans', display: 'swap' });
 const head = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--f-head', display: 'swap' });
 const block = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--f-block', display: 'swap' });
 

@@ -61,7 +61,7 @@ export default function Footer() {
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/returns">Returns</a>
-          <a href="https://www.gostitched.com" target="_blank" rel="noopener">A Stitched Group company</a>
+          <a href="https://www.gostitched.com" target="_blank" rel="noopener">A Stitched Company</a>
         </p>
         <a href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Member Threads on Instagram" className={s.icon}>
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
