@@ -382,9 +382,15 @@
   width: auto;
   margin: 0 auto;
 }
+/* The receipt's point, readable before any line of it. */
 .slipTitle {
-  margin-top: 0.45vw;
-  color: var(--ink-50);
+  margin-top: 0.8vw;
+  font-size: calc(var(--t-medium) * 0.86);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--ink);
 }
 .slipCols {
   display: flex;
