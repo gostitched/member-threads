@@ -13,7 +13,7 @@ import s from './Library.module.css';
  * The catalog as a calm library (after PrimeAsia's leathers listing, Details
  * voyTQPKp3dU0hluXAXxpWK): the style groups as a sticky list on the left, three
  * columns of cards on the right. The collection lives under the groups on desktop
- * and in a bar along the bottom on a phone, and goes to a quote from either.
+ * and in a bar along the bottom on a phone, and starts an order from either.
  */
 /** Sidebar groups that have a category landing page (the rest only filter). */
 const GROUP_PAGES: Record<string, string> = {};
@@ -96,7 +96,7 @@ export default function Library({ products }: { products: CatalogProduct[] }) {
               Your collection <span className={s.count}>{chosen.length}</span>
             </p>
             {chosen.length === 0 ? (
-              <p className={s.trayEmpty}>Add styles with the + on each card, then take the list to a quote.</p>
+              <p className={s.trayEmpty}>Add styles with the + on each card, then start your order.</p>
             ) : (
               <>
                 <ul className={s.picks}>
@@ -117,7 +117,7 @@ export default function Library({ products }: { products: CatalogProduct[] }) {
                   })}
                 </ul>
                 <div className={s.trayActions}>
-                  <a href={quoteHref(picked)} className={s.quote}>Get a quote</a>
+                  <a href={quoteHref(picked)} className={s.quote}>Start Order</a>
                   <button type="button" className={s.clear} onClick={clear}>Clear</button>
                 </div>
               </>
@@ -151,7 +151,7 @@ export default function Library({ products }: { products: CatalogProduct[] }) {
         <span className={s.barCount}>
           {chosen.length} {chosen.length === 1 ? 'style' : 'styles'}
         </span>
-        <a href={quoteHref(picked)} className={s.quote}>Get a quote</a>
+        <a href={quoteHref(picked)} className={s.quote}>Start Order</a>
       </div>
     </div>
   );

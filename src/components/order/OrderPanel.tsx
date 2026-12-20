@@ -11,7 +11,7 @@ import s from './Order.module.css';
  * The order page: the dashboard's intake form, opened straight away, with the
  * styles the visitor picked already added to it.
  *
- * Picks come from `?items=` (the catalog's "Get a quote", a style page's
+ * Picks come from `?items=` (the catalog's "Start Order", a style page's
  * "Start Order") and from the session collection (the header's "Start Order"
  * after adding styles), merged and de-duplicated. They are read once, when the
  * form loads: the frame's address carries them, so changing it later would
@@ -127,7 +127,7 @@ function Thumb({ p }: { p: Pick }) {
 function PickList({ picks }: { picks: Pick[] }) {
   return (
     <div className={s.pickList}>
-      <p className={s.pickLabel}>Starting with <span className={s.count}>{picks.length}</span></p>
+      <p className={s.pickLabel}>Starting with:</p>
       <ul>
         {picks.map((p) => (
           <li key={p.slug} className={s.pickItem}><Thumb p={p} />{p.name}</li>
