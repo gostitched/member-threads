@@ -12,7 +12,7 @@ import s from './DesignBoard.module.css';
  * Option 2, "Board". Unseen's gridded drawing paper (Details b8927af9) as a
  * designer's board: the order's three stages laid on it as prints, each
  * tilted like the hero card and set down in turn (hero card ease,
- * elastic.out(1,0.75)). Hovering a print squares it up.
+ * elastic.out(1,0.75)). They stay put on hover.
  */
 const TILT = [-3.5, 2, -1.5];
 
