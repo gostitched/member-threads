@@ -64,7 +64,6 @@
   letter-spacing: -0.01em;
   color: var(--ink-50);
 }
-.count { margin-left: 0.4em; color: var(--ink); }
 .thumb {
   flex: none;
   display: grid;

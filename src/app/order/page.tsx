@@ -19,7 +19,7 @@ async function allPicks(): Promise<Pick[]> {
 
 /**
  * Start an order: the intake form, opened straight away. Styles arrive as
- * `?items=slug,slug` (the catalog's "Get a quote", a style page's "Start Order")
+ * `?items=slug,slug` (the catalog's "Start Order", a style page's "Start Order")
  * and from the visitor's collection; the form starts with them added.
  */
 export default async function Page({ searchParams }: { searchParams: Promise<{ items?: string }> }) {
