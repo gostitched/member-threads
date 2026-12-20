@@ -167,12 +167,14 @@ export const ABOUT_STORY = {
   title: 'Our Story',
   /** A company About page: what this brand is, why it exists, how it works, then a short note on Stitched and its founder (facts from gostitched.com's About). `lead` marks the short line set apart. */
   story: [
-    'Member Threads designs and makes custom apparel collections for organizations: university clubs, companies, nonprofits, teams and associations.',
-    'Most organization merch comes from a promo catalog: a stock blank with a logo pressed on, extra charges for every decoration, and pieces that get worn once and end up in a drawer. The people who show up for your organization deserve better than that.',
-    'So we build your collection from scratch. You start from our catalog, a dedicated designer shapes it around your organization, and every piece is made to order: the fabric, the fit, your colors, the embroidery.',
+    'Member Threads designs and manufactures fully custom apparel collections for clubs, companies, nonprofits, teams, and associations.',
+    'We believe an organization people are proud to belong to deserves apparel that’s just as thoughtful. Not a generic hoodie with a logo, but something designed around your members, your identity, and what brings you together.',
+    'From the initial concept to the final stitch, a dedicated designer works with your organization to bring that vision to life. Every piece is made from scratch, with complete creative freedom over fabrics, fit, colors, artwork, and embroidery.',
     'One price per piece, design included.',
-    'No charges for extra decoration methods and no surprise fees. You approve every piece and the full price before anything is made.',
-    'Member Threads is part of Stitched, our parent company, which makes apparel for a family of brands. Stitched was founded by Ethan Scher, who got his start as his fraternity’s apparel chair at the University of Arizona and launched Chapter Clothing Co. in 2023. That work grew into the international manufacturing network and design team that make every Member Threads piece today.',
+    'No design fees, decoration upcharges, or surprises. Just complete creative freedom and transparent pricing from the start.',
+    'Member Threads is part of Stitched, founded by Ethan Scher. Ethan’s passion for custom apparel began at the University of Arizona, where he served as his fraternity’s apparel chair before founding Chapter Clothing Co. in 2023.',
+    'What started as a college venture grew into an international manufacturing network and a dedicated team of apparel designers and specialists.',
+    'Today, we bring that same expertise and attention to detail to organizations of every kind, creating pieces your members will reach for long after the day they get them.',
   ],
   lead: 3,
   /** Names in the story that link out. */
@@ -197,7 +199,7 @@ export const ABOUT_STORY = {
       src: '/photos/ethan-color-swatches.jpg',
       alt: 'Ethan Scher sourcing fabrics at a mill showroom, working through a fold-out book of fabric color swatches beside a white tee.',
       position: '40% 50%',
-      sign: { name: 'Sourcing fabric', role: 'Development' },
+      sign: { name: 'Sourcing Fabrics', role: 'Development' },
     },
   ],
 };
