@@ -5,7 +5,7 @@ import Ladder from '@/components/catalog/Ladder';
 import { Decoration, LeadTime, Panel, SizeChart } from '@/components/catalog/Panels';
 import StyleCard from '@/components/catalog/StyleCard';
 import StyleView from '@/components/catalog/StyleView';
-import { GROUPS, fromPrice, specRows } from '@/components/catalog/data';
+import { GROUPS, priceLabel, specRows } from '@/components/catalog/data';
 import { getCatalog, getProduct } from '@/lib/catalog/api';
 import { flatBreaks, includedDecoration, isThin } from '@/lib/catalog/util';
 import { JsonLd, breadcrumbs, product as productLd } from '@/lib/schema';
@@ -70,7 +70,7 @@ export default async function StylePage({ params }: Props) {
   return (
     <>
       <div className={s.page} key={slug}>
-        <StyleView product={product} price={fromPrice(product)} specs={specs} />
+        <StyleView product={product} price={priceLabel(product)} specs={specs} />
 
         <div className={st.panels}>
           {breaks.length > 0 && (

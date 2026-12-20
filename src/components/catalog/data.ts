@@ -3,7 +3,7 @@
  * under, and the few readings a card or style page needs. Pure, safe on both sides.
  */
 import type { CatalogProduct } from '@/lib/catalog/types';
-import { entryPrice, formatMoney, includedDecoration, leadTimeLabel } from '@/lib/catalog/util';
+import { formatMoney, includedDecoration, leadTimeLabel, priceRange } from '@/lib/catalog/util';
 
 /** Member Threads' style groups, by the dashboard's category names. Anything else lands in More Styles. */
 export const GROUPS: { label: string; cats: string[] }[] = [
@@ -34,9 +34,12 @@ export function views(p: CatalogProduct): { front: CatalogProduct['images'][numb
   return { front, back };
 }
 
-export function fromPrice(p: CatalogProduct): string | null {
-  const e = entryPrice(p);
-  return e ? formatMoney(e.cents, e.currency) : null;
+/** "$45–$65": the price per piece falls as the order grows. One number when it doesn't. */
+export function priceLabel(p: CatalogProduct): string | null {
+  const r = priceRange(p);
+  if (!r) return null;
+  const high = formatMoney(r.high, r.currency);
+  return r.low === r.high ? high : `${formatMoney(r.low, r.currency)}–${high}`;
 }
 
 const SIZE_LADDER = ['2XS', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'];
