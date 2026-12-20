@@ -235,6 +235,19 @@ export function entryPrice(product: CatalogProduct): { cents: number; currency: 
   return { cents: tier.unitPriceCents, currency: tier.currency };
 }
 
+/**
+ * The lowest and highest price per piece a buyer can be quoted, from the minimum order
+ * up (breaks below the minimum are dropped, as the Ladder does). A single price, or a
+ * `starting_at` one, has the same number at both ends.
+ */
+export function priceRange(product: CatalogProduct): { low: number; high: number; currency: string } | null {
+  const entry = entryPrice(product);
+  if (!entry) return null;
+  const minimum = product.minimumOrderQuantity ?? 1;
+  const cents = flatBreaks(product.pricing).filter((t) => t.minQuantity >= minimum).map((t) => t.unitPriceCents);
+  return { low: Math.min(entry.cents, ...cents), high: Math.max(entry.cents, ...cents), currency: entry.currency };
+}
+
 // ── facets ───────────────────────────────────────────────────────────────────
 
 export function countBy<T>(items: T[], keysOf: (item: T) => Iterable<string>): Map<string, number> {

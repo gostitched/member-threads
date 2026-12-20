@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from 'react';
 import type { CatalogProduct } from '@/lib/catalog/types';
-import { fromPrice, views } from './data';
+import { priceLabel, views } from './data';
 import s from './StyleCard.module.css';
 
 /**
@@ -27,7 +27,7 @@ export default function StyleCard({
 }) {
   const ref = useRef<HTMLElement>(null);
   const { front, back } = views(product);
-  const price = fromPrice(product);
+  const price = priceLabel(product);
   const href = `/catalog/${product.slug}`;
   // The style page shows the large drawing: start it loading before the click lands.
   const preload = () => {
@@ -65,7 +65,7 @@ export default function StyleCard({
         </span>
         <span className={s.foot}>
           <span className={s.name}>{product.name}</span>
-          {price && <span className={s.price}>From {price}</span>}
+          {price && <span className={s.price}>{price}</span>}
         </span>
       </a>
       {onToggle && (

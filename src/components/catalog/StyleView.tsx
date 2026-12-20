@@ -72,7 +72,7 @@ export default function StyleView({
 
         {price && (
           <p className={s.price} data-a style={a()}>
-            From {price} a piece <span className={s.muted}>with design included</span>
+            {price} a piece <span className={s.muted}>{price.includes('–') && 'depending on quantity, '}with design included</span>
           </p>
         )}
 

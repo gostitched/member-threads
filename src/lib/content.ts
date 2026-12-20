@@ -72,7 +72,7 @@ export const FAQ: { q: string; a: string[] }[] = [
     q: 'What does a collection cost?',
     a: [
       'Cost comes down to the pieces you choose and how many of each, not how many embroidery placements, print colors or techniques you use.',
-      'Every catalog piece shows a starting price, so you can price a collection before you talk to us.',
+      'Every catalog piece shows its price range, so you can price a collection before you talk to us.',
       'You see the full collection price before you approve anything, so you can design without worrying about surprise fees.',
     ],
   },
