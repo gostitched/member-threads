@@ -12,7 +12,7 @@ import s from './Footer.module.css';
  * the copyright, policies and Stitched Group credit left and the Instagram icon
  * right. One Instagram account: Member Threads' own.
  *
- * The card is left off /order, whose headline is the same line beside the form.
+ * On /order the card's button goes back up to the form instead of reloading it.
  */
 export default function Footer() {
   const path = usePathname();
@@ -20,14 +20,12 @@ export default function Footer() {
 
   return (
     <footer className={s.footer}>
-      {path !== '/order' && (
-        <div className={s.card}>
-          <p className={s.line}>
-            <span>{first}</span> <span>{rest.join(' ')}</span>
-          </p>
-          <OrderButton />
-        </div>
-      )}
+      <div className={s.card}>
+        <p className={s.line}>
+          <span>{first}</span> <span>{rest.join(' ')}</span>
+        </p>
+        <OrderButton href={path === '/order' ? '#top' : undefined} />
+      </div>
 
       <nav className={s.cols} aria-label="Footer">
         <div className={s.col}>

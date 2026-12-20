@@ -48,6 +48,7 @@
 
 /* Sticky column + panel */
 .split {
+  padding-bottom: 2vw; /* with the footer's own top space, the same gap as above the catalog's band */
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 4vw;
@@ -217,7 +218,7 @@
   .prompt { max-width: none; padding-inline: 2vw; }
 
   /* On a phone: headline and picks, then the form, then what happens next. */
-  .split { display: flex; flex-direction: column; align-items: stretch; gap: 6vw; }
+  .split { display: flex; flex-direction: column; align-items: stretch; gap: 6vw; padding-bottom: 0; }
   .side, .sideInner { display: contents; }
   .after { order: 3; gap: 6vw; margin-top: 4vw; }
   .panelSplit { order: 2; margin-top: 2vw; padding: 5vw 4vw 6vw; }
