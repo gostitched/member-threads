@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BODY, STEPS, TITLE } from './data';
@@ -65,10 +66,12 @@ export default function DesignBoard() {
                 ) : (
                   <div className={s.print} data-print style={{ ['--tilt' as string]: `${TILT[i]}deg` }}>
                     <div className={s.window} style={{ background: st.photo.ground }}>
-                      <img
+                      <Image
                         src={st.photo.src}
                         alt={st.photo.alt}
-                        loading="lazy"
+                        width={800}
+                        height={1000}
+                        sizes={st.photo.sizes}
                         data-fit={st.photo.fit}
                         style={{ objectFit: st.photo.fit, objectPosition: st.photo.position }}
                       />
