@@ -10,7 +10,7 @@
 export const TITLE = ['Design included.', 'From first sketch to final proof.'] as const;
 export const BODY = 'One designer on our team owns your collection from first sketch to final proof, at no additional cost.';
 
-type Photo = { note?: true; src: string; alt: string; fit: 'cover' | 'contain'; ground: string; position?: string };
+type Photo = { note?: true; src: string; alt: string; fit: 'cover' | 'contain'; ground: string; position?: string; /** About how wide the photo is drawn, cropped edges included. */ sizes?: string };
 
 // Each step speaks to the print above it (note, working drawing, finished
 // piece), so the board doesn't repeat the Process steps below word for word.
@@ -31,6 +31,7 @@ const PHOTOS: Photo[] = [
   },
   {
     src: '/photos/blossoms-set.webp',
+    sizes: '(max-width: 640px) 59vw, 23vw',
     alt: 'Three members in the finished Blossoms set: striped crewnecks with BLOSSOMS embroidered in blue, a tank and matching shorts with the name in script.',
     fit: 'cover',
     ground: '#E9E4DC',

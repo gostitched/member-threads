@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { ABOUT_STORY as S, FAMILY } from '@/lib/content';
 import styles from './About.module.css';
 
@@ -42,7 +43,7 @@ export default function About({ v = 'a' }: { v?: TitleConcept }) {
       <div className={styles.row} data-row>
         <div className={styles.side}>
           <figure className={styles.card}>
-            <img className={styles.photo} src={S.photo.src} alt={S.photo.alt} width={800} height={1000} />
+            <Image className={styles.photo} src={S.photo.src} alt={S.photo.alt} width={800} height={1000} sizes="(max-width: 640px) 58vw, 17vw" priority fetchPriority="high" />
             <figcaption className={styles.sign}>
               <span>{S.sign.name}</span>
               <span>{S.sign.role}</span>
@@ -50,7 +51,7 @@ export default function About({ v = 'a' }: { v?: TitleConcept }) {
           </figure>
           {S.more.map((m, i) => (
             <figure key={m.src} className={`${styles.card} ${styles.more}${i === S.more.length - 1 ? ` ${styles.phoneOnly}` : ''}`} style={{ ['--d' as string]: `${0.3 + i * 0.12}s` }}>
-              <img className={styles.photo} src={m.src} alt={m.alt} width={800} height={1000} loading="lazy" style={{ objectPosition: m.position }} />
+              <Image className={styles.photo} src={m.src} alt={m.alt} width={800} height={1000} sizes="(max-width: 640px) 39vw, 17vw" style={{ objectPosition: m.position }} />
               <figcaption className={styles.sign}>
                 <span>{m.sign.name}</span>
                 <span>{m.sign.role}</span>
@@ -93,7 +94,7 @@ export default function About({ v = 'a' }: { v?: TitleConcept }) {
           {/* The last working photo sits under the facts on desktop, so the photos spread across the page. */}
           {S.more.slice(-1).map((m) => (
             <figure key={m.src} className={`${styles.card} ${styles.more} ${styles.right}`} style={{ ['--d' as string]: '0.5s' }}>
-              <img className={styles.photo} src={m.src} alt={m.alt} width={800} height={1000} loading="lazy" style={{ objectPosition: m.position }} />
+              <Image className={styles.photo} src={m.src} alt={m.alt} width={800} height={1000} sizes="(max-width: 640px) 39vw, 17vw" style={{ objectPosition: m.position }} />
               <figcaption className={styles.sign}>
                 <span>{m.sign.name}</span>
                 <span>{m.sign.role}</span>

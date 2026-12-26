@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { HERO, WORK } from '@/lib/content';
 import s from './SketchCard.module.css';
@@ -17,8 +18,8 @@ import s from './SketchCard.module.css';
 type Project = {
   id: string;
   name: string;
-  drawing: { src: string; style: CSSProperties };
-  made: { src: string; style?: CSSProperties };
+  drawing: { src: string; style: CSSProperties; wide?: number };
+  made: { src: string; style?: CSSProperties; wide?: number };
 };
 
 const byId = (id: string) => WORK.find((w) => w.id === id)!;
@@ -27,16 +28,23 @@ const PROJECTS: Project[] = [
   {
     id: 'crew',
     name: byId('crew').name,
-    drawing: { src: '/photos/hero-drawing-crewneck.webp', style: { width: '100%', height: '100%', objectFit: 'cover' } },
+    drawing: { src: '/photos/hero-drawing-crewneck.webp', wide: 1.25, style: { width: '100%', height: '100%', objectFit: 'cover' } },
     made: { src: '/photos/hero-selfie-striped-crew.webp', style: { objectPosition: '45% 62%' } },
   },
   {
     id: 'tote',
     name: byId('tote').name,
-    drawing: { src: '/photos/hero-drawing-tote.webp', style: { width: '100%', height: '100%', objectFit: 'cover' } },
+    drawing: { src: '/photos/hero-drawing-tote.webp', wide: 1.25, style: { width: '100%', height: '100%', objectFit: 'cover' } },
     made: { src: '/photos/hero-chai-tote-door.webp', style: { objectPosition: '45% 78%' } },
   },
 ];
+
+/**
+ * About how wide the photo is drawn, for picking the right size of file: the card's own width on phones,
+ * tablets and desktop, times `wide` for a photo that is drawn wider than the card and cropped.
+ */
+const sizes = (wide = 1) =>
+  `(max-width: 640px) ${Math.ceil(48 * wide)}vw, (max-width: 1100px) ${Math.ceil(31.3 * wide)}vw, ${Math.ceil(12.2 * wide)}vw`;
 
 const IDEA = 'Sketched';
 const MADE = 'Stitched';
@@ -46,7 +54,7 @@ function Faces({ front, back, hidden }: { front: Project; back: Project; hidden?
     <>
       <div className={`${s.face} ${s.front}`}>
         <div className={`${s.window} ${s.paperWindow}`}>
-          <img src={front.drawing.src} alt={hidden ? '' : `Design drawing for ${front.name}`} style={front.drawing.style} draggable={false} />
+          <Image src={front.drawing.src} alt={hidden ? '' : `Design drawing for ${front.name}`} style={front.drawing.style} width={800} height={1000} sizes={sizes(front.drawing.wide)} loading="eager" draggable={false} />
         </div>
         <div className={s.strip}>
           <span>{IDEA}</span>
@@ -55,7 +63,7 @@ function Faces({ front, back, hidden }: { front: Project; back: Project; hidden?
       </div>
       <div className={`${s.face} ${s.back}`}>
         <div className={s.window}>
-          <img src={back.made.src} alt={hidden ? '' : `The finished pieces for ${back.name}`} style={back.made.style} draggable={false} />
+          <Image src={back.made.src} alt={hidden ? '' : `The finished pieces for ${back.name}`} style={back.made.style} width={800} height={1000} sizes={sizes(back.made.wide)} loading="eager" draggable={false} />
         </div>
         <div className={s.strip}>
           <span>{MADE}</span>
